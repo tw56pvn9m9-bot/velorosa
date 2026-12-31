@@ -5,3 +5,8 @@ Voorspeller en ranglijst voor het vrouwenwielrennen, als app voor je beginscherm
 - `index.html`: voorspelling, uitslagen en test. `ranglijst.html`: ranglijst.
 - `uitslagen.js`, `nieuw.js`, `weer.js`, `rangdata.js`: gegevens. `model.js`, `passend.js`: berekening.
 - Iets aangepast? Draai `node maak-analyses.mjs && node maak-sw.mjs`, anders krijgen telefoons de update niet.
+
+## Nieuwe uitslagen
+`.github/workflows/uitslagen.yml` draait zes keer per dag. `haal-uitslagen.mjs` haalt nieuwe uitslagen van vrouwenkoersen op bij UCI DataRide (`uci.mjs`) en zet ze in `nieuw.js`. Daarna worden de analyses en `sw.js` opnieuw gemaakt en gaat de app online. Handmatig starten kan bij Actions, "Uitslagen ophalen", Run workflow.
+
+Het terrein van een koers zonder bekende route is een schatting.
