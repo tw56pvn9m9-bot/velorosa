@@ -1,0 +1,203 @@
+// Vaste gegevens van de Koersrekenaar: koersen, kalender, parcoursen, bijzonderheden.
+// De uitslagen staan in uitslagen.js en komen van UCI DataRide.
+const DATA = {
+  koersen: {
+    "tdu": {"naam":"Tour Down Under","type":"heuvel","niveau":"wwt"},
+    "cadel": {"naam":"Cadel Evans Great Ocean Road Race","type":"heuvel","niveau":"wwt"},
+    "uae": {"naam":"UAE Tour","type":"klim","niveau":"wwt"},
+    "omloop": {"naam":"Omloop Nieuwsblad","type":"kassei","niveau":"wwt"},
+    "strade": {"naam":"Strade Bianche","type":"heuvel","niveau":"wwt"},
+    "drenthe": {"naam":"Ronde van Drenthe","type":"sprint","niveau":"wwt"},
+    "binda": {"naam":"Trofeo Alfredo Binda","type":"heuvel","niveau":"wwt"},
+    "msr": {"naam":"Milaan-San Remo","type":"sprint","niveau":"wwt"},
+    "brugge": {"naam":"Ronde van Brugge","type":"sprint","niveau":"wwt"},
+    "gw": {"naam":"Gent-Wevelgem","type":"sprint","niveau":"wwt"},
+    "ddv": {"naam":"Dwars door Vlaanderen","type":"kassei","niveau":"wwt"},
+    "rvv": {"naam":"Ronde van Vlaanderen","type":"kassei","niveau":"wwt"},
+    "pr": {"naam":"Parijs-Roubaix","type":"kassei","niveau":"wwt"},
+    "amstel": {"naam":"Amstel Gold Race","type":"heuvel","niveau":"wwt"},
+    "fleche": {"naam":"Waalse Pijl","type":"heuvel","niveau":"wwt"},
+    "lbl": {"naam":"Luik-Bastenaken-Luik","type":"heuvel","niveau":"wwt"},
+    "vuelta": {"naam":"Vuelta","type":"klim","niveau":"wwt"},
+    "itzulia": {"naam":"Itzulia","type":"heuvel","niveau":"wwt"},
+    "burgos": {"naam":"Vuelta a Burgos","type":"klim","niveau":"wwt"},
+    "london": {"naam":"RideLondon Classique","type":"sprint","niveau":"wwt"},
+    "britain": {"naam":"Tour of Britain","type":"heuvel","niveau":"wwt"},
+    "suisse": {"naam":"Ronde van Zwitserland","type":"klim","niveau":"wwt"},
+    "cph": {"naam":"Copenhagen Sprint","type":"sprint","niveau":"wwt"},
+    "giro": {"naam":"Giro d'Italia","type":"klim","niveau":"wwt"},
+    "tdf": {"naam":"Tour de France Femmes","type":"klim","niveau":"wwt"},
+    "lorient": {"naam":"Classic Lorient","type":"heuvel","niveau":"wwt"},
+    "romandie": {"naam":"Ronde van Romandië","type":"klim","niveau":"wwt"},
+    "simac": {"naam":"Simac Ladies Tour","type":"sprint","niveau":"wwt"},
+    "chong": {"naam":"Tour of Chongming Island","type":"sprint","niveau":"wwt"},
+    "guangxi": {"naam":"Tour of Guangxi","type":"heuvel","niveau":"wwt"},
+    "scandinavie": {"naam":"Tour of Scandinavia","type":"heuvel","niveau":"wwt"}
+  },
+  uitslagen: [],   // wordt hieronder gevuld uit uitslagen.js (officieel, UCI DataRide)
+  kalender: [
+    {"koers":"tdu","start":"2027-01-22","eind":"2027-01-24"},
+    {"koers":"cadel","start":"2027-01-30","eind":"2027-01-30"},
+    {"koers":"uae","start":"2027-02-03","eind":"2027-02-06"},
+    {"koers":"omloop","start":"2027-02-27","eind":"2027-02-27"},
+    {"koers":"strade","start":"2027-03-06","eind":"2027-03-06"},
+    {"koers":"binda","start":"2027-03-14","eind":"2027-03-14"},
+    {"koers":"msr","start":"2027-03-20","eind":"2027-03-20"},
+    {"koers":"brugge","start":"2027-03-25","eind":"2027-03-25"},
+    {"koers":"gw","start":"2027-03-28","eind":"2027-03-28"},
+    {"koers":"ddv","start":"2027-03-31","eind":"2027-03-31"},
+    {"koers":"rvv","start":"2027-04-04","eind":"2027-04-04"},
+    {"koers":"pr","start":"2027-04-11","eind":"2027-04-11"},
+    {"koers":"amstel","start":"2027-04-18","eind":"2027-04-18"},
+    {"koers":"fleche","start":"2027-04-21","eind":"2027-04-21"},
+    {"koers":"lbl","start":"2027-04-25","eind":"2027-04-25"},
+    {"koers":"burgos","start":"2027-05-06","eind":"2027-05-10"},
+    {"koers":"itzulia","start":"2027-05-14","eind":"2027-05-16"},
+    {"koers":"giro","start":"2027-05-29","eind":"2027-06-06"},
+    {"koers":"cph","start":"2027-06-12","eind":"2027-06-12"},
+    {"koers":"suisse","start":"2027-06-16","eind":"2027-06-20"},
+    {"koers":"tdf","start":"2027-07-30","eind":"2027-08-07"},
+    {"koers":"britain","start":"2027-08-11","eind":"2027-08-15"},
+    {"koers":"lorient","start":"2027-08-21","eind":"2027-08-21"},
+    {"koers":"romandie","start":"2027-09-10","eind":"2027-09-12"},
+    {"koers":"vuelta","start":"2027-10-03","eind":"2027-10-10"},
+    {"koers":"chong","start":"2027-10-12","eind":"2027-10-14"}
+  ],
+  // Wat de uitslag beïnvloedde, uit nieuwsberichten.
+  // nietGestart = afwezigen die al vóór de start bekend waren. Alleen dat telt mee in de test.
+  bijzonderheden: [
+    {"koers": "omloop", "datum": "2026-02-28", "tekst": "Grote valpartij in de finale, met naar schatting 20 rensters. Bewolkt, wat wind en een beetje regen.", "nietGestart": [], "bron": "cyclingnews.com"},
+    {"koers": "strade", "datum": "2026-03-07", "tekst": "Vollering en Ferrand-Prévot kregen materiaalpech. Daarna reed hun achtervolgende groep verkeerd en was kansloos. Droog weer.", "nietGestart": [], "bron": "cyclingnews.com, tour-magazin.de"},
+    {"koers": "msr", "datum": "2026-03-21", "tekst": "Zware val in de afdaling van de Cipressa: Niewiadoma gaf op en Le Court verloor alle kans. Longo Borghini (ziek) en Vos startten niet.", "nietGestart": ["Elisa Longo Borghini", "Marianne Vos"], "bron": "cyclinguptodate.com, cyclingnews.com"},
+    {"koers": "rvv", "datum": "2026-04-05", "tekst": "Reusser en Le Court liepen breuken op bij een val. Kopecky verloor hulp van Wiebes door een incident op de Koppenberg. Vos en Niewiadoma startten niet.", "nietGestart": ["Marianne Vos", "Katarzyna Niewiadoma"], "bron": "cyclingnews.com, procyclinguk.com"},
+    {"koers": "pr", "datum": "2026-04-12", "tekst": "Balsamo gaf op na lekke banden. Brand viel na een botsing met een toeschouwer. Reusser en Le Court ontbraken door de val in Vlaanderen.", "nietGestart": ["Marlen Reusser", "Kimberley Le Court"], "bron": "cyclingnews.com, cyclingwest.com"},
+    {"koers": "vuelta", "datum": "2026-05-09", "tekst": "Vos brak haar sleutelbeen. Rüegg viel als leider uit na een val in etappe 2.", "nietGestart": [], "bron": "cyclingweekly.com"},
+    {"koers": "giro", "datum": "2026-06-07", "tekst": "Wiebes won etappe 1, maar werd uit koers gezet omdat haar fiets te licht was. Ferguson viel uit na een val in etappe 1.", "nietGestart": [], "bron": "cyclingnews.com, Reuters"},
+    {"koers": "tdf", "datum": "2026-08-09", "tekst": "Reusser viel in de slotrit en zakte van het podium tot buiten de top 10.", "nietGestart": [], "bron": "cyclingweekly.com"},
+    {"koers": "tdf", "datum": "2025-08-03", "tekst": "Reusser stapte al in etappe 1 af, ziek.", "nietGestart": [], "bron": "cyclingnews.com"}
+  ],
+  // Parcours als cijfers van 0 tot 10: [sprint, kasseien, gravel, korte hellingen, lange klimmen].
+  // Eigen inschatting op basis van de route. Koersen zonder profiel krijgen dat van hun type.
+  profiel: {"tdu": [3, 0, 0, 7, 3], "cadel": [5, 0, 0, 6, 0], "uae": [3, 0, 0, 1, 8], "omloop": [4, 7, 0, 5, 0], "strade": [1, 1, 9, 8, 1], "drenthe": [7, 6, 1, 2, 0], "binda": [4, 0, 0, 7, 1], "msr": [7, 0, 0, 5, 0], "brugge": [10, 1, 0, 0, 0], "gw": [8, 3, 2, 4, 0], "ddv": [5, 6, 0, 5, 0], "rvv": [2, 8, 0, 7, 0], "pr": [3, 10, 0, 0, 0], "amstel": [3, 0, 0, 8, 1], "fleche": [0, 0, 0, 9, 3], "lbl": [1, 0, 0, 9, 4], "vuelta": [0, 0, 0, 5, 9], "itzulia": [2, 0, 0, 8, 4], "burgos": [1, 0, 0, 5, 8], "london": [9, 0, 0, 3, 0], "britain": [5, 0, 0, 6, 2], "suisse": [1, 0, 0, 6, 7], "cph": [10, 0, 0, 0, 0], "giro": [1, 0, 0, 5, 9], "tdf": [1, 0, 0, 6, 9], "lorient": [5, 0, 1, 6, 0], "romandie": [1, 0, 0, 6, 7], "simac": [8, 1, 0, 3, 0], "chong": [10, 0, 0, 0, 0], "guangxi": [6, 0, 0, 5, 0]},
+  parcours: {
+    "cadel": "141 km (2026). Lokale rondes met Challambra Crescent: 1,3 km aan 7,9%.",
+    "omloop": "137,6 km (2026). Kasseistroken en Vlaamse hellingen, finale verzwaard met Tenbosse en Parikeberg.",
+    "strade": "133 km en 2.226 hoogtemeters (2026). Elf gravelstroken, samen 32,6 km. Steile slotklim in Siena.",
+    "msr": "156 km en 1.334 hoogtemeters (2026). Cipressa en Poggio vlak voor de finish.",
+    "gw": "135 km (2026). Kemmelberg en drie onverharde stroken, laatste 35 km bijna vlak.",
+    "ddv": "130 km (2027). Nieuw parcours met elf hellingen en zes kasseistroken.",
+    "rvv": "164,1 km (2026). Negen hellingen en zes kasseistroken, vooral in de laatste 45 km.",
+    "pr": "143,1 km (2026). Twintig kasseistroken, finish op de wielerbaan.",
+    "lbl": "156 km en 2.830 hoogtemeters (2026). Tien klimmen, La Roche-aux-Faucons op 13 km van de finish.",
+    "fleche": "Finish boven op de Muur van Hoei.",
+    "tdf": "Negen etappes, 1.156 km en 17.665 hoogtemeters (2027). Ploegentijdrit in Londen, slot op de Puy de Dôme: 11,3 km aan 7,8%."
+},
+  // Etappes 2027 die al bekend zijn: [route, terrein, km, bijzonderheid]. Terrein is een inschatting op basis van de route.
+  // Rondes die hier niet staan krijgen het terrein van de vorige editie, tot de route bekend is.
+  etappes: {
+    tdu: [
+      ["Glenelg – Victor Harbor", "heuvel", 144.7, "Nettle Hill ligt op 22 km van de finish."],
+      ["Christies Beach – Willunga Hill", "klim", 116.4, "Aankomst boven op Willunga Hill."],
+      ["Norwood – Stirling", "heuvel", 136.2, ""]
+    ],
+    giro: [
+      ["Viareggio – Viareggio", "sprint", 124, "1.200 hoogtemeters."],
+      ["Massa – Genua", "heuvel", 139, "2.100 hoogtemeters."],
+      ["Cogorno – Viadana", "sprint", 171, "1.350 hoogtemeters, vooral in het begin."],
+      ["Credaro – Passo della Presolana", "klim", 131, "3.500 hoogtemeters, slotklim van 11 km aan 5,4%."],
+      ["Cassano d'Adda – Cassano d'Adda", "sprint", 140, "Bijna vlak."],
+      ["Bergamo – Madesimo", "klim", 137, "3.550 hoogtemeters, slotklim van 19,3 km aan 6,3%."],
+      ["Carugate – Rho", "sprint", 147, "1.000 hoogtemeters."],
+      ["Valdigne", "tijdrit", 11, "Klimtijdrit, 500 hoogtemeters."],
+      ["Saint-Pierre – Courmayeur", "klim", 132, "3.950 hoogtemeters."]
+    ],
+    tdf: [
+      ["Leeds – Manchester", "sprint", 86, "1.400 hoogtemeters."],
+      ["Manchester – Sheffield", "heuvel", 154, "2.800 hoogtemeters, drie steile klimmen aan het eind."],
+      ["Londen", "ploegentijdrit", 18, ""],
+      ["Le Touquet – Calais", "sprint", 123, "Cap Blanc-Nez op 12 km van de finish."],
+      ["Neufchâtel-en-Bray – Magnanville", "sprint", 161, "1.940 hoogtemeters, oplopende finish."],
+      ["Orléans – Bourges", "sprint", 138, "820 hoogtemeters."],
+      ["Nevers – La Loge des Gardes", "klim", 155, "Slotklim van 6,7 km aan 7,1%."],
+      ["La Bourboule – Clermont-Ferrand", "heuvel", 151, "3.000 hoogtemeters."],
+      ["Clermont-Ferrand – Puy de Dôme", "klim", 170, "3.840 hoogtemeters, slotklim van 11,3 km aan 7,8%."]
+    ]
+  },
+  // Terrein van etappes zoals vooraf bekend (voorbeschouwingen van organisatie en wielermedia). Alleen hiermee is de etappetest eerlijk.
+  terreinVooraf: { tdf2026: "sprint sprint heuvel tijdrit heuvel heuvel klim sprint klim", giro2026: "sprint sprint sprint tijdrit klim heuvel heuvel klim klim", vuelta2026: "heuvel heuvel sprint heuvel heuvel klim klim", uae2026: "sprint sprint sprint klim",
+    tdf2025: "heuvel sprint sprint sprint heuvel klim heuvel klim klim", giro2025: "tijdrit heuvel sprint klim sprint heuvel klim heuvel", vuelta2025: "ploegentijdrit heuvel sprint heuvel klim sprint klim", uae2025: "sprint sprint klim sprint",
+    tdf2024: "sprint sprint tijdrit heuvel sprint heuvel klim klim", giro2024: "tijdrit sprint heuvel heuvel heuvel heuvel klim klim", vuelta2024: "ploegentijdrit sprint heuvel sprint klim klim heuvel klim", uae2024: "sprint sprint klim sprint" },
+  // Hoogste leeftijd voor het jongerenklassement (editie 2026). Anders 22.
+  jongerengrens: { tdf: 23, uae: 23, suisse: 25, burgos: 24, romandie: 24 },
+  // Plaats van de finish (ongeveer), voor het weer. Alleen eendagskoersen.
+  plaats: {"cadel": [-38.15, 144.36], "omloop": [50.83, 4.02], "strade": [43.32, 11.33], "drenthe": [52.72, 6.48], "binda": [45.89, 8.66], "msr": [43.82, 7.78], "brugge": [51.21, 3.22], "gw": [50.81, 3.18], "ddv": [50.89, 3.43], "rvv": [50.85, 3.6], "pr": [50.69, 3.18], "amstel": [50.86, 5.79], "fleche": [50.52, 5.24], "lbl": [50.63, 5.57], "cph": [55.68, 12.57], "lorient": [47.91, -3.33], "guangxi": [22.82, 108.32]},
+  // Transfers voor 2027 uit wielermedia (Cycling Weekly, Wielerrevue, Cyclingnews, Rouleur), niet van de UCI.
+  // Vervallen vanzelf zodra uitslagen.js de ploegen van 2027 bevat.
+  transfers: {
+    "Paula Blasi": "Movistar", "Katarzyna Niewiadoma": "Lidl-Trek", "Ally Wollaston": "Lidl-Trek", "Blanka Vas": "Lidl-Trek", "Julia Kopecký": "Lidl-Trek", "Arlenis Sierra Canadilla": "Lidl-Trek",
+    "Shirin van Anrooij": "Canyon-SRAM", "Lucinda Brand": "Canyon-SRAM", "Steffi Häberlin": "Canyon-SRAM", "Georgia Baker": "Canyon-SRAM",
+    "Cédrine Kerbaol": "SD Worx-Protime", "Axelle Dubau-Prevot": "SD Worx-Protime", "Carina Schrempf": "SD Worx-Protime",
+    "Yara Kastelijn": "Human Powered Health", "Letizia Paternoster": "Human Powered Health", "Marta Lach": "Human Powered Health",
+    "Femke Markus": "Visma-Lease a Bike", "Maike van der Duin": "Visma-Lease a Bike", "Cecilie Uttrup Ludwig": "Uno-X Mobility", "Usoa Ostolaza": "Uno-X Mobility", "Gaia Realini": "Picnic PostNL"
+  },
+  // rensters die niet meer koersen
+  gestopt: [
+    {"naam":"Grace Brown","sinds":"2025-01-01"},
+    {"naam":"Christine Majerus","sinds":"2025-01-01"},
+    {"naam":"Ellen van Dijk","sinds":"2026-01-01"}
+  ]
+};
+if (typeof module !== "undefined") {
+  const pak = f => { try { return require(f); } catch (e) { if (e.code !== "MODULE_NOT_FOUND") throw e; } };
+  globalThis.UCI = pak("./uitslagen.js"); globalThis.WEER = pak("./weer.js"); globalThis.UCI_NIEUW = pak("./nieuw.js");
+}
+// Zonder uitslagen.js (zoals in de geplande taak) zijn alleen de vaste gegevens hierboven er
+if (typeof UCI === "undefined" || !UCI) globalThis.UCI = { namen: [], geboren: [], ploegNamen: [], ploegen: {}, koersen: {}, uitslagen: [] };
+// Uitslagen die de geplande taak ophaalde (nieuw.js) toevoegen
+if (typeof UCI_NIEUW !== "undefined" && UCI_NIEUW && !UCI.samen) {
+  const N = UCI_NIEUW, nr = new Map(UCI.namen.map((n, i) => [n, i])), id = i => { const n = N.namen[i]; if (!nr.has(n)) { nr.set(n, UCI.namen.length); UCI.namen.push(n); UCI.geboren.push(N.geboren[i]); } return nr.get(n); };
+  const sl = u => u[0] + u[1] + u[2] + (u[7] || 0), al = new Set(UCI.uitslagen.map(sl));
+  for (const k in N.koersen) UCI.koersen[k] = UCI.koersen[k] || N.koersen[k];
+  for (const u of N.uitslagen) if (!al.has(sl(u))) UCI.uitslagen.push([...u.slice(0, 4), u[4].map(id), u[5].map(id), ...u.slice(6)]);
+  UCI.uitslagen.sort((a, b) => a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0);
+  for (const j in N.ploegen) { const l = UCI.ploegen[j] = UCI.ploegen[j] || []; N.ploegen[j].forEach((x, i, a) => { if (i % 2) return; const p = N.ploegNamen[a[i + 1]]; let q = UCI.ploegNamen.indexOf(p); if (q < 0) q = UCI.ploegNamen.push(p) - 1; l.push(id(x), q); }); }
+  UCI.samen = true;
+}
+DATA.gezien = typeof UCI_NIEUW !== "undefined" && UCI_NIEUW ? UCI_NIEUW.gezien || {} : {};
+DATA.weer = typeof WEER !== "undefined" ? WEER : {};
+for (const k in UCI.koersen) DATA.koersen[k] = DATA.koersen[k] || { naam: UCI.koersen[k].naam };
+DATA.geboren = new Map(UCI.namen.map((n, i) => [n, UCI.geboren[i]]));
+// ploeg per jaar: DATA.ploeg("Demi Vollering", "2026")
+const PLOEG = {};
+for (const j in UCI.ploegen) { const m = PLOEG[j] = new Map(), l = UCI.ploegen[j]; for (let i = 0; i < l.length; i += 2) m.set(UCI.namen[l[i]], UCI.ploegNamen[l[i + 1]].trim()); }
+// Zonder gegevens voor dat jaar: de ploeg van het laatste bekende jaar, met de transfers eroverheen.
+const NETJES = { "TEAM SD WORX - PROTIME": "SD Worx-Protime", "FDJ UNITED - SUEZ": "FDJ United-Suez", "LIDL - TREK": "Lidl-Trek", "UAE TEAM ADQ": "UAE Team L'IMAD", "LIV-ALULA-JAYCO": "Liv AlUla Jayco",
+  "TEAM VISMA | LEASE A BIKE": "Visma-Lease a Bike", "AG INSURANCE - SOUDAL TEAM": "AG Insurance-Soudal", "CANYON//SRAM ZONDACRYPTO": "Canyon-SRAM", "EF EDUCATION - OATLY": "EF Education-Oatly", "MOVISTAR TEAM": "Movistar",
+  "HUMAN POWERED HEALTH": "Human Powered Health", "FENIX-PREMIER TECH": "Fenix-Premier Tech", "LABORAL KUTXA - FUNDACION EUSKADI": "Laboral Kutxa", "VOLKERWESSELS CYCLING TEAM": "VolkerWessels", "UNO-X MOBILITY": "Uno-X Mobility",
+  "TEAM PICNIC POSTNL": "Picnic PostNL", "COFIDIS WOMEN TEAM": "Cofidis", "CANYON//SRAM": "Canyon-SRAM", "UAE TEAM L'IMAD": "UAE Team L'IMAD" };
+// Ploegnaam leesbaar maken; landen (bij landenteams) weglaten
+const LAND = /^(poland|spain|united states|italy|france|germany|netherlands|belgium|great britain|australia|canada|switzerland|china|uzbekistan|colombia|mexico|thailand|vietnam|norway|denmark|sweden|austria|new zealand|south africa|ukraine|japan|kazakhstan|luxembourg|slovenia|czechia|czech republic|ireland|israel|cuba|chile|brazil|argentina|costa rica|guatemala|mauritius)$/i;
+const ploegnaam = p => LAND.test(p) ? "" : /[a-zà-ÿ]/.test(p) ? p : p.replace(/\p{L}+/gu, w => w.length < 4 && !/^(TOP|RED|DAS|PIE|MAT|SKY)$/.test(w) ? w : w[0] + w.slice(1).toLowerCase());
+DATA.ploeg = (naam, jaar) => {
+  const laatst = Object.keys(PLOEG).sort().pop(), j = PLOEG[jaar] ? jaar : laatst;
+  // Nog niet gestart dit jaar? Dan de transfer, en anders de ploeg van vorig jaar
+  const p = (PLOEG[jaar] && PLOEG[jaar].get(naam)) || (jaar > "2026" && (DATA.transfers[naam] || (PLOEG[jaar - 1] && PLOEG[jaar - 1].get(naam)))) || (jaar > laatst && PLOEG[j] && PLOEG[j].get(naam)) || "";
+  return NETJES[p] || ploegnaam(p);
+};
+DATA.uitslagen = UCI.uitslagen.map(([koers, datum, niveau, type, top, rest, start, etappe, , , tijden]) => ({ tijden: tijden || null, koers, datum, start: start || datum, niveau, type, etappe,
+  podium: top.map(i => UCI.namen[i]), starters: top.concat(rest).map(i => UCI.namen[i]), bron: "UCI DataRide" }));
+// Koersen onder de WorldTour (ProSeries en klasse 1): laatste editie met minstens 20 WorldTour-rensters.
+// De datum van de volgende editie is een schatting: 52 weken na de vorige.
+DATA.overig = (() => {
+  if (!DATA.uitslagen.length) return [];
+  // Kijk ruim een jaar terug, zodat de lijst in januari niet leeg is
+  const laatste = {}, vanaf = new Date(Date.parse(DATA.uitslagen[DATA.uitslagen.length - 1].datum) - 400 * 864e5).toISOString().slice(0, 10), wt = new Set(), vast = new Set(DATA.kalender.map(k => k.koers));
+  for (const u of DATA.uitslagen) if (u.datum >= vanaf) { if (u.niveau === "wwt") u.starters.forEach(r => wt.add(r)); if ((u.niveau === "pro" || u.niveau === "klein") && u.type !== "tijdrit" && !/chrono/.test(u.koers)) laatste[u.koers] = u; }
+  return Object.values(laatste).filter(u => !vast.has(u.koers) && u.starters.filter(r => wt.has(r)).length >= 20).map(u => {
+    const d = new Date(Date.parse(u.datum) + 364 * 864e5).toISOString().slice(0, 10);
+    DATA.koersen[u.koers].type = DATA.koersen[u.koers].type || u.type;
+    return { koers: u.koers, start: d, eind: d, geschat: true, pro: u.niveau === "pro", vorige: u.starters };
+  });
+})();
+for (const u of DATA.uitslagen) if (u.etappe) { const r = DATA.uitslagen.find(x => x.niveau === "wwt" && x.koers === u.koers && x.datum.slice(0, 4) === u.datum.slice(0, 4)); if (r) u.start = r.start; }
+if (typeof module !== "undefined") module.exports = DATA;

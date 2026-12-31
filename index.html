@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Velorosa</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icoon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Velorosa"><meta name="theme-color" content="#26101b">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0b14);--ink:light-dark(#26101b,#fbeef3);--zacht:light-dark(#6f5561,#c9aeba);--lijn:light-dark(#e8d0d9,#4a2c3a);--roze:#f8a5c2;--zwart:#26101b;--diep:light-dark(#b3125c,#ff9dbd);--kassei:light-dark(#1a45d8,#8fa8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.k{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,9vw,52px)}h2{font-size:28px}p{margin:8px 0;max-width:62ch}
+.b{padding:20px max(16px,calc(50vw - 380px))}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:6px;border:1.5px solid var(--lijn);background:var(--bg);color:var(--ink);padding:8px 12px}
+button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--diep);outline-offset:2px}
+.z{color:var(--zacht);font-size:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><link rel="stylesheet" href="app.css"></head><body>
+<header class="merk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 64" role="img" aria-label="Velorosa"><path d="M6 34H13L23 22L30 29L43 10L51 34H58" fill="none" stroke="#f8a5c2" stroke-width="8.5" stroke-linejoin="miter" stroke-miterlimit="6"/><path d="M6 51H58" fill="none" stroke="#f8a5c2" stroke-width="8.5"/><path d="M86.3 53.6 77.4 11.7 77.4 11.4Q77.4 10.9 78 10.9H86Q86.8 10.9 86.8 11.5L91.1 38.8Q91.2 39.1 91.3 39.1Q91.4 39.1 91.5 38.8L95.7 11.5Q95.7 10.9 96.5 10.9H104.2Q105 10.9 104.8 11.7L95.9 53.6Q95.8 54.2 95.1 54.2H87.1Q86.4 54.2 86.3 53.6ZM127.8 41H114.2Q113.9 41 113.9 41.4V43.6Q113.9 45.2 114.7 46.2Q115.6 47.2 116.9 47.2Q118 47.2 118.8 46.5Q119.5 45.7 119.8 44.5Q120 43.9 120.6 43.9L127.7 44.3Q128 44.3 128.2 44.5Q128.5 44.7 128.4 45.1Q128 49.8 125.1 52.3Q122.2 54.7 116.9 54.7Q111.3 54.7 108.2 52Q105.1 49.2 105.1 44.3V32.3Q105.1 27.6 108.3 24.7Q111.4 21.9 116.9 21.9Q122.3 21.9 125.4 24.7Q128.6 27.6 128.6 32.3V40.3Q128.6 40.6 128.4 40.8Q128.1 41 127.8 41ZM113.9 32.9V35.3Q113.9 35.6 114.2 35.6H119.5Q119.8 35.6 119.8 35.3V32.9Q119.8 31.4 119 30.4Q118.2 29.4 116.9 29.4Q115.6 29.4 114.7 30.4Q113.9 31.4 113.9 32.9ZM132.4 53.5V11.6Q132.4 11.3 132.6 11.1Q132.8 10.9 133.1 10.9H140.4Q140.7 10.9 140.9 11.1Q141.1 11.3 141.1 11.6V53.5Q141.1 53.8 140.9 54Q140.7 54.2 140.4 54.2H133.1Q132.8 54.2 132.6 54Q132.4 53.8 132.4 53.5ZM145.1 44.3V32.3Q145.1 27.6 148.3 24.7Q151.5 21.9 156.9 21.9Q162.4 21.9 165.6 24.7Q168.8 27.6 168.8 32.3V44.3Q168.8 49.2 165.6 52Q162.5 54.7 156.9 54.7Q151.4 54.7 148.3 52Q145.1 49.2 145.1 44.3ZM160 43.6V32.9Q160 31.4 159.1 30.4Q158.3 29.4 156.9 29.4Q155.5 29.4 154.7 30.4Q153.9 31.4 153.9 32.9V43.6Q153.9 45.2 154.7 46.2Q155.5 47.2 156.9 47.2Q158.3 47.2 159.1 46.2Q160 45.2 160 43.6ZM189.8 22.6Q190.3 22.9 190.2 23.6L189 30.8Q189 31.5 188.2 31.3Q187.5 31.1 186.5 31.1Q185.6 31.1 184.9 31.3Q183.4 31.6 182.6 33Q181.7 34.5 181.7 36.4V53.4Q181.7 53.8 181.5 54Q181.3 54.2 181 54.2H173.7Q173.4 54.2 173.2 54Q173 53.8 173 53.4V23.1Q173 22.8 173.2 22.6Q173.4 22.4 173.7 22.4H181Q181.3 22.4 181.5 22.6Q181.7 22.8 181.7 23.1V25.5Q181.7 25.8 181.8 25.8Q181.9 25.9 182 25.7Q183.7 22 187.2 22Q188.9 22 189.8 22.6ZM192.2 44.3V32.3Q192.2 27.6 195.3 24.7Q198.5 21.9 204 21.9Q209.5 21.9 212.6 24.7Q215.8 27.6 215.8 32.3V44.3Q215.8 49.2 212.7 52Q209.5 54.7 204 54.7Q198.4 54.7 195.3 52Q192.2 49.2 192.2 44.3ZM207.1 43.6V32.9Q207.1 31.4 206.2 30.4Q205.3 29.4 204 29.4Q202.6 29.4 201.8 30.4Q200.9 31.4 200.9 32.9V43.6Q200.9 45.2 201.8 46.2Q202.6 47.2 204 47.2Q205.3 47.2 206.2 46.2Q207.1 45.2 207.1 43.6ZM219.2 45.4V45Q219.2 44.7 219.4 44.5Q219.6 44.3 219.9 44.3H226.7Q227 44.3 227.2 44.5Q227.5 44.7 227.5 45V45.2Q227.5 46.5 228.4 47.3Q229.3 48.2 230.7 48.2Q231.9 48.2 232.6 47.5Q233.4 46.7 233.4 45.6Q233.4 44.3 232.2 43.5Q231 42.7 229.5 42.2Q228.1 41.7 227.5 41.5Q224.1 40.2 221.8 38Q219.5 35.8 219.5 31.7Q219.5 27.2 222.4 24.6Q225.4 21.9 230.4 21.9Q235.5 21.9 238.5 24.7Q241.5 27.4 241.5 32.1Q241.5 32.4 241.3 32.6Q241.1 32.8 240.8 32.8H234.2Q233.9 32.8 233.6 32.6Q233.4 32.4 233.4 32.1V31.6Q233.4 30.3 232.6 29.5Q231.9 28.8 230.6 28.8Q229.3 28.8 228.6 29.6Q227.8 30.4 227.8 31.6Q227.8 33 229.1 33.9Q230.4 34.7 233 35.7Q235.6 36.7 237.5 37.7Q239.4 38.8 240.8 40.6Q242.2 42.5 242.2 45.4Q242.2 49.7 239 52.2Q235.9 54.7 230.7 54.7Q225.4 54.7 222.3 52.2Q219.2 49.7 219.2 45.4ZM268.9 32.2V53.5Q268.9 53.8 268.7 54Q268.5 54.2 268.2 54.2H260.9Q260.6 54.2 260.4 54Q260.2 53.8 260.2 53.5V52.1Q260.2 52 260.1 51.9Q260 51.8 259.8 52Q257.8 54.6 253.5 54.7Q249.9 54.7 247.3 52.8Q244.6 50.8 244.6 45.2Q244.6 39.4 247.8 37.3Q251 35.1 257 35.1H259.9Q260.2 35.1 260.2 34.8V33.2Q260.2 31.6 259.3 30.5Q258.4 29.4 257 29.4Q256 29.4 255.3 30Q254.6 30.7 254.4 31.9Q254.3 32.6 253.6 32.6L246.1 32.5Q245.4 32.5 245.4 31.8Q245.7 27.3 248.9 24.6Q252.1 21.9 257.1 21.9Q262.4 21.9 265.7 24.7Q268.9 27.6 268.9 32.2ZM260.2 44.5V41.5Q260.2 41.2 259.9 41.2H257.4Q255.7 41.2 254.7 42.2Q253.6 43.2 253.6 44.8Q253.6 46.4 254.4 47.2Q255.2 48 256.5 48Q257.9 48 259.1 47Q260.2 46.1 260.2 44.5Z" fill="#f8a5c2"/></svg></header>
+<nav class="tabs" aria-label="Onderdelen"><a href="index.html#koers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20L8 9l4 5 5-10 5 16z"/></svg>Voorspelling</a><a href="ranglijst.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7h5V8h6v4h5v9zM9 14v7M15 12v9"/></svg>Ranglijst</a><a href="index.html#analyse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h3"/></svg>Analyse</a><a href="index.html#uitslag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3M5 4h14l-3 4 3 4H5"/></svg>Uitslagen</a><a href="index.html#test"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Test</a></nav>
+
+<main id="v-koers">
+<style>
+.kop{background:var(--roze);color:var(--zwart);padding-bottom:0}.kies{display:flex;gap:8px;margin-bottom:18px}.kies select{flex:1}
+.kop button,.kop select{background:#fff;color:var(--zwart);border-color:var(--zwart)}
+.kop svg{display:block;width:100%;height:84px;margin-top:12px}
+details{border-bottom:1px solid var(--lijn)}summary{display:grid;grid-template-columns:44px minmax(0,1fr) 58px 58px;gap:10px;align-items:center;padding:10px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.rug{background:#fff;color:var(--zwart);border:1.5px solid var(--zwart);border-radius:4px;text-align:center;font-size:24px;padding:7px 0}
+.naam{font-weight:600}.balk{height:7px;background:var(--lijn);margin-top:5px}.balk i{display:block;height:100%;background:var(--diep)}
+.pct{text-align:right;font-size:24px}.pct.p{font-size:20px;color:var(--zacht)}.hd{display:grid;grid-template-columns:minmax(0,1fr) 58px 58px;gap:10px;text-align:right}.hd :first-child{text-align:left}
+.uitleg{padding:0 0 14px 54px}.uitleg ul{margin:0 0 10px;padding-left:18px}.weg button{margin:4px 6px 4px 0}#sl summary{display:block;font-weight:600;min-height:44px}textarea{width:100%;font:inherit;font-size:16px;min-height:130px;border-radius:6px;border:1.5px solid var(--lijn);background:var(--bg);color:var(--ink);padding:10px}#sl button{margin:8px 8px 14px 0}
+</style>
+<section class="kop b"><div class="kies"><button id="vorige" aria-label="Vorige koers">‹</button><select id="kiesKoers" aria-label="Koers"></select><button id="volgende" aria-label="Volgende koers">›</button></div>
+<h1 id="kNaam"></h1><div class="kies" id="watRij" style="margin:12px 0 4px" hidden><select id="wat" aria-label="Klassement of etappe"></select><select id="terrein" aria-label="Terrein van deze etappe" hidden></select></div><p id="kInfo"></p><p id="kParcours"></p><svg id="profiel" viewBox="0 0 400 84" preserveAspectRatio="none" aria-hidden="true"></svg></section>
+<style id="pcStijl"></style><section class="b" id="parc" style="padding-bottom:0" hidden></section>
+<section class="b"><div class="hd z"><span>Tik op een renster voor uitleg</span><span>Winst</span><span>Podium</span></div><div id="lijst"></div>
+<div id="vormInfo"></div><p id="rest" class="z"></p><p id="tussen" class="z" hidden></p><div id="weg" class="weg"></div>
+<details id="sl"><summary>Startlijst plakken</summary><label for="slTekst" class="z" style="font-weight:400">Eén renster per regel. Rugnummers, landen en ploegen mogen erbij staan.</label><textarea id="slTekst"></textarea><button id="slOk">Gebruik startlijst</button><button id="slWeg" hidden>Verwijder startlijst</button></details><p id="slInfo" class="z" role="status"></p></section>
+</main>
+
+<main id="v-analyse" hidden>
+<style>.an{display:grid;grid-template-columns:minmax(0,1fr);gap:2px}.an>summary{display:block;padding:14px 0;min-height:44px}.an .k{font-size:22px}.anin{padding:0 0 16px}.anin p{margin:0 0 10px}.anin b{display:block}.vormt{margin-top:10px}</style>
+<section class="b" style="background:var(--roze);color:var(--zwart)"><h1>Zo ging het</h1><p>Van elke gereden koers een samenvatting. Wat eruit komt, telt mee in de volgende voorspellingen.</p><div class="kies" style="margin:14px 0 0"><select id="anJaar" aria-label="Seizoen"></select><select id="anSoort" aria-label="Soort koers"><option value="wwt">WorldTour</option><option value="top">WK, EK en Spelen</option><option value="pro">ProSeries</option></select></div></section>
+<section class="b"><div id="anLijst"></div>
+<h2 style="margin-top:28px">Zo telt een analyse mee</h2><p>Na elke koers vergelijkt de app de uitslag met wat ze vooraf verwachtte. Wie beter reed dan verwacht krijgt de weken erna wat meer kans, wie slechter reed wat minder. Na dertig dagen telt dat nog half. Rijden haar ploeggenoten goed, dan helpt dat ook.</p><p>Een heuvelkoers zegt daarbij meer over een andere heuvelkoers dan over een vlakke. Dit werkt bij WorldTour-koersen en etappes. Bij kleinere koersen werd de voorspelling er niet beter van.</p><p>Verwacht geen wonderen. Over 2022 t/m 2025 gaf het een kleine verbetering. In de test op 2026 maakte het bijna geen verschil: de winnares kwam 18 in plaats van 17 van de 25 keer uit onze top 5, maar de winstkansen waren gemiddeld iets minder scherp.</p></section>
+</main>
+
+<main id="v-test" hidden>
+<style>.cijfers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.cijfers .k{font-size:clamp(26px,8.4vw,40px)}.r{border-bottom:1px solid var(--lijn);padding:12px 0}.r .k{font-size:21px}#v-test .kies select{flex:1 1 140px;max-width:100%}.raak{color:var(--diep);font-weight:600}</style>
+<section class="b" style="background:var(--roze);color:var(--zwart)"><h1>Hoe goed zat het model?</h1><div class="kies" style="margin:14px 0 0;flex-wrap:wrap"><select id="jaar" aria-label="Seizoen" style="background:#fff;color:#26101b"></select><select id="doel" aria-label="Onderdeel" style="background:#fff;color:#26101b"><option value="eind">Koersen en eindklassementen</option><option value="overig">Koersen onder de WorldTour</option><option value="etappe">Etappes</option><option value="onderweg">Na elke etappe</option><option value="punten">Puntenklassementen</option><option value="berg">Bergklassementen</option><option value="jongeren">Jongerenklassementen</option></select><select id="metStart" aria-label="Startlijst" style="background:#fff;color:#26101b"><option value="1">Met startlijst</option><option value="">Zonder startlijst</option></select></div><div id="cijfers" class="cijfers"></div></section>
+<section class="b"><p class="z" id="testUitleg"></p><div id="testLijst"></div></section>
+</main>
+
+<main id="v-uitslag" hidden>
+<style>form{display:grid;gap:12px;margin:14px 0}label{display:grid;gap:4px;font-weight:600}form button{background:var(--roze);color:var(--zwart);border-color:var(--zwart)}.u{display:flex;gap:12px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--lijn);padding:10px 0}.u button{flex:none}#fout{color:light-dark(#b3141c,#ff9b94);margin:0;font-weight:600}</style>
+<section class="b"><h1>Uitslag invullen</h1><p>Elke uitslag telt meteen mee in de volgende voorspellingen.</p>
+<form id="f" novalidate><label>Koers<select id="fk"></select></label><label>Winnaar<input id="f1" list="namen" autocomplete="off"></label><label>Tweede<input id="f2" list="namen" autocomplete="off"></label><label>Derde<input id="f3" list="namen" autocomplete="off"></label><datalist id="namen"></datalist><label>Of plak de hele uitslag<span class="z" style="font-weight:400">Eén renster per regel, met tijd erachter als die er is. Dan telt ook de tussenstand van een ronde mee.</span><textarea id="uitTekst"></textarea></label><p id="fout" role="alert"></p><button>Uitslag opslaan</button><p id="gelukt" role="status" class="z" style="margin:0"></p></form>
+<div id="nieuwAn"></div><h2>Officiële uitslagen</h2><p class="z" style="margin-top:6px">Nieuwe officiële uitslagen komen mee met een update van de app. Tot die tijd vul je ze zelf in. Een officiële uitslag vervangt die van jou.</p><div id="auto"></div>
+<h2 style="margin-top:24px">Door jou ingevuld</h2><div id="mijn"></div><h2 style="margin-top:24px">Reservekopie</h2>
+<p class="z" id="opslag">Wat je invult staat alleen op dit apparaat. Verwijder je de app, dan ben je het kwijt. Bewaar daarom af en toe een reservekopie.</p><button id="kopie">Kopie bewaren</button> <button id="terug">Kopie terugzetten</button><input type="file" id="kopieBestand" accept=".json,application/json" hidden><p class="z" id="kopieInfo" role="status"></p></section>
+</main>
+<footer class="b z"><span id="bronnen"></span> Kalender 2027: UCI, via Domestique. Bijzonderheden: nieuwsberichten, met bron erbij. Parcoursen: organisaties, Cyclingnews en Cyclingstage. Jongerenklassement: afgeleid uit het eindklassement en de leeftijden bij de UCI.</footer>
+<script src="weer.js"></script><script src="uitslagen.js"></script><script src="nieuw.js"></script><script src="data.js"></script><script src="parcours.js"></script><script src="analyses.js"></script><script src="model.js"></script><script src="verslag.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),pct=x=>x<.01?'<1%':Math.round(x*100)+'%';
+const TYPE={sprint:'Vlak, vaak een sprint',kassei:'Kasseien en korte hellingen',heuvel:'Heuvels',klim:'Klimwerk, klassement'};
+const PROF={sprint:'M0 84V66Q60 60 120 65T240 62T330 66L400 60V84Z',kassei:'M0 84V66L50 62L70 40L88 62L140 60L160 34L180 61L225 58L245 30L266 60L310 57L332 26L352 56L400 52V84Z',heuvel:'M0 84V64Q40 60 65 36T120 56Q150 50 175 28T230 54Q265 48 290 22T345 48Q375 40 400 14V84Z',klim:'M0 84V72L60 64L130 24L175 58L215 50L275 8L318 48L345 40L400 2V84Z'};
+let S={uit:[],zonder:{},start:{},terrein:{}};try{S={...S,...JSON.parse(localStorage.koersrekenaar||'{}')}}catch{}
+$('pcStijl').textContent=Parcours.css;
+let doc=null,vuil=false,rij=Promise.resolve();
+const lokaal=()=>{try{localStorage.koersrekenaar=JSON.stringify(S)}catch{}};
+const online=()=>{const s=JSON.parse(JSON.stringify(S));rij=rij.then(()=>doc.set(s)).catch(()=>{$('opslag').textContent='Online bewaren lukte niet. Het staat wel in deze browser.'})};
+const bewaar=()=>{lokaal();vuil=true;if(doc)online()};
+// In Claude wordt alles online bewaard, daarbuiten alleen in de browser.
+async function koppel(){try{const db=await window.claude?.use?.('db');if(!db)return;const d=db.doc('staat/app'),s=await d.get();if(s.metadata?.fromCache)return;
+  const o=s.exists?JSON.parse(JSON.stringify(s.data())):null;
+  if(o)S=vuil?{uit:[...(o.uit||[]).filter(u=>!S.uit.some(x=>uk(x)===uk(u))),...S.uit],zonder:{...o.zonder,...S.zonder},start:{...o.start,...S.start},terrein:{...o.terrein,...S.terrein}}:{uit:[],zonder:{},start:{},terrein:{},...o};
+  doc=d;lokaal();if(vuil||(!o&&S.uit.length))online();$('opslag').textContent='Wat je invult wordt online bewaard en staat ook op je andere apparaten.';route(true)}catch{}}
+const nu=new Date(),vandaag=[nu.getFullYear(),nu.getMonth()+1,nu.getDate()].map(x=>String(x).padStart(2,'0')).join('-');
+const KL0=new Set(['punten','berg','jongeren']);
+const jaar=k=>k.eind.slice(0,4),sleutel=k=>k.koers+k.eind,K=[...DATA.kalender,...DATA.overig],uk=u=>u.koers+u.datum+(u.etappe||'')+(KL0.has(u.niveau)?u.niveau:''),naam=k=>DATA.koersen[k].naam;
+const datum=s=>new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8)).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
+const data=()=>{const vast=new Set(DATA.uitslagen.map(uk)),eigen=S.uit.filter(u=>!vast.has(uk(u))).map(u=>({...u,start:(K.find(k=>k.koers===u.koers&&k.start<=u.datum&&k.eind>=u.datum)||{}).start,zonder:S.zonder[u.koers+u.datum],alleen:S.start[u.koers+u.datum]}));return{...DATA,uitslagen:[...DATA.uitslagen,...eigen].sort((a,b)=>a.datum<b.datum?-1:a.datum>b.datum?1:0)}};
+let wat='eind',nr=K.findIndex(k=>k.eind>=vandaag);if(nr<0)nr=K.length-1;
+
+const TER={sprint:'Vlak',kassei:'Kasseien',heuvel:'Heuvels',klim:'Bergen',tijdrit:'Tijdrit',ploegentijdrit:'Ploegentijdrit'},KL={eind:'Eindklassement',punten:'Puntenklassement',berg:'Bergklassement',jongeren:'Jongerenklassement'};
+const plus=(s,n)=>{const d=new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8)+n);return[d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('-')};
+let rolVan={};const rol=s=>rolVan[s]||(rolVan={[s]:Model.rollen(DATA,s)})[s];   // onthoudt de laatste koers
+const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
+const isRonde=k=>k.start!==k.eind;
+// Etappes van een ronde: bekende route, anders het terrein van de vorige editie. Eigen keuze gaat voor.
+function etappes(k){const n=Math.round((Date.parse(k.eind)-Date.parse(k.start))/864e5)+1,vast=DATA.etappes[k.koers],vorig=DATA.uitslagen.filter(u=>u.niveau==='etappe'&&u.koers===k.koers),j=vorig.length?vorig[vorig.length-1].datum.slice(0,4):'';
+  return Array.from({length:n},(_,i)=>{const e=i+1,v=vast&&vast[i],o=vorig.find(u=>u.etappe===e&&u.datum.startsWith(j)),eigen=(S.terrein||{})[sleutel(k)+'-'+e];
+    return{nr:e,datum:plus(k.start,i),route:v?v[0]:'',terrein:eigen||(v?v[1]:o?o.type:'heuvel'),km:v?v[2]:0,extra:v?v[3]:'',bekend:!!v,eigen:!!eigen}})}
+const heeftBerg=k=>DATA.uitslagen.some(u=>u.niveau==='berg'&&u.koers===k.koers);
+const plekNaam=w=>esc(naam(w.koers).replace(/ 20\d\d$/,""))+(w.etappe?', etappe '+w.etappe:'')+(w.klassement?', '+KL[w.klassement].toLowerCase():'');
+function toonKoers(){
+  const k=K[nr],type=DATA.koersen[k.koers].type,z=S.zonder[sleutel(k)]||[];
+  try{sessionStorage.koersKeuze=JSON.stringify({nr,wat})}catch{}
+  $('kiesKoers').value=nr;$('vorige').disabled=!nr;$('volgende').disabled=nr===K.length-1;
+  $('kNaam').textContent=naam(k.koers);
+  const R=isRonde(k),E=R?etappes(k):[];if(!R||(wat[0]==='e'&&+wat.slice(1)>E.length)||(wat==='berg'&&!heeftBerg(k)))wat='eind';
+  $('watRij').hidden=!R;if(R)$('wat').innerHTML=Object.keys(KL).filter(x=>x!=='berg'||heeftBerg(k)).map(x=>`<option value="${x}">${KL[x]}</option>`).join('')+E.map(e=>`<option value="e${e.nr}">Etappe ${e.nr}: ${TER[e.terrein].toLowerCase()}</option>`).join('');$('wat').value=wat;
+  const et=/^e\d/.test(wat)?E[+wat.slice(1)-1]:null,tp=et?et.terrein:k.geschat?S.terrein[sleutel(k)+'-0']||type:type;$('terrein').hidden=!et&&!k.geschat;$('wat').hidden=!R;if(k.geschat){$('watRij').hidden=false;$('terrein').innerHTML=['sprint','kassei','heuvel','klim'].map(t=>`<option value="${t}">${TER[t]}</option>`).join('');$('terrein').value=tp}if(et){$('terrein').innerHTML=Object.keys(TER).map(t=>`<option value="${t}">${TER[t]}</option>`).join('');$('terrein').value=et.terrein}
+  $('kInfo').textContent=et?datum(et.datum)+'. '+(et.route?et.route+(et.km?', '+String(et.km).replace('.',',')+' km':'')+'.':''):(!R?datum(k.start):datum(k.start).replace(/ \d+$/,'')+' t/m '+datum(k.eind))+'. '+TYPE[tp]+'.';if(k.geschat)$('kInfo').textContent='Rond '+datum(k.start)+' (datum geschat). '+(k.pro?'ProSeries':'Klasse 1')+'.';
+  $('kParcours').textContent=et?(et.bekend?et.extra:et.eigen?'Terrein door jou gekozen.':'Route nog niet in de app. Het terrein is overgenomen van de vorige editie, pas het hierboven aan als de route bekend is.'):k.geschat?'Het terrein is afgeleid uit de vorige uitslag. Klopt het niet, pas het dan hierboven aan.':DATA.parcours[k.koers]||'';
+  const pc=Parcours.data[k.koers],px=pc?R?et?(pc.etappes||[])[et.nr-1]:null:pc:null;
+  $('profiel').innerHTML=`<path d="${Parcours.heeftVorm(px)?Parcours.vorm(px):PROF[tp]||PROF.sprint}" fill="#26101b"/>`;
+  $('parc').hidden=!px&&!(pc&&pc.zwaarst&&wat==='eind');$('parc').innerHTML=px?'<h2>Parcours</h2>'+Parcours.toon(px)+Parcours.onder(pc,+jaar(k)):pc&&pc.zwaarst&&wat==='eind'?`<h2>Parcours</h2><p>De route van ${jaar(k)} is nog niet verwerkt. Dit ${pc.zwaarst.length>1?'waren de zwaarste etappes':'was de zwaarste etappe'} van ${pc.jaar}.</p>`+pc.zwaarst.map(x=>`<p><b>Etappe ${x.nr}: ${esc(x.naam)}</b></p>`+Parcours.toon(x)).join('')+`<p class="z">Bron: ${esc(pc.bron)}.</p>`:'';
+  const ploeg=tp==='ploegentijdrit',gereden=R?data().uitslagen.filter(u=>u.koers===k.koers&&u.niveau==='etappe'&&u.datum>=k.start&&u.datum<=k.eind).map(u=>u.datum).sort().pop():0,dag=et?et.datum:gereden?plus(gereden,1):k.start;
+  const v=ploeg?{lijst:[],alle:[]}:Model.voorspel(data(),k.koers,dag,{start:R?k.start:undefined,nog:E.filter(e=>e.datum>=dag).map(e=>e.terrein),zonder:z,alleen:S.start[sleutel(k)]||k.vorige,doel:et?'etappe':k.geschat?'overig':wat,terrein:et||k.geschat?tp:undefined}),l=v.lijst.slice(0,10),m=l[0]?.win||1,T=v.stand&&v.stand.n?v.stand:null;
+  $('tussen').hidden=!T;if(T)$('tussen').textContent=`Hierin tellen ${T.n===1?'1 gereden etappe':T.n+' gereden etappes'} mee`+(T.tijden?', met de tijdsverschillen.':'. Plak bij Uitslagen de hele uitslag met tijden, dan telt ook de tussenstand mee.');
+  const soortRenster=rol(k.start),jr=k.start.slice(0,4),kop={};for(const r of v.alle){const p=DATA.ploeg(r.naam,jr);if(p&&!kop[p])kop[p]=r.naam}
+  $('lijst').innerHTML=l.map((r,i)=>{const p=DATA.ploeg(r.naam,jr);return `<details><summary><span class="rug k">${i+1}</span><span><span class="naam">${esc(r.naam)}</span><span class="z" style="display:block;line-height:1.3">${esc([p,soortRenster(r.naam)].filter(Boolean).join(', '))}</span><span class="balk" style="display:block"><i style="width:${r.win/m*100}%"></i></span></span><span class="pct k">${pct(r.win)}</span><span class="pct p k">${pct(r.podium)}</span></summary><div class="uitleg">${T&&T.tijden&&T.achter.has(r.naam)?`<p>${T.achter.get(r.naam)?'Staat ongeveer '+mmss(T.achter.get(r.naam))+' achter de leidster.':'Staat bovenaan in de tussenstand.'}</p>`:''}${vormZin(r)}${p?`<p>${kop[p]===r.naam?'Sterkste kans van haar ploeg, dus waarschijnlijk kopvrouw.':'Ploeggenoot '+esc(kop[p])+' heeft hier meer kans, dus misschien rijdt ze in haar dienst.'}</p>`:''}<p class="z">Telt het zwaarst mee:</p><ul>${r.waarom.map(w=>`<li>${w.plek}e in ${plekNaam(w)} ${w.jaar}</li>`).join('')}</ul><button data-weg="${esc(r.naam)}">Start niet</button><p><a href="ranglijst.html#renster=${encodeURIComponent(r.naam)}" style="color:var(--diep);display:inline-block;padding:10px 0">Bekijk haar scores in de ranglijst</a></p></div></details>`}).join('');
+  $('rest').textContent=ploeg?'Een ploegentijdrit wint een ploeg, geen renster. Die voorspelt de app nog niet.':`Overige kans: ${pct(Math.max(0,1-l.reduce((s,r)=>s+r.win,0)))} voor ${v.alle.length-l.length} andere rensters samen.`;
+  // Wat de analyses hier bijdragen: vorm van dit moment en de vorige editie
+  const vor=data().uitslagen.filter(u=>u.koers===k.koers&&!u.etappe&&!KL0.has(u.niveau)&&u.datum<k.start).pop(),inVorm=v.vorm?v.lijst.filter(r=>r.vorm&&r.vorm.v>.15).sort((a,b)=>b.vorm.v-a.vorm.v).slice(0,3):[];
+  $('vormInfo').innerHTML=ploeg?'':`<h2 style="margin-top:24px">Uit de analyses</h2>`+(k.geschat?'':`<p><b>Vorm.</b> ${inVorm.length?'Reden de laatste weken beter dan verwacht: '+inVorm.map(r=>esc(r.naam)).join(', ')+'.':v.vorm&&v.vorm.size?'Niemand van de favorieten valt nu echt op.':'Er zijn nu geen recente koersen, dus vorm telt nog niet mee. Dat begint na de eerste uitslagen.'}</p>`)+(vor?`<p><b>Vorige keer, ${datum(vor.datum)}.</b> ${esc(Verslag.maak(data(),vor).verloop)} ${esc(Verslag.maak(data(),vor).verwacht)}</p>`:'');
+  const st=S.start[sleutel(k)];$('slWeg').hidden=!st;$('slInfo').textContent=st?`Startlijst actief: ${st.length} rensters herkend. Alleen zij krijgen een kans.`:k.geschat?'Zonder startlijst rekent het model met de rensters die er de vorige keer bij waren. Plak de startlijst voor een betere voorspelling.':'Zonder startlijst rekent het model met iedereen die het afgelopen jaar WorldTour reed. Met startlijst voorspelt het duidelijk beter.';
+  $('weg').innerHTML=z.length?'<p>Weggestreept, tik om terug te zetten:</p>'+z.map(n=>`<button data-terug="${esc(n)}">${esc(n)} ↩</button>`).join(''):'';
+}
+function actief(alles){const m=new Map(),l=data().uitslagen,j=l[l.length-1].datum.slice(0,4)-2+'';for(const u of l)if(alles||(u.datum.slice(0,4)>j&&!/^(junior|belofte|nk|klein2|etappe2)$/.test(u.niveau)))for(const r of u.starters||u.podium)m.set(r,(m.get(r)||0)+1);return m}
+function extra(u){if(u.etappe||KL[u.niveau])return'';const b=DATA.bijzonderheden.find(b=>b.koers===u.koers&&b.datum===u.datum),w=(DATA.weer||{})[u.koers+u.datum];
+  return(w?`<div class="z">Weer: ${Math.round(w.temp)} °C, ${w.regen<.5?'droog':String(w.regen).replace('.',',')+' mm regen'}, wind tot ${Math.round(w.wind)} km/u</div>`:'')+(b?`<div style="margin-top:6px">${esc(b.tekst)} <span class="z">Bron: ${esc(b.bron)}</span></div>`:'')}
+const woorden=s=>s.replace(/ł/gi,'l').replace(/ø/gi,'o').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[^a-z]+/).filter(Boolean);
+function herken(tekst){const regels=tekst.split(/[\n;,]+/).map(woorden).filter(r=>r.length>1),al=[...actief(true)].map(([n,x])=>{const[v,...a]=woorden(n);return{n,x,v,a}}),uit=new Set();
+  // per regel de beste kandidaat: hele voornaam gelijk gaat voor, daarna wie het vaakst startte
+  for(const r of regels){const k=al.filter(({v,a})=>a.length&&a.every(x=>r.includes(x))&&r.some(x=>!a.includes(x)&&x.startsWith(v.slice(0,2)))).sort((p,q)=>q.a.length-p.a.length||r.includes(q.v)-r.includes(p.v)||q.x-p.x)[0];if(k)uit.add(k.n)}
+  return[...uit]}
+// Leest een geplakte uitslag: volgorde, namen en tijdsverschillen
+function leesUitslag(tekst){
+  const al=[...actief(true)].map(([n,x])=>{const[v,...a]=woorden(n);return{n,x,v,a}}),gezien=new Set(),plek=[],uitval=[],tijden=[];let t0=null,vorig=0,herkend=0,metTijd=0;
+  for(const regel of tekst.split(/\n/)){
+    const r=woorden(regel);if(r.length<2||/\bDNS\b/i.test(regel))continue;
+    const k=al.filter(({v,a})=>a.length&&a.every(x=>r.includes(x))&&r.some(x=>!a.includes(x)&&x.startsWith(v.slice(0,2)))).sort((p,q)=>q.a.length-p.a.length||r.includes(q.v)-r.includes(p.v)||q.x-p.x)[0];
+    if(!k&&!/^\s*\d+[\s.)]/.test(regel))continue;   // kopregel of losse tekst
+    const n=k?k.n:regel.replace(/^\s*\d+[\s.)]*/,'').replace(/[+\d].*$/,'').trim();if(!n||gezien.has(n))continue;gezien.add(n);if(k)herkend++;
+    if(/\b(DNF|OTL|DSQ)\b/i.test(regel)){uitval.push(n);continue}
+    const m=regel.match(/(\+?)\s*(\d+(?:[:.h'’]\d{1,2}){1,2})["”]?\s*$/)||regel.match(/(\+)\s*(\d+)["”s]?\s*$/);
+    if(m){const s=m[2].split(/[:.h'’]/).reduce((a,b)=>a*60+ +b,0);metTijd++;if(!plek.length){t0=m[1]?null:s;vorig=0}else vorig=!m[1]&&t0&&s>=t0*.8?s-t0:s}
+    plek.push(n);tijden.push(vorig)}
+  return{plek,uitval,tijden:metTijd>1?tijden:null,herkend}}
+// Uitleg bij een renster: welke recente koersen haar kans verhogen of verlagen
+function vormZin(r){const f=r.vorm;if(!f||Math.abs(f.v)<.15)return'';const op=f.v>0,l=f.door.filter(x=>op?x.x>0:x.x<0).sort((a,b)=>Math.abs(b.x)-Math.abs(a.x)).slice(0,2);
+  return`<p><b>${op?'In vorm':'Minder in vorm'}.</b> ${l.map(({u})=>`${Model.analyse(DATA,u).verwacht.get(r.naam)}e verwacht en ${(u.starters||u.podium).indexOf(r.naam)+1}e geworden in ${plekNaam(u)}`).join('; ')}. Dat maakt haar kans hier ${op?'groter':'kleiner'}.</p>`}
+function verslagHtml(d,u){const z=Verslag.maak(d,u);return`<p>${esc(z.verloop)}</p>`+Object.keys(Verslag.NAAM).filter(k=>z[k]).map(k=>`<p><b>${Verslag.NAAM[k]}</b>${esc(z[k])}</p>`).join('')}
+let anD=null,anL=[];
+function toonAnalyse(){
+  const d=anD=data(),so=$('anSoort').value,al=d.uitslagen.filter(u=>!u.etappe&&!KL0.has(u.niveau)&&(u.niveau||d.koersen[u.koers].niveau)===so&&u.datum>'2021-08'),jr=[...new Set(al.map(u=>u.datum.slice(0,4)))].sort().reverse(),was=$('anJaar').value;
+  $('anJaar').innerHTML=jr.map(j=>`<option>${j}</option>`).join('');$('anJaar').value=jr.includes(was)?was:jr[0];
+  // Een ronde die nog bezig is heeft nog geen eindklassement: toon dan de laatste etappe
+  const af=new Set(al.map(u=>u.koers+u.datum.slice(0,4))),los=so==='wwt'?Object.values(Object.fromEntries(d.uitslagen.filter(u=>u.niveau==='etappe'&&u.type!=='ploegentijdrit'&&u.datum>'2021-08'&&!af.has(u.koers+u.datum.slice(0,4))).map(u=>[u.koers+u.datum.slice(0,4),u]))):[];
+  anL=[...al,...los].filter(u=>u.datum.startsWith($('anJaar').value)).sort((a,b)=>a.datum<b.datum?1:-1);
+  $('anLijst').innerHTML=anL.length?anL.map((u,i)=>`<details class="an" data-an="${i}"><summary><span class="k">${esc(naam(u.koers))}${u.etappe?', etappe '+u.etappe:''}</span><span class="z" style="display:block">${datum(u.datum)}</span><span style="display:block;margin-top:4px">${esc(Verslag.maak(d,u).verloop)}</span></summary><div class="anin"></div></details>`).join(''):'<p>Nog geen koersen.</p>';
+}
+$('anJaar').onchange=$('anSoort').onchange=()=>toonAnalyse();
+$('anLijst').addEventListener('toggle',e=>{const x=e.target,n=x.lastElementChild;if(!x.open||n.innerHTML)return;const u=anL[+x.dataset.an],z=Verslag.maak(anD,u),et=u.start&&u.start!==u.datum&&!u.etappe?anD.uitslagen.filter(v=>v.koers===u.koers&&v.niveau==='etappe'&&v.type!=='ploegentijdrit'&&v.datum>=u.start&&v.datum<=u.datum):[];
+  n.innerHTML=Object.keys(Verslag.NAAM).filter(k=>z[k]).map(k=>`<p><b>${Verslag.NAAM[k]}</b>${esc(z[k])}</p>`).join('')+extra(u)+(et.length?`<h2 style="margin:16px 0 8px;font-size:22px">Etappes</h2>`+et.map(v=>{const q=Verslag.maak(anD,v);return`<p><b>Etappe ${v.etappe}</b>${esc(q.verloop)} ${esc(q.verwacht)}</p>`}).join(''):'')},true);
+function toonTest(){
+  const d=data(),dl=$('doel').value,ow=dl==='onderweg',jr=[...new Set(d.uitslagen.filter(u=>dl==='eind'||ow?(u.niveau||d.koersen[u.koers].niveau)==='wwt':dl==='overig'?u.niveau==='pro'||u.niveau==='klein':u.niveau===dl&&(dl!=='etappe'||u.datum<'2027')).map(u=>u.datum.slice(0,4)))].filter(j=>j>(dl==='etappe'?'2023':'2021')).sort().reverse(),was=$('jaar').value;
+  $('jaar').innerHTML=jr.map(j=>`<option>${j}</option>`).join('');$('jaar').value=jr.includes(was)?was:jr[0];
+  const j=$('jaar').value,t=(ow?Model.tijdens(d,j):Model.terugtest(d,j,{doel:dl},!!$('metStart').value)).sort((a,b)=>a.datum<b.datum?1:a.datum>b.datum?-1:(b.na||0)-(a.na||0)),r=Model.rapport(t);
+  $('cijfers').innerHTML=[[r.winnaar1,r.n,'keer won de topfavoriet'],[r.winnaar5,r.n,'keer won iemand uit de top 5'],[r.podium10,r.n*3,'podiumplaatsen uit de top 10']].map(c=>`<div><div class="k">${c[0]}/${c[1]}</div>${c[2]}</div>`).join('');
+  $('testUitleg').textContent=(j<'2026'?'Let op: op de jaren voor 2026 is het model afgesteld. Alleen 2026 is een eerlijke test. ':'')+(ow?'Na elke etappe voorspelde het model opnieuw wie de ronde wint, met de tussenstand van dat moment.':dl==='etappe'?'Per etappe rekende het model met alles van vóór die dag, ook de eerdere etappes van dezelfde ronde.':'Per koers rekende het model alleen met uitslagen van vóór de eerste koersdag.')+($('doel').value!=='etappe'?'':' Alleen de etappes van Giro, Tour, Vuelta en UAE Tour, omdat daarvan het parcours vooraf bekend was.')+' Achter elke naam staat haar plek in de voorspelling.';
+  $('testLijst').innerHTML=t.map(u=>`<div class="r"><div class="k">${esc(naam(u.koers))}${u.etappe?', etappe '+u.etappe:u.na?', na etappe '+u.na:''}</div>${u.podium.map((n,i)=>`<div class="${u.plekken[i]&&u.plekken[i]<=(i?10:5)?'raak':''}">${i+1}. ${esc(n)} <span class="z">${!u.plekken[i]?'niet voorzien':u.plekken[i]>25?'voorspeld buiten de top 25':'voorspeld op '+u.plekken[i]}</span></div>`).join('')}<div class="z">Topfavoriet was ${esc(u.top[0]?.naam||'onbekend')}</div><div class="z">${u.bron?'Officiële uitslag: '+esc(u.bron):'Door jou ingevuld'}</div>${extra(u)}</div>`).join('');
+}
+function toonUitslag(){
+  const al=new Set(data().uitslagen.map(uk)),open=K.flatMap((k,i)=>k.geschat?[]:[...(isRonde(k)?etappes(k).filter(e=>e.terrein!=='ploegentijdrit').map(e=>[{koers:k.koers,datum:e.datum,etappe:e.nr},i+'-'+e.nr]):[]),[{koers:k.koers,datum:k.eind},i+'']]).filter(([u])=>!al.has(uk(u))),was=$('fk').value;
+  $('fk').innerHTML=open.map(([u,i])=>`<option value="${i}">${esc(naam(u.koers))}${u.etappe?', etappe '+u.etappe:i&&isRonde(K[+i])?', eindklassement':''}, ${datum(u.datum)}</option>`).join('');if(open.some(([,i])=>i==was))$('fk').value=was;
+  $('namen').innerHTML=[...actief().keys()].sort().map(n=>`<option value="${esc(n)}">`).join('');
+  const G=DATA.gezien,nw=DATA.uitslagen.map(u=>[u,G[u.koers+' '+u.datum+' '+u.niveau+' '+u.etappe]]).filter(x=>x[1]&&!KL[x[0].niveau]).sort((a,b)=>a[1]<b[1]?1:-1).slice(0,5);
+  $('auto').innerHTML=nw.length?nw.map(([u,g])=>`<div class="u"><div><b>${esc(naam(u.koers))}${u.etappe?', etappe '+u.etappe:''}</b><br>${u.podium.slice(0,3).map(esc).join(', ')}<br><span class="z">Koers op ${datum(u.datum)}, binnen op ${new Date(g).toLocaleString('nl-NL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</span></div></div>`).join(''):'<p class="z">Nog niets binnen.</p>';
+  $('mijn').innerHTML=S.uit.length?S.uit.map((u,i)=>`<div class="u"><div><b>${esc(naam(u.koers))}${u.etappe?', etappe '+u.etappe:''}</b><br>${u.podium.slice(0,3).map(esc).join(', ')}${u.starters?`<br><span class="z">${u.starters.length} rensters${u.tijden?', met tijden':''}</span>`:''}</div><button data-wis="${i}">Wis</button></div>`).join(''):'<p class="z">Nog niets. Vul na de eerste koers het podium in.</p>';
+}
+function vanLink(){const m=location.hash.match(/^#koers=(.+?)(?:-(\d+))?$/);if(!m)return;const i=K.findIndex(k=>k.koers===m[1]);if(i>=0){nr=i;wat=m[2]?'e'+m[2]:'eind'}history.replaceState(null,'','#koers')}
+function route(blijf){vanLink();const h=['koers','analyse','test','uitslag'].includes(location.hash.slice(1))?location.hash.slice(1):'koers';
+  for(const v of['koers','analyse','test','uitslag'])$('v-'+v).hidden=v!==h;
+  document.querySelectorAll('nav a').forEach(a=>{const x=a.hash==='#'+h;a.classList.toggle('aan',x);x?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  ({koers:toonKoers,analyse:toonAnalyse,test:toonTest,uitslag:toonUitslag})[h]();if(blijf!==true)scrollTo(0,0)}
+$('kiesKoers').innerHTML=[['WorldTour',k=>!k.geschat],['ProSeries',k=>k.geschat&&k.pro],['Klasse 1',k=>k.geschat&&!k.pro]].map(([t,f])=>`<optgroup label="${t}">${K.map((k,i)=>f(k)?`<option value="${i}">${esc(naam(k.koers))}</option>`:'').join('')}</optgroup>`).join('');
+$('kiesKoers').onchange=e=>{nr=+e.target.value;wat='eind';toonKoers()};$('vorige').onclick=()=>{nr--;wat='eind';toonKoers()};$('volgende').onclick=()=>{nr++;wat='eind';toonKoers()};
+$('wat').onchange=e=>{wat=e.target.value;toonKoers()};
+$('terrein').onchange=e=>{S.terrein={...S.terrein,[sleutel(K[nr])+'-'+(K[nr].geschat?0:wat.slice(1))]:e.target.value};bewaar();toonKoers()};
+$('jaar').onchange=$('doel').onchange=$('metStart').onchange=toonTest;
+$('v-koers').addEventListener('click',e=>{const b=e.target.closest('[data-weg],[data-terug]');if(!b)return;const s=sleutel(K[nr]),z=S.zonder[s]||[];
+  S.zonder[s]=b.dataset.weg?[...z,b.dataset.weg]:z.filter(n=>n!==b.dataset.terug);bewaar();toonKoers()});
+$('slOk').onclick=()=>{const n=herken($('slTekst').value);if(n.length<3){$('slInfo').textContent='Te weinig namen herkend. Zet voor- en achternaam van één renster op elke regel.';return}S.start[sleutel(K[nr])]=n;bewaar();$('slTekst').value='';$('sl').open=false;toonKoers()};
+$('slWeg').onclick=()=>{delete S.start[sleutel(K[nr])];bewaar();toonKoers()};
+$('f').onsubmit=e=>{e.preventDefault();const tekst=$('uitTekst').value.trim(),heel=tekst?leesUitslag(tekst):null,bekend=[...actief(true).keys()],p=heel?heel.plek.slice(0,3):['f1','f2','f3'].map(i=>{const t=$(i).value.trim().replace(/\s+/g,' ');return bekend.find(n=>n.toLowerCase()===t.toLowerCase())||t}),[ki,en]=$('fk').value.split('-'),k=K[+ki],et=en&&k?etappes(k)[en-1]:null,dt=et?et.datum:k&&k.eind;
+  const fout=$('fk').value===''?'Alle koersen zijn al ingevuld.':heel&&p.length<3?'In de geplakte tekst staan geen drie rensters. Zet elke renster op een eigen regel, met voor- en achternaam.':p.some(n=>!n)?'Vul alle drie de namen in.':new Set(p).size<3?'Je hebt dezelfde renster twee keer ingevuld.':dt>vandaag?'Deze koers is nog niet verreden.':'';
+  $('fout').textContent=fout;$('gelukt').textContent='';if(fout)return;S.uit.push({koers:k.koers,datum:dt,podium:heel?heel.plek.slice(0,20):p,...(heel&&heel.plek.length>20?{starters:[...heel.plek,...heel.uitval],tijden:heel.tijden}:{}),...(et?{etappe:et.nr,niveau:'etappe',type:et.terrein}:{})});bewaar();$('f').reset();$('gelukt').textContent=heel?`Opgeslagen: ${heel.plek.length+heel.uitval.length} rensters, ${heel.herkend} herkend, ${heel.tijden?'met':'zonder'} tijden. Winnaar: ${p[0]}.`:'Opgeslagen.';$('nieuwAn').innerHTML='<h2 style="margin-top:16px">Analyse</h2>'+verslagHtml(data(),data().uitslagen.find(u=>uk(u)===uk(S.uit[S.uit.length-1])));toonUitslag()};
+$('mijn').onclick=e=>{const b=e.target.closest('[data-wis]');if(b){S.uit.splice(+b.dataset.wis,1);bewaar();toonUitslag()}};
+const kInfo=t=>$('kopieInfo').textContent=t;
+$('kopie').onclick=async()=>{const f=new File([JSON.stringify({app:'koersrekenaar',...S})],'velorosa-kopie.json',{type:'application/json'});
+  if(navigator.canShare?.({files:[f]}))try{await navigator.share({files:[f]});return kInfo('Kopie gemaakt.')}catch(e){if(e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4);kInfo('Kopie gedownload.')};
+$('terug').onclick=()=>$('kopieBestand').click();
+const isObj=o=>o&&typeof o==='object'&&!Array.isArray(o);
+$('kopieBestand').onchange=async e=>{const b=e.target.files[0];e.target.value='';if(!b)return;
+  try{const o=JSON.parse(await b.text()),lijsten=x=>isObj(x)&&Object.values(x).every(l=>Array.isArray(l)&&l.every(n=>typeof n==='string'));
+    if(o.app!=='koersrekenaar'||!Array.isArray(o.uit)||!o.uit.every(u=>DATA.koersen[u.koers]&&/^\d{4}-\d\d-\d\d$/.test(u.datum)&&Array.isArray(u.podium)&&u.podium.length>2)||!lijsten(o.zonder)||!lijsten(o.start)||!isObj(o.terrein)||!Object.values(o.terrein).every(t=>TER[t]))throw 0;
+    S={uit:[...o.uit,...S.uit.filter(u=>!o.uit.some(x=>uk(x)===uk(u)))],zonder:{...S.zonder,...o.zonder},start:{...S.start,...o.start},terrein:{...S.terrein,...o.terrein}};bewaar();toonUitslag();kInfo('Kopie teruggezet: '+o.uit.length+(o.uit.length===1?' uitslag.':' uitslagen.'))}
+  catch{kInfo('Dit bestand is geen reservekopie van Velorosa.')}};
+$('bronnen').textContent=`Uitslagen: UCI DataRide, ${DATA.uitslagen.length} uitslagen en klassementen vanaf 2020, ook van beloften, junioren en nationale kampioenschappen. Transfers voor 2027 komen uit wielermedia. Rol en type renster berekent de app zelf.`;
+addEventListener('hashchange',route);
+const start=d=>{try{d=d||JSON.parse(sessionStorage.koersKeuze||'null')}catch{}if(K[d?.nr]){nr=d.nr;wat=d.wat||'eind'}route();if(d?.f)['fk','f1','f2','f3'].forEach((i,n)=>$(i).value=d.f[n])};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({nr,wat,f:['fk','f1','f2','f3'].map(i=>$(i).value)}));
+hot?.ready?hot.ready(start):start(hot?.data);
+koppel();
+}</script><script src="app.js"></script></body></html>

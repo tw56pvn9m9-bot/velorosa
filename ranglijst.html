@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Velorosa ranglijst</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icoon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Velorosa"><meta name="theme-color" content="#26101b">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0b14);--ink:light-dark(#26101b,#fbeef3);--zacht:light-dark(#6f5561,#c9aeba);--lijn:light-dark(#e8d0d9,#4a2c3a);--roze:#f8a5c2;--zwart:#26101b;--diep:light-dark(#b3125c,#ff9dbd);--kassei:light-dark(#1a45d8,#8fa8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.k{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,9vw,52px)}h2{font-size:28px}h3{font-size:21px;margin:16px 0 6px}p{margin:8px 0;max-width:62ch}
+.b{padding:20px max(16px,calc(50vw - 380px))}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:6px;border:1.5px solid var(--lijn);background:var(--bg);color:var(--ink);padding:8px 12px}
+button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--diep);outline-offset:2px}
+.z{color:var(--zacht);font-size:14px}[hidden]{display:none!important}
+.kop{background:var(--roze);color:var(--zwart);padding-bottom:14px}.kop p{margin-bottom:0}
+.kop select{background:#fff;color:var(--zwart);border-color:var(--zwart)}
+.rij1{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#delen{background:var(--zwart);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 max(8px,calc(50vw - 388px));position:sticky;top:env(safe-area-inset-top,0);z-index:2}
+#delen::-webkit-scrollbar{display:none}
+#delen button{flex:1 0 auto;background:none;border:0;border-bottom:4px solid transparent;border-radius:0;color:#fff;padding:12px 11px}#delen button[aria-pressed=true]{border-color:var(--roze)}#delen :focus-visible{outline-color:var(--roze);outline-offset:-4px}
+.filter{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.filter input{grid-column:1/-1}
+details{border-bottom:1px solid var(--lijn)}summary{display:grid;grid-template-columns:44px minmax(0,1fr) 52px;gap:12px;align-items:center;padding:10px 0;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.rug{background:#fff;color:var(--zwart);border:1.5px solid var(--zwart);border-radius:4px;text-align:center;font-size:24px;padding:7px 0}
+.naam{font-weight:600}.sub{display:block;line-height:1.3}.balk{display:block;height:7px;background:var(--lijn);margin-top:5px}.balk i{display:block;height:100%;background:var(--diep)}
+.sc{text-align:right;font-size:28px}.in{padding:0 0 18px 56px}
+.on{display:grid;grid-template-columns:86px minmax(0,1fr) 34px 52px;gap:8px;align-items:center;padding:3px 0}.on .balk{margin:0;height:10px}.on b,.on span:last-child{text-align:right}
+.in ul{margin:0;padding:0;list-style:none}.in li{display:grid;grid-template-columns:34px minmax(0,1fr) 74px;gap:8px;padding:4px 0}.in li>span:last-child{text-align:right}
+.jr{display:flex;gap:14px;flex-wrap:wrap}.jr .k{font-size:22px;display:block}
+@media(max-width:420px){.in{padding-left:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.knopje{background:none;border:0;border-bottom:1px solid var(--lijn);border-radius:0;width:100%;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;text-align:left;font-weight:400;padding:8px 0}
+</style><style id="pcStijl"></style><link rel="stylesheet" href="app.css"></head><body>
+<header class="merk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 275 64" role="img" aria-label="Velorosa"><path d="M6 34H13L23 22L30 29L43 10L51 34H58" fill="none" stroke="#f8a5c2" stroke-width="8.5" stroke-linejoin="miter" stroke-miterlimit="6"/><path d="M6 51H58" fill="none" stroke="#f8a5c2" stroke-width="8.5"/><path d="M86.3 53.6 77.4 11.7 77.4 11.4Q77.4 10.9 78 10.9H86Q86.8 10.9 86.8 11.5L91.1 38.8Q91.2 39.1 91.3 39.1Q91.4 39.1 91.5 38.8L95.7 11.5Q95.7 10.9 96.5 10.9H104.2Q105 10.9 104.8 11.7L95.9 53.6Q95.8 54.2 95.1 54.2H87.1Q86.4 54.2 86.3 53.6ZM127.8 41H114.2Q113.9 41 113.9 41.4V43.6Q113.9 45.2 114.7 46.2Q115.6 47.2 116.9 47.2Q118 47.2 118.8 46.5Q119.5 45.7 119.8 44.5Q120 43.9 120.6 43.9L127.7 44.3Q128 44.3 128.2 44.5Q128.5 44.7 128.4 45.1Q128 49.8 125.1 52.3Q122.2 54.7 116.9 54.7Q111.3 54.7 108.2 52Q105.1 49.2 105.1 44.3V32.3Q105.1 27.6 108.3 24.7Q111.4 21.9 116.9 21.9Q122.3 21.9 125.4 24.7Q128.6 27.6 128.6 32.3V40.3Q128.6 40.6 128.4 40.8Q128.1 41 127.8 41ZM113.9 32.9V35.3Q113.9 35.6 114.2 35.6H119.5Q119.8 35.6 119.8 35.3V32.9Q119.8 31.4 119 30.4Q118.2 29.4 116.9 29.4Q115.6 29.4 114.7 30.4Q113.9 31.4 113.9 32.9ZM132.4 53.5V11.6Q132.4 11.3 132.6 11.1Q132.8 10.9 133.1 10.9H140.4Q140.7 10.9 140.9 11.1Q141.1 11.3 141.1 11.6V53.5Q141.1 53.8 140.9 54Q140.7 54.2 140.4 54.2H133.1Q132.8 54.2 132.6 54Q132.4 53.8 132.4 53.5ZM145.1 44.3V32.3Q145.1 27.6 148.3 24.7Q151.5 21.9 156.9 21.9Q162.4 21.9 165.6 24.7Q168.8 27.6 168.8 32.3V44.3Q168.8 49.2 165.6 52Q162.5 54.7 156.9 54.7Q151.4 54.7 148.3 52Q145.1 49.2 145.1 44.3ZM160 43.6V32.9Q160 31.4 159.1 30.4Q158.3 29.4 156.9 29.4Q155.5 29.4 154.7 30.4Q153.9 31.4 153.9 32.9V43.6Q153.9 45.2 154.7 46.2Q155.5 47.2 156.9 47.2Q158.3 47.2 159.1 46.2Q160 45.2 160 43.6ZM189.8 22.6Q190.3 22.9 190.2 23.6L189 30.8Q189 31.5 188.2 31.3Q187.5 31.1 186.5 31.1Q185.6 31.1 184.9 31.3Q183.4 31.6 182.6 33Q181.7 34.5 181.7 36.4V53.4Q181.7 53.8 181.5 54Q181.3 54.2 181 54.2H173.7Q173.4 54.2 173.2 54Q173 53.8 173 53.4V23.1Q173 22.8 173.2 22.6Q173.4 22.4 173.7 22.4H181Q181.3 22.4 181.5 22.6Q181.7 22.8 181.7 23.1V25.5Q181.7 25.8 181.8 25.8Q181.9 25.9 182 25.7Q183.7 22 187.2 22Q188.9 22 189.8 22.6ZM192.2 44.3V32.3Q192.2 27.6 195.3 24.7Q198.5 21.9 204 21.9Q209.5 21.9 212.6 24.7Q215.8 27.6 215.8 32.3V44.3Q215.8 49.2 212.7 52Q209.5 54.7 204 54.7Q198.4 54.7 195.3 52Q192.2 49.2 192.2 44.3ZM207.1 43.6V32.9Q207.1 31.4 206.2 30.4Q205.3 29.4 204 29.4Q202.6 29.4 201.8 30.4Q200.9 31.4 200.9 32.9V43.6Q200.9 45.2 201.8 46.2Q202.6 47.2 204 47.2Q205.3 47.2 206.2 46.2Q207.1 45.2 207.1 43.6ZM219.2 45.4V45Q219.2 44.7 219.4 44.5Q219.6 44.3 219.9 44.3H226.7Q227 44.3 227.2 44.5Q227.5 44.7 227.5 45V45.2Q227.5 46.5 228.4 47.3Q229.3 48.2 230.7 48.2Q231.9 48.2 232.6 47.5Q233.4 46.7 233.4 45.6Q233.4 44.3 232.2 43.5Q231 42.7 229.5 42.2Q228.1 41.7 227.5 41.5Q224.1 40.2 221.8 38Q219.5 35.8 219.5 31.7Q219.5 27.2 222.4 24.6Q225.4 21.9 230.4 21.9Q235.5 21.9 238.5 24.7Q241.5 27.4 241.5 32.1Q241.5 32.4 241.3 32.6Q241.1 32.8 240.8 32.8H234.2Q233.9 32.8 233.6 32.6Q233.4 32.4 233.4 32.1V31.6Q233.4 30.3 232.6 29.5Q231.9 28.8 230.6 28.8Q229.3 28.8 228.6 29.6Q227.8 30.4 227.8 31.6Q227.8 33 229.1 33.9Q230.4 34.7 233 35.7Q235.6 36.7 237.5 37.7Q239.4 38.8 240.8 40.6Q242.2 42.5 242.2 45.4Q242.2 49.7 239 52.2Q235.9 54.7 230.7 54.7Q225.4 54.7 222.3 52.2Q219.2 49.7 219.2 45.4ZM268.9 32.2V53.5Q268.9 53.8 268.7 54Q268.5 54.2 268.2 54.2H260.9Q260.6 54.2 260.4 54Q260.2 53.8 260.2 53.5V52.1Q260.2 52 260.1 51.9Q260 51.8 259.8 52Q257.8 54.6 253.5 54.7Q249.9 54.7 247.3 52.8Q244.6 50.8 244.6 45.2Q244.6 39.4 247.8 37.3Q251 35.1 257 35.1H259.9Q260.2 35.1 260.2 34.8V33.2Q260.2 31.6 259.3 30.5Q258.4 29.4 257 29.4Q256 29.4 255.3 30Q254.6 30.7 254.4 31.9Q254.3 32.6 253.6 32.6L246.1 32.5Q245.4 32.5 245.4 31.8Q245.7 27.3 248.9 24.6Q252.1 21.9 257.1 21.9Q262.4 21.9 265.7 24.7Q268.9 27.6 268.9 32.2ZM260.2 44.5V41.5Q260.2 41.2 259.9 41.2H257.4Q255.7 41.2 254.7 42.2Q253.6 43.2 253.6 44.8Q253.6 46.4 254.4 47.2Q255.2 48 256.5 48Q257.9 48 259.1 47Q260.2 46.1 260.2 44.5Z" fill="#f8a5c2"/></svg></header>
+<header class="kop b"><div class="rij1"><h1>Koersranglijst</h1><select id="jaar" aria-label="Seizoen"></select></div><select id="koers" aria-label="Kies een koers of etappe" style="width:100%;margin-top:14px"></select><p id="wat"></p></header>
+<div id="delen" role="group" aria-label="Onderdeel"></div>
+<main class="b">
+<section id="route" hidden></section>
+<div class="filter"><input id="zoek" type="search" placeholder="Zoek een renster" aria-label="Zoek een renster" autocomplete="off"><select id="ploeg" aria-label="Ploeg"></select><select id="leeftijd" aria-label="Leeftijd"><option value="">Alle leeftijden</option><option value="22">Tot en met 22 jaar</option></select></div>
+<p class="z" id="info" role="status"></p><div id="lijst"></div><button id="meer" style="width:100%;margin-top:14px">Toon meer</button>
+</main>
+<footer class="b"><h2>Zo werkt de score</h2>
+<p>De beste van het gekozen seizoen krijgt 100. De rest wordt met haar vergeleken.</p>
+<p>Een plaats bij de eerste twintig levert punten op. Een WorldTour-koers telt het zwaarst en een uitslag van een jaar geleden telt nog half. Daarna delen we door het aantal starts, dus vaak meedoen zonder resultaat helpt niet.</p>
+<p>Sprinten telt alleen koersen waarin minstens twintig rensters samen aankwamen. Vlak telt alle vlakke koersen, ook als een vluchter won. Rondes zijn eindklassementen.</p>
+<h2>Score per parcours</h2>
+<p>Kies bovenaan een koers of etappe. Dan mengen we de scores van de onderdelen die daar tellen. Voor Vlaanderen zijn dat bijvoorbeeld kasseien, heuvels en sprinten. De verdeling is een eigen inschatting van de route.</p>
+<p>Dit laat zien wie bij het parcours past, niet wie er start of wie in vorm is. De winstkansen in de voorspelling kijken daar beter naar.</p>
+<h2>Terrein en hoogtemeters</h2>
+<p>Een uitslag telt alleen bij een terrein als de route bekend is, of als het terrein vrijwel zeker is. Dat laatste leidt de app af uit de rensters die vooraan eindigden. Bij een test op bekende koersen klopte dat in 94 van de 100 gevallen. Is het terrein onzeker, dan telt de uitslag alleen algemeen mee.</p>
+<p>Een heuvelkoers met veel hoogtemeters telt ook deels bij de bergen. Een zware bergrit telt zwaarder dan een lichte.</p>
+<p id="bron"></p>
+<p id="toets"></p>
+<p class="z">Uitslagen: UCI DataRide, vanaf 2020, bijgewerkt tot en met <span id="tot"></span>. Hoogtemeters: organisaties en wielermedia. Bronnen verschillen soms honderden meters. Kasseien en tijdrijden steunen op weinig koersen. Dit is een eigen berekening, geen officiële ranglijst.</p></footer>
+<script src="rangdata.js"></script><script src="parcours.js"></script><script src="passend.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),R=RANG,D=R.delen;
+const NAAM={alg:'Algemeen',vlak:'Vlak',sprint:'Sprinten',heuvel:'Heuvels',klim:'Bergen',kassei:'Kasseien',tijdrit:'Tijdrijden',ronde:'Rondes'};
+const WAT={alg:'Alle koersen samen.',vlak:'Vlakke koersen en etappes.',sprint:'Koersen die eindigden in een sprint van een grote groep.',heuvel:'Heuvelkoersen en heuveletappes.',klim:'Bergetappes, en deels zware heuvelkoersen.',kassei:'Koersen met kasseien.',tijdrit:'Individuele tijdritten.',ronde:'Eindklassementen van rondes.'};
+const plat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/ł/g,'l').replace(/ø/g,'o'),n1=x=>Math.round(x);
+const jaren=Object.keys(R.standen).sort().reverse(),nu=jaren[0];let deel='alg',jaar=nu,aantal=50,koers=null;$('pcStijl').textContent=Parcours.css;
+const pct=x=>Math.round(x*100)+'%',fitMem={},fit=f=>fitMem[f.s]=fitMem[f.s]||Passend.lijst(R,nu,f.m),fitPlek=f=>f.plek=f.plek||new Map(fit(f).map((x,i)=>[x.r[0],i+1]));
+// Bij welke komende koersen staat ze het hoogst? Koersen met dezelfde mix tellen één keer.
+function bestePlek(id){const gezien=new Set();return R.fit.filter(f=>f.eind>=vandaag).map(f=>({f,p:fitPlek(f).get(id)})).filter(x=>x.p).sort((a,b)=>a.p-b.p||a.f.dag.localeCompare(b.f.dag)).filter(x=>{const m=JSON.stringify(x.f.m);return gezien.has(m)?0:gezien.add(m)}).slice(0,5)}
+const vandaag=new Date().toISOString().slice(0,10);
+const dt=d=>new Date(d+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'2-digit'});
+// Plaatsen per seizoen en onderdeel, één keer berekend
+const mem={},stand=(j,d)=>mem[j+d]=mem[j+d]||(()=>{const k=D.indexOf(d)+1,l=(R.standen[j]||[]).filter(r=>r[k]>=0).sort((a,b)=>b[k]-a[k]),plek=new Map(l.map((r,i)=>[r[0],i+1]));return{l,plek,k}})();
+const rijVan=(j,r)=>(R.standen[j]||[]).find(x=>x[0]===r);
+function uitleg(r,j){const id=r[0];
+  const on=D.map((d,i)=>{const s=r[i+1];return`<div class="on"><span>${NAAM[d]}</span>${s<0?'<span class="z" style="grid-column:2/-1;text-align:left">Te weinig koersen</span>':`<span class="balk"><i style="width:${s}%"></i></span><b>${n1(s)}</b><span class="z">${stand(j,d).plek.get(id)}e</span>`}</div>`}).join('');
+  const k=D.indexOf(deel),h=jaren.slice().reverse().map(y=>{const x=rijVan(y,id);return x&&x[k+1]>=0?`<span><span class="k">${n1(x[k+1])}</span><span class="z">${y}</span></span>`:''}).filter(Boolean);
+  const b=j===nu?(R.best[id]||[]).filter(x=>deel==='alg'||x[3].includes(k-1)).slice(0,5):[];
+  return on+(h.length>1?`<h3>${NAAM[deel]} per seizoen</h3><div class="jr">${h.join('')}</div>`:'')+(b.length?`<h3>Telt het zwaarst mee</h3><ul>${b.map(x=>`<li><b>${x[2]}e</b><span>${esc(R.koersen[x[0]])}${x[5]||x[6]?`<span class="z sub">${x[5]?`${x[4]?String(x[4]).replace('.',',')+' km, ':''}${x[5].toLocaleString('nl-NL')} hoogtemeters`:'Terrein onzeker, telt alleen algemeen'}</span>`:''}</span><span class="z">${dt(x[1])}</span></li>`).join('')}</ul>`:'')+(j===nu?`<h3>Past het best bij</h3>${bestePlek(id).map(({f,p})=>`<button class="knopje" data-koers="${f.s}"><b>${p}e</b><span>${esc(f.naam)}${f.t?`<span class="z sub">${esc(f.t)}</span>`:''}</span></button>`).join('')}`:'')+(j===nu&&R.volgend[id]?`<p class="z">Rijdt in ${+nu+1} voor ${esc(R.volgend[id])}, volgens wielermedia.</p>`:'')}
+function toon(){
+  const F=koers&&fit(koers),{l,plek,k}=F?{l:F.map(x=>x.r),plek:fitPlek(koers),k:0}:stand(jaar,deel),sc=F?new Map(F.map(x=>[x.r[0],x.s])):null,W=r=>F?sc.get(r[0]):r[k],vorig=F?null:R.standen[jaar-1]?stand(jaar-1,deel).plek:null,q=plat($('zoek').value.trim()),p=$('ploeg').value,lft=+$('leeftijd').value;
+  const f=l.filter(r=>(!q||q.split(/\s+/).every(w=>plat(R.namen[r[0]]).includes(w)))&&(!p||r[D.length+1]===p)&&(!lft||(R.geboren[r[0]]&&jaar-R.geboren[r[0]]<=lft)));
+  $('wat').textContent=koers?'Telt mee: '+koers.m.map(([d,g])=>NAAM[d].toLowerCase()+' '+pct(g)).join(', ')+'.':WAT[deel];$('jaar').hidden=!!koers;route();$('info').textContent=f.length?`${f.length} ${f.length===1?'renster':'rensters'}. Tik op een naam voor alle scores.`:'Niemand gevonden. Misschien heeft ze op dit onderdeel te weinig koersen gereden, of past een filter niet.';
+  $('lijst').innerHTML=f.slice(0,aantal).map(r=>{const n=plek.get(r[0]),o=vorig&&vorig.get(r[0]),v=o?o-n:0,vs=!vorig?'':!o?'nieuw':v>0?'▲ '+v:v<0?'▼ '+-v:'gelijk',lf=R.geboren[r[0]]?jaar-R.geboren[r[0]]+' jaar':'';
+    return`<details data-r="${r[0]}"><summary><span class="rug k">${n}</span><span><span class="naam">${esc(R.namen[r[0]])}</span><span class="z sub">${esc([r[D.length+1],lf,vs].filter(Boolean).join(', '))}</span><span class="balk"><i style="width:${W(r)}%"></i></span></span><span class="sc k">${n1(W(r))}</span></summary><div class="in"></div></details>`}).join('');
+  $('meer').hidden=f.length<=aantal;
+  document.querySelectorAll('#delen button').forEach(b=>b.setAttribute('aria-pressed',!koers&&b.dataset.d===deel));
+}
+let getoond=0;
+function route(){const s=koers?koers.s:'';if(getoond===s)return;getoond=s;$('koers').value=s;$('route').hidden=!koers;if(!koers)return;
+  const pc=Parcours.data[koers.k],j=+koers.dag.slice(0,4),x=pc&&(koers.e?(pc.etappes||[])[koers.e-1]:pc.km?pc:null);
+  $('route').innerHTML=`<h2>${esc(koers.naam)}</h2>${koers.t?`<p>${esc(koers.t)}</p>`:''}`+(x?Parcours.toon(x)+Parcours.onder(pc,j):koers.e||(pc&&pc.etappes)?'':`<p class="z">De route van ${j} hebben we nog niet.</p>`)+`<p><a href="index.html#koers=${koers.s}" style="color:var(--diep)">Bekijk de winstkansen</a></p>`+'<h2 style="margin:20px 0 10px">Wie past hierbij?</h2>'}
+function kies(s,meld){koers=R.fit.find(f=>f.s===s)||null;if(koers){jaar=nu;$('jaar').value=nu;ploegen()}aantal=50;toon();if(meld)try{history.replaceState(null,'',koers?'#koers='+koers.s:location.pathname+location.search)}catch{}}
+{const g=[];for(const f of [...R.fit].sort((a,b)=>(a.eind<vandaag)-(b.eind<vandaag)||0)){let x=g.find(y=>y.k===f.k);if(!x)g.push(x={k:f.k,n:f.naam,l:[]});x.l.push(f)}
+$('koers').innerHTML='<option value="">Kies een koers of etappe</option>'+g.map(x=>x.l.length>1?`<optgroup label="${esc(x.n)}">${x.l.map(f=>`<option value="${f.s}">${esc(f.t)}</option>`).join('')}</optgroup>`:`<option value="${x.l[0].s}">${esc(x.n)}</option>`).join('')}
+$('koers').onchange=e=>kies(e.target.value,1);
+$('lijst').addEventListener('click',e=>{const b=e.target.closest('[data-koers]');if(b){$('zoek').value='';$('ploeg').value='';kies(b.dataset.koers,1);scrollTo(0,0)}});
+// Links van buiten: #koers=tdf-9 of #renster=Demi Vollering
+function vanLink(){const[a,b]=decodeURIComponent(location.hash.slice(1)).split('=');if(a==='koers')kies(b);else if(a==='renster'){kies('');$('zoek').value=b||'';toon();const d=$('lijst').querySelector('details');if(d){d.open=true;d.scrollIntoView({block:'center'})}}}
+$('lijst').addEventListener('toggle',e=>{const d=e.target;if(d.open&&!d.lastChild.innerHTML)d.lastChild.innerHTML=uitleg(rijVan(jaar,+d.dataset.r),jaar)},true);
+$('delen').innerHTML=D.map(d=>`<button data-d="${d}">${NAAM[d]}</button>`).join('');
+$('delen').onclick=e=>{const b=e.target.closest('button');if(!b)return;deel=b.dataset.d;kies('',1);b.scrollIntoView({block:'nearest',inline:'center'})};
+$('jaar').innerHTML=jaren.map(j=>`<option>${j}</option>`).join('');
+function ploegen(){const w=$('ploeg').value,t={};for(const r of R.standen[jaar]){const p=r[D.length+1];if(p)t[p]=(t[p]||0)+1}const l=Object.keys(t).filter(p=>t[p]>7).sort((a,b)=>a.localeCompare(b));$('ploeg').innerHTML='<option value="">Alle ploegen</option>'+l.map(p=>`<option>${esc(p)}</option>`).join('');$('ploeg').value=l.includes(w)?w:''}
+$('jaar').onchange=e=>{jaar=e.target.value;aantal=50;ploegen();toon()};
+$('zoek').oninput=$('ploeg').onchange=$('leeftijd').onchange=()=>{aantal=50;toon()};
+$('meer').onclick=()=>{aantal+=100;toon()};
+$('tot').textContent=new Date(R.bijgewerkt+'T12:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'});
+const T=R.toets;$('toets').textContent=`Klopt het een beetje? In ${T.jaar} stond de winnares in ${T.top5} van de ${T.n} grote koersen en etappes vooraf bij de vijf hoogste scores aan de start. In ${T.top1} daarvan had ze de hoogste.`;
+const B=R.bron;$('bron').textContent=`Van de grote koersen en etappes in ${T.jaar} is het terrein bij ${B.route} bekend, bij ${B.berekend} afgeleid en bij ${B.onbekend} onzeker. Van ${B.hm} hebben we de hoogtemeters.`;
+ploegen();toon();addEventListener('hashchange',vanLink);vanLink();
+}</script><nav class="tabs" aria-label="Onderdelen"><a href="index.html#koers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20L8 9l4 5 5-10 5 16z"/></svg>Voorspelling</a><a href="ranglijst.html" class="aan" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7h5V8h6v4h5v9zM9 14v7M15 12v9"/></svg>Ranglijst</a><a href="index.html#analyse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7M9 7h3"/></svg>Analyse</a><a href="index.html#uitslag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V3M5 4h14l-3 4 3 4H5"/></svg>Uitslagen</a><a href="index.html#test"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>Test</a></nav><script src="app.js"></script></body></html>

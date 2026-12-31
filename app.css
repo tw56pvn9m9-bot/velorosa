@@ -1,0 +1,16 @@
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(lettertypen/barlow-latin-ext-400.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(lettertypen/barlow-latin-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(lettertypen/barlow-latin-ext-600.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(lettertypen/barlow-latin-600.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(lettertypen/condensed-latin-ext-700.woff2) format("woff2");unicode-range:U+0100-02FF,U+1E00-1EFF}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(lettertypen/condensed-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2190-21FF}
+/* Tabbalk onderin, gedeeld door index.html en ranglijst.html */
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+html{-webkit-text-size-adjust:100%}button,a,summary,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.tabs{position:fixed;inset:auto 0 0;z-index:5;display:flex;background:#26101b;border-top:1px solid #4a2c3a;padding:0 max(4px,calc(50vw - 300px)) env(safe-area-inset-bottom)}
+.tabs a{flex:1 1 auto;display:grid;justify-items:center;align-content:center;gap:3px;height:63px;color:#e8d0d9;text-decoration:none;font-size:13px;font-weight:600;line-height:1}
+.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs a.aan{color:#f8a5c2}.tabs a:focus-visible{outline-color:#f8a5c2;outline-offset:-4px}
+.nieuw{position:fixed;inset:auto 12px calc(76px + env(safe-area-inset-bottom));z-index:6;max-width:420px;margin:auto;background:#f8a5c2;color:#26101b;border:1.5px solid #26101b}
+.merk{background:#26101b;padding:calc(9px + env(safe-area-inset-top)) max(16px,calc(50vw - 380px)) 9px}
+.merk svg{display:block;height:32px;width:auto}
