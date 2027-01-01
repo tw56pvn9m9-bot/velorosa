@@ -1,6 +1,6 @@
 // Praat met UCI DataRide, de officiële uitslagendienst van de UCI, en zet een koers om naar de rijen van nieuw.js.
 import { setTimeout as wacht } from 'node:timers/promises';
-const BASIS = 'https://dataride.uci.ch/iframe/', KOP = { 'User-Agent': 'velorosa-uitslagen/1.0', 'X-Requested-With': 'XMLHttpRequest' };
+const BASIS = 'https://dataride.uci.ch/iframe/', KOP = { 'User-Agent': 'koersvrouw-uitslagen/1.0', 'X-Requested-With': 'XMLHttpRequest' };
 async function vraag(pad, velden, get) {
   const q = new URLSearchParams(velden);
   for (let poging = 1; ; poging++) {

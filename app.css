@@ -14,3 +14,4 @@ html{-webkit-text-size-adjust:100%}button,a,summary,select{touch-action:manipula
 .nieuw{position:fixed;inset:auto 12px calc(76px + env(safe-area-inset-bottom));z-index:6;max-width:420px;margin:auto;background:#f8a5c2;color:#26101b;border:1.5px solid #26101b}
 .merk{background:#26101b;padding:calc(9px + env(safe-area-inset-top)) max(16px,calc(50vw - 380px)) 9px}
 .merk svg{display:block;height:32px;width:auto}
+.merk p{margin:5px 0 0;color:#f8a5c2;font-size:14px;font-weight:600;line-height:1.3}

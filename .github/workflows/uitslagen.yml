@@ -32,7 +32,7 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         run: |
           if git diff --quiet; then echo "Niets nieuws"; exit 0; fi
-          git config user.name "velorosa-uitslagen"
+          git config user.name "koersvrouw-uitslagen"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qam "Nieuwe uitslagen"
           git pull -q --rebase && git push -q

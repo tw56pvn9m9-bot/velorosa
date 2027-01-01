@@ -1,4 +1,6 @@
-# Velorosa
+# De Koersvrouw
+
+**Kijkt vooruit. Pluist het uit.**
 
 Voorspeller en ranglijst voor het vrouwenwielrennen, als app voor je beginscherm. Werkt ook offline.
 

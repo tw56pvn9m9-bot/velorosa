@@ -5,15 +5,15 @@ const f = [...readdirSync('.').filter(x => /\.(html|js|css|svg|png|webmanifest)$
 const kort = b => createHash('sha256').update(b).digest('hex').slice(0, 12);
 const v = { './': kort(readFileSync('index.html')) }; for (const x of f) v[x] = kort(readFileSync(x));
 writeFileSync('sw.js', `// Gemaakt door maak-sw.mjs. Niet met de hand aanpassen.
-const C = 'velorosa-${kort(JSON.stringify(v) + 2)}', F = ${JSON.stringify(v)};
+const C = 'koersvrouw-${kort(JSON.stringify(v) + 2)}', F = ${JSON.stringify(v)};
 // Alleen gewijzigde bestanden downloaden; de rest komt uit de vorige versie
 async function vul() {
-  const c = await caches.open(C), oud = await caches.open((await caches.keys()).filter(k => k.startsWith('velorosa-') && k !== C).pop() || C), w = await oud.match('versies'), v = w ? await w.json() : {};
+  const c = await caches.open(C), oud = await caches.open((await caches.keys()).filter(k => /^(koersvrouw|velorosa)-/.test(k) && k !== C).pop() || C), w = await oud.match('versies'), v = w ? await w.json() : {};
   await Promise.all(Object.keys(F).map(async u => { const r = v[u] === F[u] && await oud.match(u); return r ? c.put(u, r) : c.add(new Request(u, { cache: 'reload' })); }));
   await c.put('versies', new Response(JSON.stringify(F)));
 }
 self.addEventListener('install', e => e.waitUntil(vul().then(() => self.skipWaiting())));
-self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('velorosa-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => /^(koersvrouw|velorosa)-/.test(x) && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(caches.open(C).then(c => c.match(e.request, { ignoreSearch: true })).then(r => r || fetch(e.request)));
