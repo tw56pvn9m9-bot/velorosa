@@ -24,7 +24,7 @@ De app staat op https://www.koersvrouw.nl. Het bestand `CNAME` regelt die koppel
 `maak-rang.mjs` maakt `rangdata.js` bij elke nieuwe uitslag opnieuw. `rangbasis.json` bevat de afgesloten seizoenen t/m 2025 en het terrein van oudere koersen; laat dat bestand staan. Het nieuwe seizoen begint bij de eerste WorldTour- of ProSeries-koers.
 
 ## Routes
-Een dagelijkse taak in Claude zoekt nieuwe routes en zet ze erin. `node zoek-routes.mjs` laat zien welke routes ontbreken en welke Domestique al heeft. Dat script verandert niets en gebruikt geen Claude.
+`.github/workflows/routes.yml` kijkt elke dag of Domestique een ontbrekende route heeft (`node zoek-routes.mjs`, zonder Claude). Zo ja, dan maakt GitHub een issue met het label `route`. Dat label start een taak in Claude, die de route controleert, op de site zet en het issue sluit. Per koers komt er één issue per jaar.
 
 Een route toevoegen:
 1. Bevestig de route bij een tweede bron: de organisatie, Cyclingnews, Tour Magazin of een ander wielermedium. Let op het jaar en op de vrouwenkoers. Nooit iets invullen uit een ander jaar, de mannenkoers of op de gok. Is een ronde nog niet compleet, wacht dan.

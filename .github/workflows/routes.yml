@@ -1,0 +1,36 @@
+name: Routes zoeken
+# Kijkt elke dag of er een nieuwe route is. Zo ja: een issue met het label "route". Dat label start de taak in Claude.
+on:
+  schedule:
+    - cron: '47 10 * * *'
+  workflow_dispatch:
+    inputs:
+      proef: { description: 'Maak een proefbericht met label', type: boolean, default: false }
+permissions:
+  contents: read
+  issues: write
+  actions: write
+concurrency: routes
+jobs:
+  zoeken:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/routes.yml/enable"
+      - uses: actions/checkout@v4
+      - run: node zoek-routes.mjs
+        env: { BERICHTEN: gevonden.txt }
+      - name: Bericht maken
+        env: { PROEF: '${{ inputs.proef }}' }
+        run: |
+          gh label create route --color f8a5c2 --description "Start de routetaak in Claude" 2>/dev/null || true
+          if [ "$PROEF" = true ]; then echo '{"titel":"Proef: routetaak","tekst":"Proefbericht. Er is geen nieuwe route."}' >> gevonden.txt; fi
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&labels=route&per_page=100" --jq '.[].title' > al.txt
+          while IFS= read -r regel; do
+            titel=$(jq -r .titel <<< "$regel")
+            if [[ "$titel" != Proef* ]] && grep -qxF -- "$titel" al.txt; then echo "Al gemeld: $titel"; continue; fi
+            nr=$(jq '{title: .titel, body: .tekst}' <<< "$regel" | gh api "repos/$GITHUB_REPOSITORY/issues" --input - --jq .number)
+            gh api "repos/$GITHUB_REPOSITORY/issues/$nr/labels" -f 'labels[]=route' --silent
+            echo "Gemeld: #$nr $titel"
+          done < gevonden.txt

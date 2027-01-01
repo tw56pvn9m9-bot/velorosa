@@ -2,7 +2,7 @@
 //   node zoek-routes.mjs            overzicht, met "GEVONDEN" bij koersen waarvan Domestique nu een afstand geeft
 //   node zoek-routes.mjs alles      ook de koersen waarvan de route er al in staat
 //   node zoek-routes.mjs controle   kijkt of data.js en parcours.js kloppen; stopt met een fout als dat niet zo is
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
@@ -47,10 +47,12 @@ const uit = await Promise.all(mist.map(async k => {
   try {
     const t = await tekst(url), km = (t.match(/Race profile.{0,200}?Total distance ([\d.]+) km/) || [])[1];
     const rit = dagen(k) > 1 ? [...t.matchAll(/Stage (\d+) \d\d\.\d\d\.\d{4} ((?:(?!Stage \d).){3,90}?\([\d.]+ km\))/g)].map(m => m[1] + ': ' + m[2]) : [];
-    gevonden = rit.length || (dagen(k) === 1 && km) ? 1 : 0;
-    stand = !t.includes(jaar) ? 'PAGINA KLOPT NIET' : rit.length ? rit.join(' | ') : gevonden ? km + ' km' : 'nog niets';
+    gevonden = rit.length >= dagen(k) || (dagen(k) === 1 && km) ? 1 : 0;   // een ronde pas als alle etappes bekend zijn
+    stand = !t.includes(jaar) ? 'PAGINA KLOPT NIET' : rit.length ? (gevonden ? '' : 'nog niet compleet, ') + rit.join(' | ') : gevonden ? km + ' km' : 'nog niets';
   } catch (e) { stand = 'PAGINA NIET TE LEZEN (' + e.message + ')'; }
-  return { gevonden, r: `${gevonden ? 'GEVONDEN ' : ''}${k.koers} (${DATA.koersen[k.koers].naam}), over ${Math.round((Date.parse(k.start) - Date.parse(vandaag)) / 864e5)} dagen: ${stand}${gevonden ? '  ' + url : ''}` };
+  return { gevonden, koers: k.koers, naam: DATA.koersen[k.koers].naam, stand, url, r: `${gevonden ? 'GEVONDEN ' : ''}${k.koers} (${DATA.koersen[k.koers].naam}), over ${Math.round((Date.parse(k.start) - Date.parse(vandaag)) / 864e5)} dagen: ${stand}${gevonden ? '  ' + url : ''}` };
 }));
+if (process.env.BERICHTEN) writeFileSync(process.env.BERICHTEN, uit.filter(x => x.gevonden).map(x => JSON.stringify({ titel: `Route gevonden: ${x.naam} ${jaar} (${x.koers})`, tekst: `Domestique toont nu een route:\n\n${x.stand.split(' | ').join('\n')}\n\n${x.url}` }) + '\n').join(''));
 console.log(uit.length ? uit.map(x => x.r).join('\n') : 'Alle routes staan erin');
 console.log(`\n${uit.filter(x => x.gevonden).length} gevonden, ${uit.length} ontbreken`);
+if (uit.length && uit.every(x => x.stand.startsWith('PAGINA'))) { console.log('::error::Geen enkele pagina te lezen'); process.exitCode = 1; }
