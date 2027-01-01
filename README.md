@@ -15,3 +15,6 @@ Het terrein van een koers zonder bekende route is een schatting.
 
 ## Analyses
 `verslag.js` schrijft de analyses uit de gegevens. `finish.js` (gemaakt met `maak-finish.mjs`) bevat hoeveel rensters elke oudere koers uitreden; nieuwe uitslagen krijgen dat getal meteen mee.
+
+## Webadres
+De app staat op https://www.koersvrouw.nl. Het bestand `CNAME` regelt die koppeling; laat het staan.
