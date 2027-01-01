@@ -29,3 +29,5 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px
 .pad{margin:0 0 8px;font-size:15px}.pad a{color:inherit;display:inline-block;padding:6px 0}
 @media(max-width:420px){.uit{padding-left:0}}
 @media(max-width:420px){table{font-size:14px}th,td{overflow-wrap:anywhere;hyphens:auto}td:not(:first-child){white-space:nowrap}}
+.stap{margin:8px 0;padding-left:24px;max-width:62ch}.stap li{margin-bottom:10px;padding-left:4px}.stap li::marker{font-weight:600;color:var(--diep)}.ruim{margin-top:32px}
+.vraag>summary{font-weight:600;padding:13px 30px 13px 0;position:relative}.vraag>summary:after{content:"+";position:absolute;right:6px;top:6px;font:700 26px/1.3 "Barlow Condensed",sans-serif;color:var(--diep)}.vraag[open]>summary:after{content:"–"}.vraag p{margin:0 0 14px}
