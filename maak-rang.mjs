@@ -3,6 +3,8 @@
 // rangbasis.json: afgesloten seizoenen, en per oudere koers bij welk terrein ze telt. Nieuwe koersen krijgen dat hier.
 import { readFileSync, writeFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { createRequire } from 'node:module';
+const Passend = createRequire(import.meta.url)('./passend.js');
 
 const PUNTEN = [10, 7, 5, 4, 3.4, 3, 2.6, 2.2, 1.9, 1.6, 1.4, 1.2, 1, .9, .8, .7, .6, .5, .4, .3];
 const GEWICHT = { wwt: 1, top: .8, etappe: .7, pro: .5, klein: .2, klein2: .08, nk: .1, etappe2: .1, belofte: .05, junior: .03 };
@@ -62,6 +64,20 @@ export function stand(rijen, eind, jaar, lopend) {
   return uit.sort((a, b) => b.s[0] - a.s[0] || a.i - b.i);
 }
 
+// De koersen en etappes van het nieuwste kalenderjaar voor "Wie past bij deze koers?"
+export function pasbaar(DATA) {
+  const jaar = DATA.kalender.map(k => k.start.slice(0, 4)).sort().pop(), uit = [];
+  for (const k of DATA.kalender.filter(k => k.start.startsWith(jaar))) {
+    const K = DATA.koersen[k.koers], ronde = k.eind !== k.start, rij = (e, dagNu, t, m) => m && uit.push({ s: k.koers + (e ? '-' + e : ''), k: k.koers, e, dag: dagNu, eind: k.eind, naam: K.naam, t, m });
+    rij(0, k.start, ronde ? 'Eindklassement' : '', Passend.koers(DATA.profiel[k.koers], ronde, K.type));
+    if (ronde) (DATA.etappes[k.koers] || []).forEach(([naam, terrein, km, extra], i) => {
+      const hm = +((extra || '').match(/([\d.]+) hoogtemeters/) || [0, '0'])[1].replace('.', '');
+      rij(i + 1, new Date(Date.parse(k.start) + i * 864e5).toISOString().slice(0, 10), `Etappe ${i + 1}: ${naam}`, Passend.etappe(terrein, km && hm ? hm / km : 0));
+    });
+  }
+  return uit;
+}
+
 export function laad() {
   const c = vm.createContext({ console }); c.window = c;
   for (const f of ['weer', 'uitslagen', 'nieuw', 'finish', 'data']) vm.runInContext(readFileSync(f + '.js', 'utf8'), c);
@@ -87,7 +103,7 @@ if (process.argv[1] && process.argv[1].endsWith('maak-rang.mjs')) {
       return [kn.get(naam), u[1], u[4].indexOf(i) + 1, d.sort((a, b) => m[b] - m[a]).map(k => DELEN.indexOf(k) - 1), km, hm, onzeker];
     });
   }
-  const R = { bijgewerkt: eind, delen: DELEN, namen, geboren: namen.map(n => DATA.geboren.get(n) || 0), standen, volgend: nu === '2026' ? B.volgend : {}, koersen, fit: B.fit, best, bron: B.bron, toets: B.toets };
+  const R = { bijgewerkt: eind, delen: DELEN, namen, geboren: namen.map(n => DATA.geboren.get(n) || 0), standen, volgend: nu === '2026' ? B.volgend : {}, koersen, fit: pasbaar(DATA), best, bron: B.bron, toets: B.toets };
   writeFileSync('rangdata.js', '// Gemaakt door maak-rang.mjs. Niet met de hand aanpassen.\nvar RANG = ' + JSON.stringify(R) + ';\n');
   console.log('Ranglijst', nu, 'tot en met', eind + ':', S.length, 'rensters');
 }

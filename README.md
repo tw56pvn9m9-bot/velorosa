@@ -22,3 +22,13 @@ De app staat op https://www.koersvrouw.nl. Het bestand `CNAME` regelt die koppel
 
 ## Ranglijst
 `maak-rang.mjs` maakt `rangdata.js` bij elke nieuwe uitslag opnieuw. `rangbasis.json` bevat de afgesloten seizoenen t/m 2025 en het terrein van oudere koersen; laat dat bestand staan. Het nieuwe seizoen begint bij de eerste WorldTour- of ProSeries-koers.
+
+## Routes
+Een dagelijkse taak in Claude zoekt nieuwe routes en zet ze erin. `node zoek-routes.mjs` laat zien welke routes ontbreken en welke Domestique al heeft. Dat script verandert niets en gebruikt geen Claude.
+
+Een route toevoegen:
+1. Bevestig de route bij een tweede bron: de organisatie, Cyclingnews, Tour Magazin of een ander wielermedium. Let op het jaar en op de vrouwenkoers. Nooit iets invullen uit een ander jaar, de mannenkoers of op de gok. Is een ronde nog niet compleet, wacht dan.
+2. Ronde: in `data.js` bij `etappes` per etappe `["Start – Finish", terrein, km, bijzonderheid]`, met Nederlandse plaatsnamen waar die bestaan. Terrein: sprint, heuvel, klim, kassei, tijdrit of ploegentijdrit. Hoogtemeters als "2.100 hoogtemeters.", alleen als een bron ze geeft.
+3. Eendagskoers: in `data.js` bij `parcours` de tekst met afstand en `(jaar)`. Pas `profiel` alleen aan als het karakter echt verandert.
+4. In `parcours.js` bij de koers: `jaar`, `bron`, en `km`, `p` en `h` (eendagskoers) of `etappes` (ronde). De uitleg staat bovenin dat bestand. Onbekende klimmen weglaten, en `zwaarst` en oude gegevens van een vorig jaar weghalen.
+5. `node zoek-routes.mjs controle`, daarna de bouwregel bovenaan. "Wie past bij deze koers?" volgt vanzelf uit de etappes.
