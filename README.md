@@ -12,3 +12,6 @@ Voorspeller en ranglijst voor het vrouwenwielrennen, als app voor je beginscherm
 `.github/workflows/uitslagen.yml` draait zes keer per dag. `haal-uitslagen.mjs` haalt nieuwe uitslagen van vrouwenkoersen op bij UCI DataRide (`uci.mjs`) en zet ze in `nieuw.js`. Daarna worden de analyses en `sw.js` opnieuw gemaakt en gaat de app online. Handmatig starten kan bij Actions, "Uitslagen ophalen", Run workflow.
 
 Het terrein van een koers zonder bekende route is een schatting.
+
+## Analyses
+`verslag.js` schrijft de analyses uit de gegevens. `finish.js` (gemaakt met `maak-finish.mjs`) bevat hoeveel rensters elke oudere koers uitreden; nieuwe uitslagen krijgen dat getal meteen mee.

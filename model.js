@@ -20,7 +20,7 @@ const Model = (() => {
   };
   // Eigen instellingen voor etappes en nevenklassementen. "zelfde" = welke uitslagen van dezelfde ronde extra tellen.
   const DOEL = {
-    eind: { vorm: .4, vormterrein: 1, ploeg: 1, zelfde: "wwt", tijd: .3, stand: 3, basis: 2, verrassing: .03, niveau: { wwt: 1, top: .8, pro: .3, etappe: .4, etappe2: .1, nk: .2, belofte: .06 } },
+    eind: { vorm: .3, vormterrein: 1, ploeg: 1, zelfde: "wwt", tijd: .3, stand: 3, basis: 2, verrassing: .03, niveau: { wwt: 1, top: .8, pro: .3, etappe: .4, etappe2: .1, nk: .2, belofte: .06 } },
     // Koersen onder de WorldTour
     overig: { zelfde: "alle", halfwaarde: 365, scherpte: 1.6, basis: 1, verrassing: .03, zelfdeKoers: 2, niveau: { wwt: .3, top: .3, pro: .5, klein: .06, etappe: .2, belofte: .03, nk: .03 } },
     etappe: { vorm: .4, vormterrein: 1, ploeg: 1, zelfde: "geen", ditmaal: 5, stand: .02, halfwaarde: 365, scherpte: 2.4, basis: .2, verrassing: .2, fijn: 0, niveau: { wwt: .8, pro: .3, klein: .1, top: .1, etappe: .3 },
@@ -79,16 +79,18 @@ const Model = (() => {
   const groep = u => { if (!u.tijden || u.tijden.length < 10 || !u.tijden.some(t => t > 0)) return null; const i = u.tijden.findIndex(t => t > 0); return i < 0 ? u.tijden.length : Math.max(1, i); };
   const VORMNIVEAU = { wwt: 1, etappe: .7, top: 1, pro: .7 };
   const bewaard = new WeakMap(), sleutel = u => [u.koers, u.datum, u.niveau, u.etappe || 0].join(" ");
+  // Hoeveel rensters reden de koers uit? 0 = onbekend. Officiële eendagskoersen hebben alleen tijden van de eerste twintig.
+  const uitgereden = u => u.gefinisht || (!u.bron && u.tijden ? u.tijden.length : 0);
   // Vergelijkt een uitslag met wat het model de dag ervoor verwachtte. score > 0 = beter dan verwacht.
   function analyse(data, u) {
     if (bewaard.has(u)) return bewaard.get(u);
-    const niv = soort(data, u), et = niv === "etappe", type = terrein(data, u), uit = u.tijden && u.starters ? u.starters.slice(u.tijden.length) : [];
+    const niv = soort(data, u), et = niv === "etappe", type = terrein(data, u), fin = uitgereden(u), uit = fin && u.starters ? u.starters.slice(fin) : [];
     // analyses.js bevat de verwachting al voor officiële uitslagen. Anders nu berekenen.
     const vast = u.bron && (data.analyses || {})[sleutel(u)], verwacht = new Map(), kans = new Map(), score = new Map();
     if (vast) { vast[0].forEach((i, n) => { if (i >= 0) { verwacht.set(u.starters[i], n + 1); if (n < 10) kans.set(u.starters[i], vast[1][n] / 1000); } }); vast[2].forEach((x, i) => { if (x) verwacht.set(u.starters[i], x); }); }
     else voorspel(data, u.koers, et ? u.datum : u.start || u.datum, { kaal: true, ...(type === "tijdrit" ? { fijn: 0 } : {}), doel: et ? "etappe" : niv === "pro" ? "overig" : "eind", start: et ? u.start : undefined, terrein: TYPEPROFIEL[type] || type === "tijdrit" ? type : "heuvel", alleen: u.starters || undefined })
       .alle.forEach((x, i) => { verwacht.set(x.naam, i + 1); if (i < 10) kans.set(x.naam, x.win); });
-    const op = u.starters ? u.starters.slice(0, u.tijden ? u.tijden.length : u.starters.length) : u.podium;
+    const op = u.starters ? u.starters.slice(0, fin || (u.tijden ? u.tijden.length : 20)) : u.podium;
     op.forEach((r, i) => { const e = verwacht.get(r); if (e && (e <= 25 || i < 20)) score.set(r, Math.max(-1.5, Math.min(1.5, Math.log((e + 3) / (i + 4))))); });
     const a = { groep: groep(u), verwacht, kans, score, uitval: uit };
     bewaard.set(u, a); return a;
@@ -225,6 +227,6 @@ const Model = (() => {
       podium10: t.reduce((s, x) => s + x.plekken.filter(p => p > 0 && p <= 10).length, 0),
       verlies: t.reduce((s, x) => s - Math.log(Math.max(x.kans, .0005)), 0) / n };
   }
-  return { STANDAARD, DOEL, LIJKT, voorspel, terugtest, tijdens, stand, rapport, rollen, analyse, groep, vorm, sleutel };
+  return { STANDAARD, DOEL, LIJKT, voorspel, terugtest, tijdens, stand, rapport, rollen, analyse, groep, vorm, sleutel, uitgereden };
 })();
 if (typeof module !== "undefined") module.exports = Model;

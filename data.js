@@ -149,7 +149,7 @@ const DATA = {
 };
 if (typeof module !== "undefined") {
   const pak = f => { try { return require(f); } catch (e) { if (e.code !== "MODULE_NOT_FOUND") throw e; } };
-  globalThis.UCI = pak("./uitslagen.js"); globalThis.WEER = pak("./weer.js"); globalThis.UCI_NIEUW = pak("./nieuw.js");
+  globalThis.UCI = pak("./uitslagen.js"); globalThis.WEER = pak("./weer.js"); globalThis.UCI_NIEUW = pak("./nieuw.js"); globalThis.FINISH = pak("./finish.js");
 }
 // Zonder uitslagen.js (zoals in de geplande taak) zijn alleen de vaste gegevens hierboven er
 if (typeof UCI === "undefined" || !UCI) globalThis.UCI = { namen: [], geboren: [], ploegNamen: [], ploegen: {}, koersen: {}, uitslagen: [] };
@@ -184,8 +184,17 @@ DATA.ploeg = (naam, jaar) => {
   const p = (PLOEG[jaar] && PLOEG[jaar].get(naam)) || (jaar > "2026" && (DATA.transfers[naam] || (PLOEG[jaar - 1] && PLOEG[jaar - 1].get(naam)))) || (jaar > laatst && PLOEG[j] && PLOEG[j].get(naam)) || "";
   return NETJES[p] || ploegnaam(p);
 };
-DATA.uitslagen = UCI.uitslagen.map(([koers, datum, niveau, type, top, rest, start, etappe, , , tijden]) => ({ tijden: tijden || null, koers, datum, start: start || datum, niveau, type, etappe,
+// gefinisht = hoeveel rensters de koers uitreden; wie daarna in starters staat, viel uit. 0 = onbekend
+DATA.uitslagen = UCI.uitslagen.map(([koers, datum, niveau, type, top, rest, start, etappe, , , tijden, fin]) => ({ tijden: tijden || null, gefinisht: fin || (typeof FINISH !== "undefined" && FINISH && FINISH[[koers, datum, niveau, etappe || 0].join(" ")]) || (tijden && tijden.length > 20 ? tijden.length : 0), koers, datum, start: start || datum, niveau, type, etappe,
   podium: top.map(i => UCI.namen[i]), starters: top.concat(rest).map(i => UCI.namen[i]), bron: "UCI DataRide" }));
+// Het eindklassement noemt alleen wie de ronde uitreed. Wie onderweg uitviel, halen we uit de etappes.
+{
+  const et = {}; for (const u of DATA.uitslagen) if (u.etappe) (et[u.koers] = et[u.koers] || []).push(u);
+  for (const u of DATA.uitslagen) if (/^(wwt|pro)$/.test(u.niveau) && u.start !== u.datum && et[u.koers]) {
+    const al = new Set(u.starters), erbij = []; for (const e of et[u.koers]) if (e.datum >= u.start && e.datum <= u.datum) for (const r of e.starters) if (!al.has(r)) { al.add(r); erbij.push(r); }
+    if (erbij.length) { u.gefinisht = u.gefinisht || u.starters.length; u.starters = u.starters.concat(erbij); }
+  }
+}
 // Koersen onder de WorldTour (ProSeries en klasse 1): laatste editie met minstens 20 WorldTour-rensters.
 // De datum van de volgende editie is een schatting: 52 weken na de vorige.
 DATA.overig = (() => {

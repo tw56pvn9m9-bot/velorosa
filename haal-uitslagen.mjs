@@ -1,13 +1,13 @@
 // Haalt nieuwe uitslagen op bij UCI DataRide en voegt ze toe aan nieuw.js. Draait vanzelf via .github/workflows/uitslagen.yml.
 // Zelf draaien: node haal-uitslagen.mjs [aantal dagen terug, standaard 21]
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { pathToFileURL } from 'node:url';
 import * as U from './uci.mjs';
 
 export function laad(...meer) {
   const c = vm.createContext({ console }); c.window = c;
-  for (const f of ['weer', 'uitslagen', 'nieuw', 'data', ...meer]) vm.runInContext(readFileSync(f + '.js', 'utf8'), c, { filename: f + '.js' });
+  for (const f of ['weer', 'uitslagen', 'nieuw', ...(existsSync('finish.js') ? ['finish'] : []), 'data', ...meer]) vm.runInContext(readFileSync(f + '.js', 'utf8'), c, { filename: f + '.js' });
   return s => vm.runInContext(s, c);
 }
 
@@ -77,7 +77,7 @@ export async function koersRijen(c, cat, ctx, haal, wil = () => true) {
     H.L.op.concat(H.L.uit).forEach((x, i) => { if (x.ploeg && !/^(CM|CC|JO|JC|JR)$/.test(c.ClassCode)) ctx.ploeg(datum.slice(0, 4), i < op.length ? op[i] : weg[i - op.length], x.ploeg); });
     const eerste = ronde && !rit ? start : 0, type = terrein({ koers, datum, niveau: niv, etappe: nr, tijdrit: tijdrit && (rit || !ronde), top: op, groep });
     ctx.koersnaam(koers, c, cat, tijdrit && !ronde);
-    uit.push({ rij: [koers, datum, niv, type, op.slice(0, 20), op.slice(20).concat(weg), eerste, nr, groep, c.CountryIsoCode3 || '', t ? (rit && niv === 'etappe' ? t : t.slice(0, 20)) : 0] });
+    uit.push({ rij: [koers, datum, niv, type, op.slice(0, 20), op.slice(20).concat(weg), eerste, nr, groep, c.CountryIsoCode3 || '', t ? (rit && niv === 'etappe' ? t : t.slice(0, 20)) : 0, op.length] });
     if (niv === 'wwt' && ronde) {
       const veld = op.concat(weg);
       for (const x of alle) if (x !== H) { const p = nm(x.L.op); uit.push({ rij: [koers, datum, x.soort, 'sprint', p.slice(0, 20), veld.filter(r => !p.slice(0, 20).includes(r)), start, 0, 0, '', 0] }); }
