@@ -24,7 +24,7 @@ jobs:
         with: { node-version: 22 }
       - run: node haal-uitslagen.mjs "$DAGEN"
         env: { DAGEN: '${{ inputs.dagen || 21 }}' }
-      - run: node maak-analyses.mjs && node maak-site.mjs && node maak-sw.mjs
+      - run: (node maak-rang.mjs || echo "::warning::Ranglijst niet bijgewerkt") && node maak-analyses.mjs && node maak-site.mjs && node maak-sw.mjs
       # GitHub zet een vaste taak na 60 stille dagen uit; dit houdt haar aan
       - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/uitslagen.yml/enable"
         env: { GH_TOKEN: '${{ github.token }}' }
