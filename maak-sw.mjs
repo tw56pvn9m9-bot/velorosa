@@ -1,7 +1,7 @@
 // Draai na elke wijziging: node maak-sw.mjs. Geeft de app een nieuw versienummer, zodat telefoons de update ophalen.
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-const f = [...readdirSync('.').filter(x => /\.(html|js|css|svg|png|webmanifest)$/.test(x) && x !== 'sw.js'), ...readdirSync('lettertypen').map(x => 'lettertypen/' + x)].sort();
+const f = [...readdirSync('.').filter(x => /\.(html|js|css|svg|png|webmanifest)$/.test(x) && x !== 'sw.js' && x !== 'deelbeeld.png'), ...readdirSync('lettertypen').map(x => 'lettertypen/' + x)].sort();
 const kort = b => createHash('sha256').update(b).digest('hex').slice(0, 12);
 const v = { './': kort(readFileSync('index.html')) }; for (const x of f) v[x] = kort(readFileSync(x));
 writeFileSync('sw.js', `// Gemaakt door maak-sw.mjs. Niet met de hand aanpassen.
@@ -14,8 +14,14 @@ async function vul() {
 }
 self.addEventListener('install', e => e.waitUntil(vul().then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => /^(koersvrouw|velorosa)-/.test(x) && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
+// Koers- en analysepagina's: altijd de nieuwste, en zonder internet de versie die je eerder opende
+async function los(q) {
+  const c = await caches.open('paginas');
+  try { const r = await fetch(q); if (r.ok) c.put(q, r.clone()); return r; }
+  catch (e) { const r = await c.match(q, { ignoreSearch: true }); if (r) return r; if (q.mode === 'navigate') return caches.match('404.html'); throw e; }
+}
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(caches.open(C).then(c => c.match(e.request, { ignoreSearch: true })).then(r => r || fetch(e.request)));
+  e.respondWith(caches.open(C).then(c => c.match(e.request, { ignoreSearch: true })).then(r => r || los(e.request)));
 });
 `);

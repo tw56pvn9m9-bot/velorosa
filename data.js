@@ -209,4 +209,9 @@ DATA.overig = (() => {
   });
 })();
 for (const u of DATA.uitslagen) if (u.etappe) { const r = DATA.uitslagen.find(x => x.niveau === "wwt" && x.koers === u.koers && x.datum.slice(0, 4) === u.datum.slice(0, 4)); if (r) u.start = r.start; }
+// Kampioenschappen heten bij de UCI elk jaar anders; hier krijgen ze een korte Nederlandse naam
+for (const k of Object.values(DATA.koersen)) {
+  const w = /Jeux Olympiques|Olympic Games/.test(k.naam) ? "Olympische Spelen" : /European Championships/.test(k.naam) && /Road/.test(k.naam) ? "EK" : /World Championships/.test(k.naam) && /Road/.test(k.naam) ? "WK" : "";
+  if (w) k.naam = w + (/beloften/.test(k.naam) ? " beloften" : /junioren/.test(k.naam) ? " junioren" : "") + (/tijdrit|ITT/.test(k.naam) ? ", tijdrit" : ", wegrit");
+}
 if (typeof module !== "undefined") module.exports = DATA;
