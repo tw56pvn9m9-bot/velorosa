@@ -1,5 +1,5 @@
 // Stelt het model voor één discipline af op eerdere seizoenen en laat zien hoe het op het laatste seizoen scoort.
-// node stel-disciplines-af.mjs cross|mtb|bmx|baan [test]   (met "test" alleen de score tonen, zonder opnieuw af te stellen)
+// node stel-disciplines-af.mjs cross|mtb [test]   (met "test" alleen de score tonen, zonder opnieuw af te stellen)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { laadDiscipline, terugtest } from './disciplinemodel.mjs';
 import { reeks } from './disciplinenamen.mjs';

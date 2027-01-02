@@ -1,4 +1,4 @@
-// Het rekenmodel voor veldrijden, mountainbike, BMX racing en baan. Zelfde idee als model.js voor de weg:
+// Het rekenmodel voor veldrijden en mountainbike. Zelfde idee als model.js voor de weg:
 // punten voor de eerste twintig, recent telt zwaarder, gedeeld door hoe vaak een renster startte, plus vorm.
 // De instellingen zijn per discipline afgesteld op eerdere seizoenen (stel-disciplines-af.mjs). Het laatste seizoen diende alleen als test.
 import { readFileSync } from 'node:fs';
@@ -7,7 +7,7 @@ export const dagnr = s => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(
 const BASIS = { halfwaarde: 180, zelfde: 2, scherpte: 2.2, basis: .5, verrassing: .05, kamp: .6, klein: .3, nk: .1, anders: .5, vorm: .3, vormtijd: 30, mee: 1 };
 export const AFGESTELD = JSON.parse(readFileSync(new URL('./disciplines/model.json', import.meta.url), 'utf8'));
 // Hoeveel zegt het ene onderdeel over het andere? Wat hier niet staat, telt niet mee. De waarde zelf wordt afgesteld ("anders").
-const GROEP = { XCO: 'x', XCC: 'x', DHI: 'd', CX: 'c', BMX: 'b', SP: 's', KE: 's', KT: 's', IP: 'i', SH: 'e', PR: 'e', EL: 'e', OM: 'e', TS: 'ts', TP: 'tp', MA: 'ma' };
+const GROEP = { XCO: 'x', XCC: 'x', DHI: 'd', CX: 'c' };
 export const PLOEG = /^(TS|TP|MA)$/;
 const EUROPA = new Set('ALB AND ARM AUT AZE BEL BIH BLR BUL CRO CYP CZE DEN ESP EST FIN FRA GBR GEO GER GRE HUN IRL ISL ISR ITA KOS LAT LIE LTU LUX MDA MKD MLT MNE MON NED NOR POL POR ROU RUS SLO SRB SMR SUI SVK SWE TUR UKR AIN'.split(' '));
 export const klasGroep = w => /^(CDM|CDN)$/.test(w.klasse) ? 'cdm' : /^(CM|JO|CC)$/.test(w.klasse) ? 'kamp' : w.klasse === 'CN' ? 'cn' : 'klein';
@@ -18,15 +18,10 @@ export function laadDiscipline(soort, reeks, pad = new URL(`./disciplines/${soor
   const W = J.wedstrijden.map(w => ({ ...w, soort, dag: dagnr(w.datum), groep: klasGroep(w), g: GROEP[w.o], reeks: reeks(w), veld: [...w.top, ...w.af] }));
   return { soort, namen: J.namen, W, bewaard: new Map(), P: { ...BASIS, ...AFGESTELD[soort] } };
 }
-// Nummers bij de namen van een startlijst (disciplines/startlijsten.json). Landen horen erbij, voor de ploegonderdelen op de baan
-export function opLijst(D, namen) {
-  const S = new Set(namen), uit = [], L = new Set(); D.namen.forEach(([n, l], i) => { if (S.has(n)) { uit.push(i); L.add(l); } }); D.namen.forEach(([n], i) => { if (n.length === 3 && L.has(n)) uit.push(i); }); return uit;
-}
-// Kansen met de startlijst r. Geldt de lijst voor het hele toernooi ('*', de baan), dan weten we niet wie welk onderdeel rijdt: dan vallen alleen de afwezigen weg
-export function metLijst(D, q, r, P) {
-  const l = r && (r.O[q.o] || r.O['*']); if (!l) return null;
-  const ids = opLijst(D, l); return voorspel(D, r.O[q.o] ? { ...q, alleen: ids } : { ...q, binnen: new Set(ids) }, P).alle;
-}
+// Nummers bij de namen van een startlijst (disciplines/startlijsten.json)
+export const opLijst = (D, namen) => { const S = new Set(namen); return D.namen.flatMap(([n], i) => S.has(n) ? [i] : []); };
+// Kansen met de startlijst r, of null als dit onderdeel er niet op staat
+export function metLijst(D, q, r, P) { return r && r.O[q.o] ? voorspel(D, { ...q, alleen: opLijst(D, r.O[q.o]) }, P).alle : null; }
 // Vergelijkt een uitslag met wat we vooraf verwachtten: score > 0 is beter dan verwacht
 export function analyse(D, w, P = D.P) {
   if (P === D.P && D.bewaard.has(w)) return D.bewaard.get(w);
@@ -34,11 +29,11 @@ export function analyse(D, w, P = D.P) {
   w.top.forEach((r, i) => { const e = plek.get(r); if (e && (e <= 25 || i < 20)) score.set(r, Math.max(-1.5, Math.min(1.5, Math.log((e + 3) / (i + 4))))); });
   const a = { plek, kans: new Map(alle.slice(0, 10).map(x => [x.id, x.win])), score }; if (P === D.P) D.bewaard.set(w, a); return a;
 }
-// q = { o, datum, reeks, groep, land, alleen, binnen }. alleen = startlijst (nummers). Zonder startlijst telt mee hoe vaak iemand de laatste tijd startte.
+// q = { o, datum, reeks, groep, land, alleen }. alleen = startlijst (nummers). Zonder startlijst telt mee hoe vaak iemand de laatste tijd startte.
 export function voorspel(D, q, P = D.P) {
   const d = dagnr(q.datum), g = GROEP[q.o], ploeg = PLOEG.test(q.o), S = new Map(), N = new Map(), V = new Map(), M = new Map(), lijst = new Set(q.alleen || []), waarom = new Map(); let mtot = 0, laatst = 0;
   for (const w of D.W) if (w.dag < d && w.g === g && w.dag > laatst) laatst = w.dag;
-  const nu = Math.min(d, laatst + 120), mag = r => { const l = D.namen[r][1]; return q.binnen && !q.binnen.has(r) ? false : q.alleen ? true : q.groep === 'cn' ? l === q.land : q.ek ? EUROPA.has(l) : true; };
+  const nu = Math.min(d, laatst + 120), mag = r => { const l = D.namen[r][1]; return q.alleen ? true : q.groep === 'cn' ? l === q.land : q.ek ? EUROPA.has(l) : true; };
   for (const w of D.W) {
     const oud = nu - w.dag; if (w.dag >= d || oud > MAXDAGEN || w.g !== g) continue;
     const k = Math.max(oud, 0), W = .5 ** (k / P.halfwaarde) * (w.groep === 'kamp' ? P.kamp : w.groep === 'cdm' ? 1 : w.groep === 'cn' && q.groep !== 'cn' ? P.nk : P.klein) * (w.o === q.o ? 1 : P.anders) * (w.reeks === q.reeks && w.o === q.o ? P.zelfde : 1);

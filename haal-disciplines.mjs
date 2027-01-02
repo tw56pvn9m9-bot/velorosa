@@ -1,6 +1,6 @@
-// Haalt de grote vrouwenuitslagen van veldrijden, mountainbike, BMX racing en baan op bij UCI DataRide.
+// Haalt de grote vrouwenuitslagen van veldrijden en mountainbike op bij UCI DataRide.
 // Bewaart ze in disciplines/<naam>.json. Al bekende wedstrijden slaan we over, behalve die van de laatste tien dagen.
-// Zelf draaien: node haal-disciplines.mjs [cross mtb bmx baan]
+// Zelf draaien: node haal-disciplines.mjs [cross mtb]
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import * as U from './uci.mjs';
 import { laad, register } from './haal-uitslagen.mjs';
@@ -8,9 +8,7 @@ const nu = Date.now(), lees = laad(), reg = register(lees('DATA'), lees('UCI')),
 const GEEN = /junior|under ?23|u23|masters|challenge/i;
 const SOORT = {
   cross: { d: 3, jaren: 6, wil: c => /^(C1|CDM|CM)$/.test(c.ClassCode) || c.ClassCode === 'CC' && UEC(c) || c.ClassCode === 'CN' && BENE(c), rit: r => /IND/.test(r.RaceTypeCode) && 'CX' },
-  mtb: { d: 7, jaren: 6, wil: c => (/^(CDM|CM|JO|HC)$/.test(c.ClassCode) || c.ClassCode === 'CC' && UEC(c) || c.ClassCode === 'CN' && BENE(c)) && !(/XCM|marathon|elimin|XCE|pump|snow|enduro|EDR/i.test(c.CompetitionName) && !/XCO|XCC|DHI/i.test(c.CompetitionName)), rit: r => /^(XCO|XCC|DHI)$/.test(r.RaceTypeCode) && !/qualif|semi|seeding/i.test(r.RaceName) && r.RaceTypeCode },
-  bmx: { d: 1, jaren: 6, wil: c => !GEEN.test(c.CompetitionName) && (/^(CDM|CM|JO|HC)$/.test(c.ClassCode) || c.ClassCode === 'CC' && UEC(c) || /^C?1$/.test(c.ClassCode) && UEC(c) || c.ClassCode === 'CN' && BENE(c)), rit: r => r.RaceTypeCode === 'BMX-IND' && 'BMX' },
-  baan: { d: 9, jaren: 6, wil: c => !GEEN.test(c.CompetitionName) && (/^(CDM|CDN|CM|JO)$/.test(c.ClassCode) || c.ClassCode === 'CC' && UEC(c) || c.ClassCode === 'CN' && c.CountryIsoCode3 === 'NED'), rit: r => /^(SP|KE|KT|TS|IP|TP|SH|PR|EL|OM|MA)$/.test(r.RaceTypeCode) && r.RaceTypeCode }
+  mtb: { d: 7, jaren: 6, wil: c => (/^(CDM|CM|JO|HC)$/.test(c.ClassCode) || c.ClassCode === 'CC' && UEC(c) || c.ClassCode === 'CN' && BENE(c)) && !(/XCM|marathon|elimin|XCE|pump|snow|enduro|EDR/i.test(c.CompetitionName) && !/XCO|XCC|DHI/i.test(c.CompetitionName)), rit: r => /^(XCO|XCC|DHI)$/.test(r.RaceTypeCode) && !/qualif|semi|seeding/i.test(r.RaceName) && r.RaceTypeCode }
 };
 const PLOEG = /^(TS|TP|MA)$/;   // hier rijden landen, geen losse rensters
 // De UCI schrijft deze namen helemaal in hoofdletters, dus voor- en achternaam zijn niet te zien

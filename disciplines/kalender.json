@@ -27,31 +27,4 @@
 {"start":"2027-09-10","eind":"2027-09-12","naam":"UCI Mountain Bike World Cup – XCO/XCC/DHI","klasse":"CDM","plaats":"Val di Sole, Trentino","land":"ITA"},
 {"start":"2027-09-25","eind":"2027-09-26","naam":"UCI Mountain Bike World Cup – XCO/XCC","klasse":"CDM","plaats":"Soldier Hollow, Midway, Utah","land":"USA"},
 {"start":"2027-10-02","eind":"2027-10-03","naam":"UCI Mountain Bike World Cup – DHI","klasse":"CDM","plaats":"Whistler","land":"CAN"}
-],"bmx":[
-{"start":"2027-05-15","eind":"2027-05-15","naam":"UCI BMX Racing World Cup - Round 1","klasse":"CDM","plaats":"TBC","land":"CHN"},
-{"start":"2027-05-16","eind":"2027-05-16","naam":"UCI BMX Racing World Cup - Round 2","klasse":"CDM","plaats":"TBC","land":"CHN"},
-{"start":"2027-06-12","eind":"2027-06-12","naam":"UCI BMX Racing World Cup - Round 3","klasse":"CDM","plaats":"Sakarya","land":"TUR"},
-{"start":"2027-06-13","eind":"2027-06-13","naam":"UCI BMX Racing World Cup - Round 4","klasse":"CDM","plaats":"Sakarya","land":"TUR"},
-{"start":"2027-07-03","eind":"2027-07-04","naam":"Dutch National Championships","klasse":"CN","plaats":"Papendal","land":"NED"},
-{"start":"2027-07-04","eind":"2027-07-04","naam":"Belgian National Championships","klasse":"CN","plaats":"BMX 2000 Dessel","land":"BEL"},
-{"start":"2027-07-09","eind":"2027-07-11","naam":"UEC BMX Racing European Continental Championships","klasse":"CC","plaats":"Heusden-Zolder","land":"BEL"},
-{"start":"2027-08-26","eind":"2027-08-27","naam":"2027 UCI Cycling World Championships - BMX Racing","klasse":"CM","plaats":"BMX Racing Track - Scionzier","land":"FRA"},
-{"start":"2027-09-25","eind":"2027-09-25","naam":"UCI BMX Racing World Cup - Round 5","klasse":"CDM","plaats":"TBC","land":"---"},
-{"start":"2027-09-26","eind":"2027-09-26","naam":"UCI BMX Racing World Cup - Round 6","klasse":"CDM","plaats":"TBC","land":"---"},
-{"start":"2027-10-02","eind":"2027-10-02","naam":"UCI BMX Racing World Cup - Round 7","klasse":"CDM","plaats":"Sarasota BMX Track","land":"USA"},
-{"start":"2027-10-03","eind":"2027-10-03","naam":"UCI BMX Racing World Cup - Round 8","klasse":"CDM","plaats":"Sarasota","land":"USA"},
-{"start":"2028-02-12","eind":"2028-02-12","naam":"UCI BMX Racing World Cup - Round 1","klasse":"CDM","plaats":"Brisbane QLD","land":"AUS"},
-{"start":"2028-02-13","eind":"2028-02-13","naam":"UCI BMX Racing World Cup - Round 2","klasse":"CDM","plaats":"Brisbane QLD","land":"AUS"},
-{"start":"2028-02-19","eind":"2028-02-19","naam":"UCI BMX Racing World Cup - Round 3","klasse":"CDM","plaats":"Shepparton VIC","land":"AUS"},
-{"start":"2028-02-20","eind":"2028-02-20","naam":"UCI BMX Racing World Cup - Round 4","klasse":"CDM","plaats":"Shepparton VIC","land":"AUS"},
-{"start":"2028-03-04","eind":"2028-03-04","naam":"UCI BMX Racing World Cup - Round 5","klasse":"CDM","plaats":"TBC","land":"CHN"},
-{"start":"2028-03-05","eind":"2028-03-05","naam":"UCI BMX Racing World Cup - Round 6","klasse":"CDM","plaats":"TBC","land":"CHN"},
-{"start":"2028-04-22","eind":"2028-04-22","naam":"UCI BMX Racing World Cup - Round 7","klasse":"CDM","plaats":"Sarrians","land":"FRA"},
-{"start":"2028-04-23","eind":"2028-04-23","naam":"UCI BMX Racing World Cup - Round 8","klasse":"CDM","plaats":"Sarrians","land":"FRA"}
-],"baan":[
-{"start":"2027-02-10","eind":"2027-02-14","naam":"UEC Track European Championships","klasse":"CC","plaats":"Berlin","land":"GER"},
-{"start":"2027-04-02","eind":"2027-04-04","naam":"UCI Track World Cup","klasse":"CDM","plaats":"Mattamy National Cycling Centre","land":"CAN"},
-{"start":"2027-04-23","eind":"2027-04-25","naam":"UCI Track World Cup","klasse":"CDM","plaats":"Hong Kong Velodrome Park","land":"HKG"},
-{"start":"2027-04-30","eind":"2027-05-02","naam":"UCI Track World Cup","klasse":"CDM","plaats":"TBC","land":"CHN"},
-{"start":"2027-08-26","eind":"2027-08-30","naam":"2027 UCI Cycling World Championships - Track","klasse":"CM","plaats":"Velodrome Saint-Quentin-en-Yvelines","land":"FRA"}
 ]}

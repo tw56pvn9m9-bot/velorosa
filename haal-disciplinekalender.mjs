@@ -1,4 +1,4 @@
-// Haalt de komende vrouwenwedstrijden van veldrijden, mountainbike, BMX racing en baan uit de kalender van de UCI
+// Haalt de komende vrouwenwedstrijden van veldrijden en mountainbike uit de kalender van de UCI
 // en zet ze in disciplines/kalender.json. Lukt een discipline niet, dan blijft de vorige kalender daarvan staan.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFile } from 'node:child_process';
@@ -7,9 +7,7 @@ const doe = promisify(execFile), pad = 'disciplines/kalender.json', oud = exists
 const BENE = x => /^(NED|BEL)$/.test(x.land), UEC = x => /UEC|europ/i.test(x.naam), GEEN = /junior|u23|under ?23|master|challenge|collegiate/i;
 const S = {
   cross: ['CRO', { CDM: () => 1, CM: () => 1, CC: UEC, C1: BENE, C2: BENE, CN: BENE }],
-  mtb: ['MTB', { CDM: x => /XCO|XCC|DHI/.test(x.naam), CM: x => /XCO|XCC|DHI/.test(x.naam), CC: x => UEC(x) && /XCO|XCC|DHI/.test(x.naam), CN: x => BENE(x) && !/XCM|DHI|marathon|enduro|XCE|XCC/i.test(x.naam) }],
-  bmx: ['BMX', { CDM: () => 1, CM: () => 1, CC: UEC, CN: BENE }],
-  baan: ['PIS', { CDM: () => 1, CM: () => 1, CC: UEC, CN: x => x.land === 'NED' }]
+  mtb: ['MTB', { CDM: x => /XCO|XCC|DHI/.test(x.naam), CM: x => /XCO|XCC|DHI/.test(x.naam), CC: x => UEC(x) && /XCO|XCC|DHI/.test(x.naam), CN: x => BENE(x) && !/XCM|DHI|marathon|enduro|XCE|XCC/i.test(x.naam) }]
 };
 const MND = Object.fromEntries('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ').map((m, i) => [m, String(i + 1).padStart(2, '0')]));
 const iso = s => { const m = /(\d\d) (\w{3}) (\d{4})/.exec(s); return m && `${m[3]}-${MND[m[2]]}-${m[1]}`; };
