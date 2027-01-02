@@ -1,0 +1,54 @@
+{
+ "cross": {
+  "halfwaarde": 140,
+  "zelfde": 5,
+  "scherpte": 3,
+  "basis": 2,
+  "verrassing": 0.02,
+  "kamp": 1.5,
+  "klein": 0.15,
+  "anders": 0.5,
+  "vorm": 1,
+  "vormtijd": 20,
+  "mee": 1
+ },
+ "mtb": {
+  "halfwaarde": 180,
+  "zelfde": 5,
+  "scherpte": 2.6,
+  "basis": 2,
+  "verrassing": 0.1,
+  "kamp": 1.5,
+  "klein": 0.05,
+  "anders": 0.2,
+  "vorm": 0.7,
+  "vormtijd": 30,
+  "mee": 1
+ },
+ "bmx": {
+  "halfwaarde": 140,
+  "zelfde": 3,
+  "scherpte": 3,
+  "basis": 0.5,
+  "verrassing": 0.02,
+  "kamp": 1,
+  "klein": 0.05,
+  "anders": 0.5,
+  "vorm": 0,
+  "vormtijd": 30,
+  "mee": 0.5
+ },
+ "baan": {
+  "halfwaarde": 140,
+  "zelfde": 2,
+  "scherpte": 3,
+  "basis": 0.25,
+  "verrassing": 0.1,
+  "kamp": 0.6,
+  "klein": 0.3,
+  "anders": 0.4,
+  "vorm": 1,
+  "vormtijd": 30,
+  "mee": 1
+ }
+}

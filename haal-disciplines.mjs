@@ -1,50 +1,70 @@
-// Haalt de grote uitslagen van het veldrijden en de baan op bij UCI DataRide en bewaart ze in disciplines.json.
-// Al bekende wedstrijden worden overgeslagen, behalve die van de laatste tien dagen. Zelf draaien: node haal-disciplines.mjs
+// Haalt de grote vrouwenuitslagen van veldrijden, mountainbike, BMX racing en baan op bij UCI DataRide.
+// Bewaart ze in disciplines/<naam>.json. Al bekende wedstrijden slaan we over, behalve die van de laatste tien dagen.
+// Zelf draaien: node haal-disciplines.mjs [cross mtb bmx baan]
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import * as U from './uci.mjs';
 import { laad, register } from './haal-uitslagen.mjs';
-const SEIZOENEN = 3, nu = Date.now(), lees = laad(), reg = register(lees('DATA'), lees('UCI'));
-const oud = existsSync('disciplines.json') ? JSON.parse(readFileSync('disciplines.json', 'utf8')) : { cross: [], baan: [] };
-// De UCI schrijft deze namen helemaal in hoofdletters
-const EIGEN = { 'STENBERG ANITA YVONNE': 'Anita Yvonne Stenberg', 'MIRA JUAREZ LAURA MARIA': 'Laura Maria Mira Juarez', 'BRAUßE Franziska': 'Franziska Brauße' };
-const net = n => EIGEN[n] || (n === n.toUpperCase() ? U.mooi(n) : n);
-const naam = x => net(ruw(x));
-const ruw = x => EIGEN[x.DisplayName.trim()] || reg.naam({ naam: x.DisplayName, geboren: x.BirthDate ? +U.dag(x.BirthDate).slice(0, 4) : 0 }) || U.ALIAS[U.mooi(x.DisplayName)] || U.mooi(x.DisplayName).replace(/\bMc([a-z])/g, (_, l) => 'Mc' + l.toUpperCase());
-const hoofd = l => l.find(e => /general/i.test(e.EventName || '')) || l[0], goed = x => x.RankNumber && !(x.Irm || '').trim();
-const wil = {
-  cross: c => /^(C1|CDM|CM)$/.test(c.ClassCode) || c.ClassCode === 'CC' && /UEC|europ/i.test(c.CompetitionName) || c.ClassCode === 'CN' && /^(NED|BEL)$/.test(c.CountryIsoCode3),
-  baan: c => !/junior|under ?23|u23/i.test(c.CompetitionName) && (/^(CDM|CDN|CM|JO)$/.test(c.ClassCode) || c.ClassCode === 'CC' && /UEC|europ/i.test(c.CompetitionName) || c.ClassCode === 'CN' && c.CountryIsoCode3 === 'NED')
+const nu = Date.now(), lees = laad(), reg = register(lees('DATA'), lees('UCI')), UEC = c => /UEC|europ/i.test(c.CompetitionName), BENE = c => /^(NED|BEL)$/.test(c.CountryIsoCode3);
+const GEEN = /junior|under ?23|u23|masters|challenge/i;
+const SOORT = {
+  cross: { d: 3, jaren: 6, wil: c => /^(C1|CDM|CM)$/.test(c.ClassCode) || c.ClassCode === 'CC' && UEC(c) || c.ClassCode === 'CN' && BENE(c), rit: r => /IND/.test(r.RaceTypeCode) && 'CX' },
+  mtb: { d: 7, jaren: 6, wil: c => (/^(CDM|CM|JO|HC)$/.test(c.ClassCode) || c.ClassCode === 'CC' && UEC(c) || c.ClassCode === 'CN' && BENE(c)) && !(/XCM|marathon|elimin|XCE|pump|snow|enduro|EDR/i.test(c.CompetitionName) && !/XCO|XCC|DHI/i.test(c.CompetitionName)), rit: r => /^(XCO|XCC|DHI)$/.test(r.RaceTypeCode) && !/qualif|semi|seeding/i.test(r.RaceName) && r.RaceTypeCode },
+  bmx: { d: 1, jaren: 6, wil: c => !GEEN.test(c.CompetitionName) && (/^(CDM|CM|JO|HC)$/.test(c.ClassCode) || c.ClassCode === 'CC' && UEC(c) || /^C?1$/.test(c.ClassCode) && UEC(c) || c.ClassCode === 'CN' && BENE(c)), rit: r => r.RaceTypeCode === 'BMX-IND' && 'BMX' },
+  baan: { d: 9, jaren: 6, wil: c => !GEEN.test(c.CompetitionName) && (/^(CDM|CDN|CM|JO)$/.test(c.ClassCode) || c.ClassCode === 'CC' && UEC(c) || c.ClassCode === 'CN' && c.CountryIsoCode3 === 'NED'), rit: r => /^(SP|KE|KT|TS|IP|TP|SH|PR|EL|OM|MA)$/.test(r.RaceTypeCode) && r.RaceTypeCode }
 };
-async function cross(c, r) {
-  const e = hoofd(await U.onderdelen(r.Id, 3)); if (!e) return;
-  const R = await U.uitslag(e.EventId, 3), L = U.leesUitslag(R), op = R.filter(goed).sort((a, b) => a.RankNumber - b.RankNumber);
-  if (op.length < 3) return;
-  return { top: op.slice(0, 10).map(naam), tijd: L.tijden && L.tijden[1] < 600 ? L.tijden.slice(0, 10) : 0, n: R.filter(x => (x.Irm || '').trim().toUpperCase() !== 'DNS').length };
-}
-async function baan(c, r) {
-  const e = hoofd(await U.onderdelen(r.Id, 9)); if (!e) return;
-  const R = (await U.uitslag(e.EventId, 9)).sort((a, b) => a.SortOrder - b.SortOrder), rijen = [];
-  // Bij ploegen staat de plek alleen bij de eerste renster, de rest volgt zonder nummer
-  for (const x of R) {
-    const v = rijen.at(-1); if ((x.Irm || '').trim()) { if (x.RankNumber) break; continue; }
-    if (x.RankNumber && !(v && v.p === x.RankNumber && r.RaceTypeCode === 'MA')) { if (x.RankNumber > 3) break; rijen.push({ p: x.RankNumber, land: (x.TeamName || '').trim(), wie: [naam(x)] }); }
-    else if (v) v.wie.push(naam(x));
+const PLOEG = /^(TS|TP|MA)$/;   // hier rijden landen, geen losse rensters
+// De UCI schrijft deze namen helemaal in hoofdletters, dus voor- en achternaam zijn niet te zien
+const EIGEN = { 'STENBERG ANITA YVONNE': 'Anita Yvonne Stenberg', 'MIRA JUAREZ LAURA MARIA': 'Laura Maria Mira Juarez', 'BRAUßE Franziska': 'Franziska Brauße', 'NEIßL Marlena': 'Marlena Neißl', 'GAßNER Theresa': 'Theresa Gaßner', 'SÜßEMILCH Laura': 'Laura Süßemilch' };
+const ruw = x => EIGEN[x.DisplayName.trim()] || reg.naam({ naam: x.DisplayName, geboren: geb(x) }) || U.ALIAS[U.mooi(x.DisplayName)] || U.mooi(x.DisplayName).replace(/\bMc([a-z])/g, (_, l) => 'Mc' + l.toUpperCase());
+const geb = x => x.BirthDate ? +U.dag(x.BirthDate).slice(0, 4) : 0, naam = x => { const n = ruw(x); return n === n.toUpperCase() ? U.mooi(n) : n; };
+// "0:20:55", "35.351" of 30'06.33" naar seconden
+const sec = s => { s = String(s || '').trim().replace(/["”+]/g, '').replace("'", ':'); return /^\d+(:\d+)*([.,]\d+)?$/.test(s) && /[:.,]/.test(s) ? s.replace(',', '.').split(':').reduce((a, b) => a * 60 + +b, 0) : null; };
+const hoofd = l => l.find(e => /general/i.test(e.EventName || '')) || l[0], uitval = x => (x.Irm || '').trim().toUpperCase();
+
+async function haal(soort) {
+  const S = SOORT[soort], pad = `disciplines/${soort}.json`, oud = existsSync(pad) ? JSON.parse(readFileSync(pad, 'utf8')) : { gezien: [], namen: [], wedstrijden: [] };
+  const namen = oud.namen, nr = new Map(namen.map((x, i) => [x[0], i])), id = (n, land, g) => { if (!nr.has(n)) { nr.set(n, namen.length); namen.push([n, land, g]); } return nr.get(n); };
+  const gezien = new Set(oud.gezien), bekend = new Map(); for (const w of oud.wedstrijden) { if (!bekend.has(w.id)) bekend.set(w.id, []); bekend.get(w.id).push(w); }
+  const seizoenen = (await U.seizoenen(S.d)).sort((a, b) => b.Year - a.Year).slice(0, S.jaren), uit = [];
+  for (const s of seizoenen) for (const c of (await U.koersen(s.Id, 0, S.d)).filter(S.wil)) {
+    const start = U.dag(c.StartDate), eind = U.dag(c.EndDate);
+    if (start > U.dag(String(nu))) continue;
+    if (gezien.has(c.CompetitionId) && nu - Date.parse(eind) > 10 * 864e5) { uit.push(...bekend.get(c.CompetitionId) || []); continue; }
+    try {
+      const nieuw = [];
+      for (const r of await U.ritten(c.CompetitionId, S.d)) {
+        const o = r.CategoryCode === 'Women Elite' && S.rit(r); if (!o) continue;
+        const e = hoofd(await U.onderdelen(r.Id, S.d)); if (!e) continue;
+        const R = (await U.uitslag(e.EventId, S.d)).sort((a, b) => a.SortOrder - b.SortOrder), top = [], leden = [], af = [], t = [];
+        for (const x of R) {
+          if (!(x.DisplayName || '').trim()) continue;
+          const land = (x.NationName || x.IndividualCountryName || '').trim();
+          if (PLOEG.test(o)) {   // alleen de eerste renster van een ploeg heeft een plek
+            if (uitval(x)) continue;
+            const k = land || '?', i = leden.length - 1, v = i >= 0 && namen[top[i]][1];
+            if (x.RankNumber && !(o === 'MA' && v === k)) { const p = id(k, k, 0); if (top.includes(p)) continue; top.push(p); leden.push([naam(x)]); } else if (i >= 0 && v === k) leden[i].push(naam(x));
+            continue;
+          }
+          const u = uitval(x); if (u === 'DNS') continue;
+          const n = id(naam(x), land, geb(x)); if (top.includes(n) || af.includes(n)) continue;
+          if (u || !x.RankNumber) { af.push(n); continue; }
+          top.push(n); t.push(String(x.ResultValue || '').trim().startsWith('+') ? (t.length ? t[0] + sec(x.ResultValue) : null) : sec(x.ResultValue));
+        }
+        if (top.length < 3) continue;
+        // Alleen tijden die netjes oplopen bewaren. Bij BMX zijn alleen die van de finale te vergelijken.
+        let k = 0; while (k < t.length && k < (o === 'BMX' ? 8 : 60) && t[k] !== null && (!k || t[k] >= t[k - 1] && t[k] - t[0] < (o === 'BMX' ? 30 : 1500))) k++;
+        const tijd = k > 2 && !(t[1] - t[0] > 600) ? t.slice(0, k).map(x => +(x - t[0]).toFixed(/DHI|BMX/.test(o) ? 3 : 0)) : 0;
+        nieuw.push({ id: c.CompetitionId, o, s: s.Year, start, eind, datum: U.dag(r.EndDate), naam: c.CompetitionName.trim(), klasse: c.ClassCode, land: c.CountryIsoCode3 || '', plaats: (r.Venue || r.StartLocation || '').trim(), top, af, tijd, ...(leden.length ? { leden: leden.slice(0, 3) } : {}) });
+      }
+      uit.push(...nieuw.length ? nieuw : bekend.get(c.CompetitionId) || []); gezien.add(c.CompetitionId);
+    } catch (e) { console.log('Overgeslagen:', c.CompetitionName, '-', e.message); uit.push(...bekend.get(c.CompetitionId) || []); }
   }
-  return rijen.length ? { code: r.RaceTypeCode, top: rijen.map(x => [x.land, ...x.wie]) } : undefined;
+  if (!uit.length || uit.length < oud.wedstrijden.length * .8) throw Error(soort + ' lijkt onvolledig: ' + uit.length);
+  uit.sort((a, b) => a.datum < b.datum ? -1 : a.datum > b.datum ? 1 : a.id - b.id || (a.o < b.o ? -1 : 1));
+  const tekst = `{"gezien":${JSON.stringify([...gezien].sort((a, b) => a - b))},\n"namen":${JSON.stringify(namen)},\n"wedstrijden":[\n${uit.map(x => JSON.stringify(x)).join(',\n')}\n]}\n`;
+  if (!existsSync(pad) || readFileSync(pad, 'utf8') !== tekst) writeFileSync(pad, tekst);
+  console.log(soort, uit.length, 'uitslagen, laatste', uit.at(-1).datum);
 }
-const nieuw = {};
-for (const [soort, d, maak] of [['cross', 3, cross], ['baan', 9, baan]]) {
-  const S = (await U.seizoenen(d)).sort((a, b) => b.Year - a.Year).slice(0, SEIZOENEN), lijst = [], bekend = new Map(oud[soort].map(x => [x.id, x]));
-  for (const s of S) for (const c of (await U.koersen(s.Id, 0, d)).filter(wil[soort])) {
-    const start = U.dag(c.StartDate), eind = U.dag(c.EndDate), had = bekend.get(c.CompetitionId);
-    if (had && nu - Date.parse(eind) > 10 * 864e5) { lijst.push(had); continue; }
-    const rit = (await U.ritten(c.CompetitionId, d)).filter(r => r.CategoryCode === 'Women Elite'), basis = { id: c.CompetitionId, seizoen: s.Year, start, eind, naam: c.CompetitionName.trim(), klasse: c.ClassCode, land: c.CountryIsoCode3 || '' };
-    if (soort === 'cross') { const r = rit.find(r => /IND/.test(r.RaceTypeCode)), u = r && await maak(c, r); if (u) lijst.push({ ...basis, start: U.dag(r.EndDate), eind: U.dag(r.EndDate), ...u }); else if (had) lijst.push(had); }
-    else { const o = []; for (const r of rit) { const u = await maak(c, r); if (u) o.push(u); } if (o.length) lijst.push({ ...basis, onderdelen: o }); else if (had) lijst.push(had); }
-  }
-  if (lijst.length < oud[soort].length * .8 || !lijst.length) throw Error(soort + ' lijkt onvolledig: ' + lijst.length);
-  nieuw[soort] = lijst.sort((a, b) => a.start < b.start ? 1 : a.start > b.start ? -1 : a.id - b.id);
-  console.log(soort, lijst.length, 'wedstrijden, laatste', nieuw[soort][0].start);
-}
-const tekst = '{' + Object.entries(nieuw).map(([k, l]) => `"${k}":[\n${l.map(x => JSON.stringify(x)).join(',\n')}\n]`).join(',') + '}\n';
-if (!existsSync('disciplines.json') || readFileSync('disciplines.json', 'utf8') !== tekst) writeFileSync('disciplines.json', tekst);
+let fout = 0;
+for (const s of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(SOORT)) try { await haal(s); } catch (e) { fout++; console.log('::warning::' + s + ' niet bijgewerkt: ' + e.message); }
+if (fout === 4) process.exit(1);
