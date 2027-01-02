@@ -199,6 +199,8 @@ DATA.uitslagen = UCI.uitslagen.map(([koers, datum, niveau, type, top, rest, star
 for (const u of DATA.uitslagen) if (u.koers === "simac" && u.niveau === "klein") u.koers = "zlm-omloop-der-kempen-ladies";
 // Koersen onder de WorldTour (ProSeries en klasse 1): laatste editie met minstens 20 WorldTour-rensters.
 // De datum komt uit kalender.js. Staat de koers daar niet in, dan schatten we: 52 weken na de vorige.
+// Niet op het programma van 2027. Komt zo'n koers terug in kalender.js, dan verschijnt hij vanzelf weer.
+const NIET_MEER = new Set(["santos-tour-down-under-women-s-one-day-race"]);
 DATA.overig = (() => {
   if (!DATA.uitslagen.length) return [];
   // Kijk ruim een jaar terug, zodat de lijst in januari niet leeg is
@@ -209,7 +211,7 @@ DATA.overig = (() => {
     DATA.koersen[u.koers].type = DATA.koersen[u.koers].type || u.type;
     const x = typeof KALENDER !== "undefined" && KALENDER.koersen.find(x => x[4] === u.koers && x[0] > u.datum);
     return { koers: u.koers, start: x ? x[0] : d, eind: x ? x[0] : d, tot: x ? x[1] : d, geschat: true, zeker: !!x, pro: u.niveau === "pro", vorige: u.starters };
-  });
+  }).filter(k => k.zeker || !NIET_MEER.has(k.koers));
 })();
 for (const u of DATA.uitslagen) if (u.etappe) { const r = DATA.uitslagen.find(x => x.niveau === "wwt" && x.koers === u.koers && x.datum.slice(0, 4) === u.datum.slice(0, 4)); if (r) u.start = r.start; }
 // Kampioenschappen heten bij de UCI elk jaar anders; hier krijgen ze een korte Nederlandse naam
