@@ -1,4 +1,4 @@
-// Haalt de inschrijflijsten op van veldrijden en mountainbike, en zet ze in disciplines/startlijsten.json.
+// Haalt de inschrijflijsten op van veldrijden, en zet ze in disciplines/startlijsten.json.
 //   node haal-disciplinestartlijsten.mjs         ophalen voor wedstrijden in de komende twee weken
 //   node haal-disciplinestartlijsten.mjs test    vergelijkt oude lijsten met wie er echt startte, en kijkt of de voorspelling er beter van wordt
 // Bronnen: ChronoRace (tijdwaarneming van de UCI: Wereldbekers, soms een WK) de Europese bond UEC (EK's) de sites van de Wereldbeker veldrijden en de Superprestige, en de bonden van België en Nederland (BK en NK veldrijden). Leest pdf's, dus heeft pdftotext nodig (poppler-utils).
@@ -110,7 +110,7 @@ const zoekLijst = async (s, k, pagina) => {
 if (process.argv[2] === 'nk') { const k = JSON.parse(readFileSync('disciplines/kalender.json', 'utf8')).cross.find(x => x.klasse === 'CN' && x.land === 'NED'); console.log(k && (await zoekLijst('cross', k, true))); process.exit(); }   // kijken wat er nu op de NK-lijst staat
 if (process.argv[2] === 'test') {
   const { laadDiscipline, voorspel, metLijst, opLijst } = await import('./disciplinemodel.mjs'), { reeks, naam } = await import('./disciplinenamen.mjs'), EKS = { cross: 282, mtb: 277, dhi: 290 };
-  await Promise.all(['cross', 'mtb'].map(async s => {
+  await Promise.all(['cross'].map(async s => {
     const D = laadDiscipline(s, w => reeks(s, w)), W = D.W.filter(w => /^(CDM|CC)$/.test(w.klasse) && w.datum >= '2026-01-15'), T = new Map(); for (const w of W) { const k = w.id + (s === 'cross' ? w.datum : ''); if (!T.has(k)) T.set(k, []); T.get(k).push(w); }
     const tel = { n: 0, met: [0, 0], zonder: [0, 0], goed: 0, start: 0, namen: 0 }, regels = [];
     for (const O of T.values()) {

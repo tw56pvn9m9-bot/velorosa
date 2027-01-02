@@ -1,4 +1,4 @@
-// Het rekenmodel voor veldrijden en mountainbike. Zelfde idee als model.js voor de weg:
+// Het rekenmodel voor veldrijden. Zelfde idee als model.js voor de weg:
 // punten voor de eerste twintig, recent telt zwaarder, gedeeld door hoe vaak een renster startte, plus vorm.
 // De instellingen zijn per discipline afgesteld op eerdere seizoenen (stel-disciplines-af.mjs). Het laatste seizoen diende alleen als test.
 import { readFileSync } from 'node:fs';

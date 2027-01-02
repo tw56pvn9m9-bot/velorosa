@@ -11,18 +11,5 @@
   "vorm": 1,
   "vormtijd": 20,
   "mee": 1
- },
- "mtb": {
-  "halfwaarde": 180,
-  "zelfde": 5,
-  "scherpte": 2.6,
-  "basis": 2,
-  "verrassing": 0.1,
-  "kamp": 1.5,
-  "klein": 0.05,
-  "anders": 0.2,
-  "vorm": 0.7,
-  "vormtijd": 30,
-  "mee": 1
  }
 }

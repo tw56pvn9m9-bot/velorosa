@@ -49,7 +49,7 @@ const links = (t, los) => {
   return los ? t.replace(/(<(?:link|script)[^>]*? (?:href|src)=")(?![/h])([^"]+)"/g, (m, a, p) => `${a}${BROWSER.includes(p) ? '/en/' : '/'}${p}"`).replace(/(rel="canonical" href="https:\/\/www\.koersvrouw\.nl\/)/, '$1en/') : t;
 };
 const zet = (map) => { for (const x of readdirSync(join(tmp, map), { withFileTypes: true })) if (x.isFile() && x.name.endsWith('.html') && x.name !== '404.html') { mkdirSync(join('en', map), { recursive: true }); writeFileSync(join('en', map, x.name), links(readFileSync(join(tmp, map, x.name), 'utf8'), !map && /^(app|ranglijst)\.html$/.test(x.name))); n++; } };
-for (const map of ['', 'rensters', 'koersen', 'analyses', 'veldrijden', 'mountainbike']) zet(map);
+for (const map of ['', 'rensters', 'koersen', 'analyses', 'veldrijden']) zet(map);
 for (const x of BROWSER) copyFileSync(join(tmp, x), join('en', x));
 rmSync(tmp, { recursive: true });
 

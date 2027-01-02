@@ -1,14 +1,13 @@
-// Haalt de grote vrouwenuitslagen van veldrijden en mountainbike op bij UCI DataRide.
+// Haalt de grote vrouwenuitslagen van veldrijden op bij UCI DataRide.
 // Bewaart ze in disciplines/<naam>.json. Al bekende wedstrijden slaan we over, behalve die van de laatste tien dagen.
-// Zelf draaien: node haal-disciplines.mjs [cross mtb]
+// Zelf draaien: node haal-disciplines.mjs [cross]
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import * as U from './uci.mjs';
 import { laad, register } from './haal-uitslagen.mjs';
 const nu = Date.now(), lees = laad(), reg = register(lees('DATA'), lees('UCI')), UEC = c => /UEC|europ/i.test(c.CompetitionName), BENE = c => /^(NED|BEL)$/.test(c.CountryIsoCode3);
 const GEEN = /junior|under ?23|u23|masters|challenge/i;
 const SOORT = {
-  cross: { d: 3, jaren: 6, wil: c => /^(C1|CDM|CM)$/.test(c.ClassCode) || c.ClassCode === 'CC' && UEC(c) || c.ClassCode === 'CN' && BENE(c), rit: r => /IND/.test(r.RaceTypeCode) && 'CX' },
-  mtb: { d: 7, jaren: 6, wil: c => (/^(CDM|CM|JO|HC)$/.test(c.ClassCode) || c.ClassCode === 'CC' && UEC(c) || c.ClassCode === 'CN' && BENE(c)) && !(/XCM|marathon|elimin|XCE|pump|snow|enduro|EDR/i.test(c.CompetitionName) && !/XCO|XCC|DHI/i.test(c.CompetitionName)), rit: r => /^(XCO|XCC|DHI)$/.test(r.RaceTypeCode) && !/qualif|semi|seeding/i.test(r.RaceName) && r.RaceTypeCode }
+  cross: { d: 3, jaren: 6, wil: c => /^(C1|CDM|CM)$/.test(c.ClassCode) || c.ClassCode === 'CC' && UEC(c) || c.ClassCode === 'CN' && BENE(c), rit: r => /IND/.test(r.RaceTypeCode) && 'CX' }
 };
 const PLOEG = /^(TS|TP|MA)$/;   // hier rijden landen, geen losse rensters
 // De UCI schrijft deze namen helemaal in hoofdletters, dus voor- en achternaam zijn niet te zien
@@ -65,4 +64,4 @@ async function haal(soort) {
 }
 let fout = 0;
 for (const s of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(SOORT)) try { await haal(s); } catch (e) { fout++; console.log('::warning::' + s + ' niet bijgewerkt: ' + e.message); }
-if (fout === 4) process.exit(1);
+if (fout) process.exit(1);

@@ -20,10 +20,18 @@ De site is standaard Nederlands. Het taalmenu bovenin gaat naar de Engelse versi
 
 Voor de andere disciplines doet `haal-disciplinestartlijsten.mjs` dit, met lijsten van ChronoRace (Wereldbekers), de UEC (EK's), de sites van de Wereldbeker veldrijden en de Superprestige, en de KNWU en Belgian Cycling (NK en BK veldrijden). De NK-lijst telt pas als de inschrijving dicht is; `node haal-disciplinestartlijsten.mjs nk` laat zien wie er nu op staat. Ze komen in `disciplines/startlijsten.json`. Controleren: `node haal-disciplinestartlijsten.mjs test`.
 
-## Veldrijden en mountainbike
+## Veldrijden
 - `haal-disciplines.mjs` haalt de uitslagen (UCI DataRide) en `haal-disciplinekalender.mjs` de kalender (uci.org). Beide draaien mee met de andere uitslagen en bewaren alles in `disciplines/`.
-- `disciplinemodel.mjs` rekent de kansen uit. Afstellen: `node stel-disciplines-af.mjs cross` (of mtb), de uitkomst hoort in `disciplines/model.json`. Het laatste seizoen dient alleen als test.
+- `disciplinemodel.mjs` rekent de kansen uit. Afstellen: `node stel-disciplines-af.mjs cross`, de uitkomst hoort in `disciplines/model.json`. Het laatste seizoen dient alleen als test.
 - `maak-disciplines.mjs` maakt de pagina's, `disciplinenamen.mjs` de Nederlandse namen. De dag van de vrouwen bij een NK of WK van meer dagen staat in `DAG`.
+
+- Mountainbike, BMX en baanwielrennen doen we bewust niet.
+
+## Weer
+`haal-weerbericht.mjs` haalt de verwachting voor crossen en eendagskoersen in de komende week bij Open-Meteo en zet die in `disciplines/weer.json`. `weerzin.mjs` maakt er een zin van. Het weer telt niet mee in de kansen: getest op 48 crossen, zonder winst. Ook een tweede rekenwijze met kortere vorm en ondergrond is getest (2024-25 t/m 2026-27): geen winst, dus niet gebruikt. Open-Meteo is alleen gratis voor niet-commercieel gebruik.
+
+## Taal
+Waarom de site bestaat: gelijkwaardige aandacht voor de koersen van de vrouwen. Schrijf nooit dat ze minder voorspelbaar zijn. Gebruik "vrouwen", niet "dames", en liever "de rensters" of "de koers" dan steeds "vrouwenwielrennen".
 
 ## Nieuwe uitslagen
 `.github/workflows/uitslagen.yml` draait zes keer per dag. `haal-uitslagen.mjs` haalt nieuwe uitslagen van vrouwenkoersen op bij UCI DataRide (`uci.mjs`) en zet ze in `nieuw.js`. Daarna worden de ranglijst, de analyses, de pagina's en `sw.js` opnieuw gemaakt en gaat de app online. Handmatig starten kan bij Actions, "Uitslagen ophalen", Run workflow.
