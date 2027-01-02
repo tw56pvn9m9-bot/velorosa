@@ -54,6 +54,8 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + The button opens an email that is already filled in. All you have to do is send it. Nothing opens? Then email ciao@koersvrouw.nl yourself. You can unsubscribe at any time in the same way.
 - Zo gaan we met je adres om
 + How we handle your address
+- >Volg ons op Facebook<
++ >Follow us on Facebook<
 - >Volg @dekoersvrouw op Instagram<
 + >Follow @dekoersvrouw on Instagram<
 - >Over De Koersvrouw</a><a href="/uitleg.html">Zo werkt het</a><a href="/uitleg.html#bronnen">Bronnen</a>
