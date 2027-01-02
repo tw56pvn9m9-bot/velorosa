@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       dagen: { description: 'Hoeveel dagen terugkijken', default: '21' }
+      proef: { description: 'Maak een proefmelding voor de nieuwsbrief', type: boolean, default: false }
   push:
     branches: [main]
     paths: ['*.mjs', '.github/workflows/uitslagen.yml']
@@ -13,6 +14,7 @@ permissions:
   contents: write
   pages: write
   actions: write
+  issues: write
 concurrency: uitslagen
 jobs:
   ophalen:
@@ -45,3 +47,18 @@ jobs:
           git commit -qm "Nieuwe uitslagen"
           git pull -q --rebase && git push -q
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      # Staat er vandaag een nieuwsbrief klaar? Dan één keer een melding aan de eigenaar, als issue
+      - name: Nieuwsbrief melden
+        if: always()
+        env: { GH_TOKEN: '${{ github.token }}', PROEF: '${{ inputs.proef }}' }
+        run: |
+          jq -c '.[]' nieuwsbrief/melden.json > melden.txt
+          if [ "$PROEF" = true ]; then echo '{"titel":"Proef: melding nieuwsbrief","url":"https://www.koersvrouw.nl/nieuwsbrief/"}' >> melden.txt; fi
+          if [ ! -s melden.txt ]; then echo "Niets te melden"; exit 0; fi
+          gh label create nieuwsbrief --color fff3b0 --description "Er staat een nieuwsbrief klaar" 2>/dev/null || true
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues?state=all&labels=nieuwsbrief&per_page=100" --jq '.[].title' > al.txt
+          while IFS= read -r regel; do
+            titel=$(jq -r .titel <<< "$regel")
+            if grep -qxF -- "$titel" al.txt; then echo "Al gemeld: $titel"; continue; fi
+            jq --arg wie "$GITHUB_REPOSITORY_OWNER" '{title: .titel, body: ("Het concept staat klaar: " + .url + "\n\nVul je eigen zinnen in, kopieer de mail en zet de abonnees bij BCC."), labels: ["nieuwsbrief"], assignees: [$wie]}' <<< "$regel" | gh api "repos/$GITHUB_REPOSITORY/issues" --input - --jq '"Gemeld: #\(.number)"'
+          done < melden.txt

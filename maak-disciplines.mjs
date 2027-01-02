@@ -21,6 +21,7 @@ const en = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' en ' +
 export function maak({ pagina, esc, kort, datum, dm, dag, pct, vandaag, DATA, profiel }) {
   const teams = ploegen(existsSync('disciplines/ploegen.json') ? JSON.parse(readFileSync('disciplines/ploegen.json', 'utf8')) : {}, DATA, vandaag); let cross;
   const klas = l => `<span class="klas${titel(l) ? ' wt' : ''}">${l}</span>`, heel = (a, b) => a === b ? datum(a) : (a.slice(0, 7) === b.slice(0, 7) ? dag(a, { day: 'numeric' }) : dm(a)) + ' t/m ' + datum(b);
+  let post;            // kalender en uitslagen van het veldrijden, voor de nieuwsbrief
   const straks = [];   // eerstvolgende wedstrijd per discipline, voor de homepagina
   const KAL = JSON.parse(readFileSync('disciplines/kalender.json', 'utf8')); let aantal = 0;
   // Inschrijflijsten van haal-disciplinestartlijsten.mjs
@@ -106,6 +107,7 @@ export function maak({ pagina, esc, kort, datum, dm, dag, pct, vandaag, DATA, pr
     const stand = o => { const m = new Map(), l = D.W.filter(w => w.o === o && groot(w) && jaar(w) === nu); for (const w of l) w.top.slice(0, 3).forEach((r, i) => { const t = m.get(r) || [0, 0]; t[1]++; if (!i) t[0]++; m.set(r, t); }); return { n: l.length, r: [...m].sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1] || nm(a[0]).localeCompare(nm(b[0]))).slice(0, X.o.length > 1 ? 5 : 10) }; };
     const wk = TT.filter(t => t.l === 'WK').at(-1), tabel = o => { const x = stand(o); return `${X.o.length > 1 ? `<h3>${ON[o]}</h3>` : ''}<table><thead><tr><th>Renster</th><th>Gewonnen</th><th>Podium</th></tr></thead><tbody>${x.r.map(([r, t]) => `<tr><td>${esc(nm(r))}</td><td>${t[0]}</td><td>${t[1]}</td></tr>`).join('')}</tbody></table><p class="z">Geteld over ${x.n} grote wedstrijden.</p>`; };
     const sub = t => t.O.length === 1 ? esc(verloop(t.O[0])) : t.O.map(o => `${ON[o.o]}: ${esc(nm(o.top[0]))}`).join('. ');
+    if (s === 'cross') post = { uitslagen: TT.map(t => ({ start: t.start, naam: t.naam, pad: t.pad, tekst: sub(t) })), agenda: KA.map(k => ({ start: k.start, eind: k.eind, naam: k.naam, pad: k.pad, fav: k.O && k.O.length ? { naam: nm(k.O[0].v[0].id), win: k.O[0].v[0].win } : null })) };
     const L = [...new Set(TT.map(t => t.l))].filter(l => !/^C\d$/.test(l)), rijen = [...TT].sort((a, b) => a.start < b.start ? 1 : a.start > b.start ? -1 : 0), jt = t => jaar(t.w);
     pagina(`${map}.html`, `/${map}.html`, `${X.t} voor vrouwen: kalender, kansen en analyses | De Koersvrouw`, `${X.t} voor vrouwen: wie maakt kans in de volgende ${X.w}, de uitslagen en van elke grote ${X.w} een analyse.`,
       `<div class="kop b">${soortMenu(`/${map}.html`)}<h1>${X.t}</h1><p>${X.oms} Hier zie je wie er kans maakt, en na afloop hoe het ging.</p></div>
@@ -117,5 +119,5 @@ export function maak({ pagina, esc, kort, datum, dm, dag, pct, vandaag, DATA, pr
 ${X.o.some(o => UITLEG[o]) ? `<h2 class="ruim">Wat is wat?</h2>${X.o.map(o => `<details class="vraag"><summary>${ON[o]}</summary><p>${UITLEG[o]}</p></details>`).join('')}` : ''}<p class="z">Bron: UCI DataRide. Alleen de elite${{ cross: ', en alleen crossen van de hoogste klassen', mtb: '. Marathon en enduro doen nog niet mee' }[s]}.</p></section>`,
       `<script>{const j=document.getElementById('fj'),s=document.getElementById('fs'),f=()=>{let n=0;document.querySelectorAll('.crs').forEach(d=>{d.hidden=d.dataset.j!==j.value||!!s.value&&!d.dataset.s.includes(s.value);n+=!d.hidden});document.getElementById('leeg').hidden=!!n};j.onchange=s.onchange=f;f();addEventListener('pageshow',f)}</script>`);
   }
-  return { straks, aantal, cross };
+  return { straks, aantal, cross, post };
 }

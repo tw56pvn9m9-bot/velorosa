@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync } from 'nod
 import vm from 'node:vm';
 import { weerRegel } from './weerzin.mjs';
 import { maak as maakDisciplines, soortMenu, rangMenu } from './maak-disciplines.mjs';
+import { maak as maakNieuwsbrief } from './maak-nieuwsbrief.mjs';
 import { maak as maakProfielen, profiel } from './maak-profielen.mjs';
 const c = vm.createContext({ console }); c.window = c;
 for (const f of ['weer', 'uitslagen', 'nieuw', 'finish', 'kalender', 'startlijsten', 'data', 'parcours', 'model', 'analyses', 'verslag', 'passend', 'rangdata']) vm.runInContext(readFileSync(f + '.js', 'utf8'), c);
@@ -202,6 +203,9 @@ pagina('404.html', '', 'Pagina niet gevonden | De Koersvrouw', 'Deze pagina best
 const alle = [...paden, SITE + 'ranglijst.html', SITE + 'app.html'];
 writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...alle, ...alle.map(p => p.replace(SITE, SITE + 'en/'))].map(p => `<url><loc>${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
+
+// ---- Concepten van de nieuwsbrief, alleen in het Nederlands ----
+if (TAAL === 'nl') maakNieuwsbrief({ SITE, DATA, Model, Verslag, K, KALENDER, KP, AP, grootSet, cross: ANDERS.post, vandaag, etappes, starters, naam, plekNaam, isRonde, wanneer, weer: weerRegel, esc, dag, plus, pct, slug, TER, TYPE, KLAS });
 
 // ---- Menu in de rekenaar en de ranglijst ----
 for (const [f, aan] of [['app.html', '/app.html'], ['ranglijst.html', '/ranglijst.html']]) {

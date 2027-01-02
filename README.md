@@ -52,6 +52,10 @@ Voor het veldrijden maakt `crossranglijst.mjs` de stand en `maak-disciplines.mjs
 ## Profielen
 `maak-profieldata.mjs` rekent voor de top 100 van de weg en van het veldrijden de score per maand uit (`profieldata.json`, niet in de repo). `maak-profielen.mjs` maakt daar `rensters/` van, als onderdeel van `maak-site.mjs`, en `profielen.js` met de links voor `ranglijst.html`. `profiel.js` tekent de lijngrafiek. Bovenaan staan de drie beste uitslagen van het jaar: daar telt hoe groot de koers was, niet hoe lang geleden. Wie ooit een pagina kreeg, houdt die zolang ze in een ranglijst staat.
 
+## Nieuwsbrief
+`maak-nieuwsbrief.mjs` (aangeroepen door `maak-site.mjs`) zet concepten in `nieuwsbrief/`, met een overzicht op www.koersvrouw.nl/nieuwsbrief/. De pagina's zijn openbaar maar staan nergens gelinkt en niet in zoekmachines. Er is een weekmail op dinsdag, een mail de dag voor een WorldTour-koers en een mail de dag erna, zodra de uitslag er is. Bij een ronde gaat het om de dag voor de start en de dag na de laatste etappe.
+De gele vakken vult de schrijver op de pagina in; die tekst blijft op het eigen apparaat. Lege vakken vallen uit de mail. Op de dag van versturen maakt `uitslagen.yml` een issue met het label "nieuwsbrief". Abonnees staan nooit in deze repo. Een andere dag bekijken: `VANDAAG=2027-03-05 node maak-site.mjs` in een kopie van de map.
+
 ## Routes
 `.github/workflows/routes.yml` kijkt elke dag of Domestique of Cyclingnews een ontbrekende route heeft (`node zoek-routes.mjs`, zonder Claude). Zo ja, dan maakt GitHub een issue met het label `route`. Dat label start een taak in Claude, die de route controleert, op de site zet en het issue sluit. Per koers komt er één issue per jaar.
 
