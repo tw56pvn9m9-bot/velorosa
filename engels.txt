@@ -46,8 +46,8 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + 'Ciao! I would like to receive the De Koersvrouw newsletter at this email address.'
 - </svg>Nieuwsbrief</a>
 + </svg>Newsletter</a>
-- <h2>De nieuwsbrief</h2><p>Vooraf onze favorieten, achteraf wat er klopte en wat niet. Gratis in je mail.</p>
-+ <h2>The newsletter</h2><p>Our favourites before the race, and afterwards what we got right and wrong. Free in your inbox. The newsletter is in Dutch.</p>
+- <h2>De nieuwsbrief</h2><p>Gratis in je mail. Dit krijg je:</p><ul class="post"><li><b>Iedere week:</b> de koersen en analyses van deze en de afgelopen week.</li><li><b>De dag voor een WorldTour-koers:</b> een aparte nieuwsbrief met onze favorieten.</li><li><b>De dag na een WorldTour-koers:</b> een aparte nieuwsbrief over hoe het ging en of onze voorspelling klopte.</li></ul>
++ <h2>The newsletter</h2><p>Free in your inbox, in Dutch. This is what you get:</p><ul class="post"><li><b>Every week:</b> the races and analyses of this week and last week.</li><li><b>The day before a WorldTour race:</b> a separate newsletter with our favourites.</li><li><b>The day after a WorldTour race:</b> a separate newsletter on how it went and whether our prediction was right.</li></ul>
 - Meld je aan per mail</a>
 + Sign up by email</a>
 - De knop opent een mail die al is ingevuld. Je hoeft hem alleen te versturen. Opent er niets? Mail dan zelf naar ciao@koersvrouw.nl. Afmelden kan altijd op dezelfde manier.
