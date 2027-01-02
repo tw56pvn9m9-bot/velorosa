@@ -25,6 +25,7 @@ jobs:
       - run: node haal-uitslagen.mjs "$DAGEN"
         env: { DAGEN: '${{ inputs.dagen || 21 }}' }
       - run: node haal-kalender.mjs || echo "::warning::Kalender niet bijgewerkt"
+      - run: timeout 300 node haal-startlijsten.mjs || echo "::warning::Startlijsten niet bijgewerkt"
       - run: timeout 500 node haal-disciplines.mjs || echo "::warning::Andere disciplines niet bijgewerkt"
       - run: timeout 300 node haal-disciplinekalender.mjs || echo "::warning::Kalender andere disciplines niet bijgewerkt"
       - run: (node maak-rang.mjs || echo "::warning::Ranglijst niet bijgewerkt") && node maak-analyses.mjs && node maak-site.mjs && node maak-sw.mjs
