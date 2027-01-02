@@ -28,3 +28,4 @@ html{-webkit-text-size-adjust:100%}button,a,summary,select{touch-action:manipula
 @media(min-width:760px){body{padding-bottom:0;position:relative}.merk{padding-block:14px}.merk p{display:none}
 .tabs{position:absolute;inset:0 0 auto auto;right:calc(max(16px,50vw - 380px) + 62px);padding:0;border:0;gap:clamp(11px,2vw,20px);background:none;height:60px}.taal{margin-top:-6px}.site .merk{padding-inline:max(16px,calc(50vw - 420px))}.site .tabs{right:calc(max(16px,50vw - 420px) + 62px)}
 .tabs a{flex:none;height:60px;font-size:16px;color:#fff;border-bottom:4px solid transparent;border-top:4px solid transparent}.tabs a.aan{border-bottom-color:#f8a5c2;color:#fff}.tabs svg,.merk .over{display:none}.tabs .breed{display:grid}.nieuw{bottom:16px}}
+.sociaal a{display:inline-flex;align-items:center;gap:9px;min-height:44px;color:inherit;font-weight:600}.sociaal svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}

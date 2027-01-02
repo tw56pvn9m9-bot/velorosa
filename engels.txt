@@ -40,6 +40,8 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + 
 - Kijkt vooruit. Pluist het uit.</p>
 + Looks ahead. Works it out.</p>
+- >Volg @dekoersvrouw op Instagram<
++ >Follow @dekoersvrouw on Instagram<
 - >Over De Koersvrouw</a><a href="/uitleg.html">Zo werkt het</a><a href="/uitleg.html#bronnen">Bronnen</a>
 + >About De Koersvrouw</a><a href="/uitleg.html">How it works</a><a href="/uitleg.html#bronnen">Sources</a>
 - <p>Uitslagen: UCI DataRide. Kansen zijn een eigen berekening, geen gokadvies.</p>
