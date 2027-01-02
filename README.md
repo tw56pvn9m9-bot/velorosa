@@ -15,6 +15,8 @@ Voorspeller en ranglijst voor het vrouwenwielrennen, als app voor je beginscherm
 ## Startlijsten
 `haal-startlijsten.mjs` haalt de startlijsten van wegkoersen in de komende drie weken op (bron: Domestique) en zet ze in `startlijsten.js`. Draait mee met de uitslagen. Site en rekenaar gebruiken een lijst pas als minstens 80% van de ploegen vier of meer namen heeft. Controleren of de namen kloppen: `node haal-startlijsten.mjs test 2026`.
 
+Voor de andere disciplines doet `haal-disciplinestartlijsten.mjs` dit, met lijsten van ChronoRace (Wereldbekers) en de UEC (EK's). Ze komen in `disciplines/startlijsten.json`. Controleren: `node haal-disciplinestartlijsten.mjs test`.
+
 ## Veldrijden, mountainbike, BMX en baan
 - `haal-disciplines.mjs` haalt de uitslagen (UCI DataRide) en `haal-disciplinekalender.mjs` de kalender (uci.org). Beide draaien mee met de andere uitslagen en bewaren alles in `disciplines/`.
 - `disciplinemodel.mjs` rekent de kansen uit. Afstellen: `node stel-disciplines-af.mjs cross` (of mtb, bmx, baan), de uitkomst hoort in `disciplines/model.json`. Het laatste seizoen dient alleen als test.

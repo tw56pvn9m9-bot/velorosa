@@ -18,6 +18,15 @@ export function laadDiscipline(soort, reeks, pad = new URL(`./disciplines/${soor
   const W = J.wedstrijden.map(w => ({ ...w, soort, dag: dagnr(w.datum), groep: klasGroep(w), g: GROEP[w.o], reeks: reeks(w), veld: [...w.top, ...w.af] }));
   return { soort, namen: J.namen, W, bewaard: new Map(), P: { ...BASIS, ...AFGESTELD[soort] } };
 }
+// Nummers bij de namen van een startlijst (disciplines/startlijsten.json). Landen horen erbij, voor de ploegonderdelen op de baan
+export function opLijst(D, namen) {
+  const S = new Set(namen), uit = [], L = new Set(); D.namen.forEach(([n, l], i) => { if (S.has(n)) { uit.push(i); L.add(l); } }); D.namen.forEach(([n], i) => { if (n.length === 3 && L.has(n)) uit.push(i); }); return uit;
+}
+// Kansen met de startlijst r. Geldt de lijst voor het hele toernooi ('*', de baan), dan weten we niet wie welk onderdeel rijdt: dan vallen alleen de afwezigen weg
+export function metLijst(D, q, r, P) {
+  const l = r && (r.O[q.o] || r.O['*']); if (!l) return null;
+  const ids = opLijst(D, l); return voorspel(D, r.O[q.o] ? { ...q, alleen: ids } : { ...q, binnen: new Set(ids) }, P).alle;
+}
 // Vergelijkt een uitslag met wat we vooraf verwachtten: score > 0 is beter dan verwacht
 export function analyse(D, w, P = D.P) {
   if (P === D.P && D.bewaard.has(w)) return D.bewaard.get(w);
@@ -25,11 +34,11 @@ export function analyse(D, w, P = D.P) {
   w.top.forEach((r, i) => { const e = plek.get(r); if (e && (e <= 25 || i < 20)) score.set(r, Math.max(-1.5, Math.min(1.5, Math.log((e + 3) / (i + 4))))); });
   const a = { plek, kans: new Map(alle.slice(0, 10).map(x => [x.id, x.win])), score }; if (P === D.P) D.bewaard.set(w, a); return a;
 }
-// q = { o, datum, reeks, groep, land, alleen }. alleen = startlijst (nummers). Zonder startlijst telt mee hoe vaak iemand de laatste tijd startte.
+// q = { o, datum, reeks, groep, land, alleen, binnen }. alleen = startlijst (nummers). Zonder startlijst telt mee hoe vaak iemand de laatste tijd startte.
 export function voorspel(D, q, P = D.P) {
   const d = dagnr(q.datum), g = GROEP[q.o], ploeg = PLOEG.test(q.o), S = new Map(), N = new Map(), V = new Map(), M = new Map(), lijst = new Set(q.alleen || []), waarom = new Map(); let mtot = 0, laatst = 0;
   for (const w of D.W) if (w.dag < d && w.g === g && w.dag > laatst) laatst = w.dag;
-  const nu = Math.min(d, laatst + 120), mag = r => { const l = D.namen[r][1]; return q.alleen ? true : q.groep === 'cn' ? l === q.land : q.ek ? EUROPA.has(l) : true; };
+  const nu = Math.min(d, laatst + 120), mag = r => { const l = D.namen[r][1]; return q.binnen && !q.binnen.has(r) ? false : q.alleen ? true : q.groep === 'cn' ? l === q.land : q.ek ? EUROPA.has(l) : true; };
   for (const w of D.W) {
     const oud = nu - w.dag; if (w.dag >= d || oud > MAXDAGEN || w.g !== g) continue;
     const k = Math.max(oud, 0), W = .5 ** (k / P.halfwaarde) * (w.groep === 'kamp' ? P.kamp : w.groep === 'cdm' ? 1 : w.groep === 'cn' && q.groep !== 'cn' ? P.nk : P.klein) * (w.o === q.o ? 1 : P.anders) * (w.reeks === q.reeks && w.o === q.o ? P.zelfde : 1);

@@ -6,33 +6,20 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import vm from 'node:vm';
+import { zoeker } from './startnamen.mjs';
 const DAGEN = 21, BASIS = 'https://www.domestiquecycling.com/en/cycling-races/';
 const c = vm.createContext({ console }); c.window = c;
 for (const f of ['weer', 'uitslagen', 'nieuw', 'finish', 'kalender', 'data', ...(existsSync('startlijsten.js') ? ['startlijsten'] : [])]) vm.runInContext(readFileSync(f + '.js', 'utf8'), c);
 const DATA = vm.runInContext('DATA', c), OUD = JSON.parse(JSON.stringify(c.STARTLIJSTEN || {})), vandaag = new Date().toISOString().slice(0, 10);
 const haal = async url => (await promisify(execFile)('curl', ['-sfL', '--compressed', '-m', '40', '--retry', '2', '-A', 'Mozilla/5.0', url], { maxBuffer: 3e7 }).catch(e => { throw Error('curl ' + e.code); })).stdout;
-const plat = s => s.replace(/[łŁ]/g, 'l').replace(/[øØ]/g, 'o').replace(/[æÆ]/g, 'ae').replace(/ß/g, 'ss').replace(/[đĐ]/g, 'd').replace(/ı/g, 'i').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const woorden = s => plat(s).split(/[^a-z]+/).filter(Boolean);
-
 // ---- Namen: Domestique en de UCI schrijven ze niet altijd hetzelfde ----
 const keer = new Map(); for (const u of DATA.uitslagen) for (const r of u.starters || u.podium) keer.set(r, (keer.get(r) || 0) + 1);
-const BEKEND = [...keer].map(([n, x]) => ({ n, x, w: woorden(n) })), opSleutel = new Map(), opWoord = new Map();
-for (const b of BEKEND) {
-  const s = [...b.w].sort().join(' '); if (!opSleutel.has(s) || opSleutel.get(s).x < b.x) opSleutel.set(s, b);
-  for (const w of new Set(b.w)) { if (!opWoord.has(w)) opWoord.set(w, []); opWoord.get(w).push(b); }
-}
+const zoek = zoeker(keer);
 const ROEPNAAM = { 'Rebecca Gardiner': 'Becky Gardiner' };
 function koppel(r) {
   if (ROEPNAAM[r.title]) return ROEPNAAM[r.title];
   // De naam in het adres is soms nog de oude, bijvoorbeeld van vóór een huwelijk
-  const vormen = [r.title || '', `${r.firstName || ''} ${r.lastName || ''}`, ((r.url || '').match(/riders\/([^/]+)/) || [])[1] || ''].map(woorden).filter(w => w.length > 1);
-  for (const w of vormen) { const b = opSleutel.get([...w].sort().join(' ')); if (b) return b.n; }
-  for (const w of vormen) {
-    const [v, ...a] = w, kan = [...new Set(a.flatMap(x => opWoord.get(x) || []))].map(b => ({ b, gelijk: w.filter(x => b.w.includes(x)).length, kort: Math.min(w.length, b.w.length) }))
-      .filter(({ b, gelijk, kort }) => gelijk === kort || (a.every(x => b.w.includes(x)) && (b.w[0].slice(0, 3) === v.slice(0, 3) || a.length > 1))).filter(x => x.b.w[0][0] === v[0] || x.gelijk === x.kort || a.length > 1).sort((p, q) => q.gelijk - p.gelijk || q.b.x - p.b.x);
-    if (kan.length) return kan[0].b.n;
-  }
-  return null;
+  return zoek([r.title || '', `${r.firstName || ''} ${r.lastName || ''}`, ((r.url || '').match(/riders\/([^/]+)/) || [])[1] || '']);
 }
 function lees(html) {
   const i = html.indexOf('"startList":['); if (i < 0) throw Error('geen startlijst op de pagina');
