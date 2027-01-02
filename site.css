@@ -9,7 +9,7 @@ main a{color:inherit;text-underline-offset:3px}main a:hover{color:var(--diep)}.k
 :focus-visible{outline:3px solid var(--diep);outline-offset:2px}.kop :focus-visible{outline-color:var(--zwart)}
 .kop{background:var(--roze);color:var(--zwart)}.kop .z{color:#5c2440}.kop>svg{display:block;width:calc(100% + 2*max(16px,50vw - 420px));margin:14px calc(-1*max(16px,50vw - 420px)) 0;height:84px}.kop.p{padding-bottom:0}
 .kop.held{padding-top:34px}.kop.held>p{font-size:18px}
-.knop{display:inline-block;background:var(--roze);color:var(--zwart)!important;font-weight:600;text-decoration:none;padding:12px 18px;border-radius:6px;margin:14px 8px 0 0;border:1.5px solid var(--zwart)}.knop:hover{text-decoration:underline}.kaart .knop{margin-bottom:2px}
+.knop{display:inline-block;background:var(--roze);color:var(--zwart)!important;font-weight:600;text-decoration:none;padding:12px 18px;border-radius:6px;margin:14px 8px 0 0;border:1.5px solid var(--zwart)}.knop:hover{text-decoration:underline}.kaart .knop{margin-bottom:2px}.kop .knop.wit{background:#fff}
 .kaart{display:block;background:#fff;color:var(--zwart);border:1.5px solid var(--zwart);border-radius:8px;padding:16px;margin-top:20px;max-width:560px}.kaart h2{margin:0 0 2px;font-size:34px}.kaart .z{color:#6f5561}.kaart .balk{background:#f3dbe4}.kaart .balk i{background:#b3125c}.kaart .rij:last-of-type{border:0}
 .rug{background:#fff;color:var(--zwart);border:1.5px solid var(--zwart);border-radius:4px;text-align:center;font-size:22px;padding:6px 0}
 .rij{display:grid;grid-template-columns:42px minmax(0,1fr) 54px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--lijn)}.rij.w{grid-template-columns:42px minmax(0,1fr) 54px 58px}

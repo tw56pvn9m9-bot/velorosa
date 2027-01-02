@@ -26,8 +26,8 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + ['/uitslagen.html', 'Results', '<path
 - ['/ranglijst.html', 'Ranglijst', '<path
 + ['/ranglijst.html', 'Rankings', '<path
-- ['/app.html', 'Rekenaar', '<path
-+ ['/app.html', 'Predictor', '<path
+- ['/veldrijden.html', 'Veldrijden', '<circle
++ ['/veldrijden.html', 'Cyclo-cross', '<circle
 - href="/over.html">Over</a>
 + href="/over.html">About</a>
 - const TAAL = 'nl'
@@ -78,8 +78,8 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + <h1>Looks ahead. Works it out.</h1><p>De Koersvrouw is a Dutch website about women’s cycling. See who has a chance in the next race. After the finish, read how it really went.</p>
 - <h2>Wat vind je hier?</h2>
 + <h2>What can you find here?</h2>
-- ['/koersen.html', 'Koerskalender', `Alle ${K.length + KALENDER.koersen.length} koersen van ${seizoen} op datum, op de weg, van WorldTour tot klasse 2, met favorieten en parcours.`], ['/uitslagen.html', 'Uitslagen en analyses', `De grote koersen sinds 2021. Wie won, hoe ging het, en klopte de voorspelling?`], ['/ranglijst.html', 'Ranglijst', 'Alle rensters met een score, ook per terrein: sprinten, heuvels, bergen, kasseien en tijdrijden. En de beste veldrijdsters. De top 100 heeft een eigen profiel met grafieken.'], ['/app.html', 'Rekenaar', 'Zelf voorspellen. Streep iemand weg of plak zelf een startlijst, en de kansen veranderen mee.']
-+ ['/koersen.html', 'Race calendar', `All ${K.length + KALENDER.koersen.length} road races of ${seizoen} by date, from WorldTour to class 2, with favourites and courses.`], ['/uitslagen.html', 'Results and analysis', `The big races since 2021. Who won, how did it go, and was the prediction right?`], ['/ranglijst.html', 'Rankings', 'All riders with a score, also by terrain: sprinting, hills, mountains, cobbles and time trials. Plus the best cyclo-cross riders. The top 100 each have a profile with charts.'], ['/app.html', 'Predictor', 'Make your own prediction. Cross out a rider or paste a start list, and the chances change with it.']
+- ['/koersen.html', 'Koerskalender', `Alle ${K.length + KALENDER.koersen.length} koersen van ${seizoen} op datum, op de weg, van WorldTour tot klasse 2, met favorieten en parcours.`], ['/uitslagen.html', 'Uitslagen en analyses', `De grote koersen sinds 2021. Wie won, hoe ging het, en klopte de voorspelling?`], ['/ranglijst.html', 'Ranglijst', 'Alle rensters met een score, ook per terrein: sprinten, heuvels, bergen, kasseien en tijdrijden. En de beste veldrijdsters. De top 100 heeft een eigen profiel met grafieken.'], ['/voorspellen.html', 'Zelf voorspellen', 'Kies jouw top 3, op de weg en in het veld. Na de finish zie je of je het beter deed dan wij.']
++ ['/koersen.html', 'Race calendar', `All ${K.length + KALENDER.koersen.length} road races of ${seizoen} by date, from WorldTour to class 2, with favourites and courses.`], ['/uitslagen.html', 'Results and analysis', `The big races since 2021. Who won, how did it go, and was the prediction right?`], ['/ranglijst.html', 'Rankings', 'All riders with a score, also by terrain: sprinting, hills, mountains, cobbles and time trials. Plus the best cyclo-cross riders. The top 100 each have a profile with charts.'], ['/voorspellen.html', 'Make your pick', 'Choose your own top 3, on the road and in cyclo-cross. After the finish you see whether you beat us.']
 - <h2 class="ruim">Ook in het veld</h2><p>Van het veldrijden vind je hier ook de kalender, de kansen en de analyses. Dit komt eraan:</p>
 + <h2 class="ruim">Cyclo-cross too</h2><p>We also have the calendar, the chances and the analysis for cyclo-cross. Coming up:</p>
 - 'Nu bezig' : 'Vandaag'
@@ -116,8 +116,8 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + [['sprint', 'Sprints'], ['heuvel', 'Hills'], ['klim', 'Mountains'], ['kassei', 'Cobbles'], ['tijdrit', 'Time trials']]
 - Bijgewerkt tot en met ${datum(RANG.bijgewerkt)}
 + Updated to ${datum(RANG.bijgewerkt)}
-- <h2>Reken zelf mee</h2><p>Streep iemand weg, plak zelf een startlijst of vul een uitslag in. De rekenaar past de kansen meteen aan.</p><a class="knop" href="/app.html">Open de rekenaar</a>
-+ <h2>Try it yourself</h2><p>Cross out a rider, paste a start list or enter a result. The predictor updates the chances right away.</p><a class="knop" href="/app.html">Open the predictor</a>
+- <h2>Weet jij het beter?</h2><p>Kies jouw top 3 voor de volgende koers en deel hem. Na de finish zie je of je het beter deed dan wij.</p><a class="knop" href="/voorspellen.html">Zelf voorspellen</a>
++ <h2>Do you know better?</h2><p>Choose your top 3 for the next race and share it. After the finish you see whether you beat us.</p><a class="knop" href="/voorspellen.html">Make your pick</a>
 - location.replace('/app.html'
 + location.replace('/en/app.html'
 - ['top', 'WK en EK'], ['pro', 'ProSeries (1.Pro en 2.Pro)'], ['k1', 'Klasse 1 (1.1 en 2.1)'], ['k2', 'Klasse 2 (1.2 en 2.2)']
@@ -152,8 +152,8 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + >Her scores by terrain<
 - `Hierin ${G.length === 1 ? 'telt 1 gereden etappe' : `tellen ${G.length} gereden etappes`} mee.` : starters(k) ? 'Alleen rensters van de startlijst tellen mee.' : 'Dit is nog zonder startlijst: we rekenen met iedereen die het afgelopen jaar WorldTour reed. Een favoriet kan dus nog ontbreken. Zodra de startlijst bekend is, rekenen we daar vanzelf mee.'
 + `This includes ${G.length === 1 ? '1 completed stage' : `${G.length} completed stages`}.` : starters(k) ? 'Only riders on the start list are included.' : 'There is no start list yet, so we use everyone who rode a WorldTour race in the past year. A favourite may turn out not to start. Once the start list is known, we switch to it automatically.'
-- 'Reken zelf verder' : 'Open in de rekenaar'
-+ 'Adjust it yourself' : 'Open in the predictor'
+- zelfSleutel(k)}">Zelf voorspellen</a>
++ zelfSleutel(k)}">Make your pick</a>
 - >Startlijst</h2>
 + >Start list</h2>
 - `Nog niet compleet: van ${sl.vol} van de ${sl.ploegen.length} ploegen weten we wie er start. We rekenen ermee zodra de lijst bijna vol is. `}Laatst gewijzigd op ${datum(sl.op)}.
@@ -242,8 +242,8 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + ${r.winnaar1} of ${r.n}</td><td>${r.winnaar5} of ${r.n}
 - Zonder startlijst klopt het minder vaak. Dan won de topfavoriet ${zonder.winnaar1} van de ${zonder.n} koersen, en kwam de winnares ${zonder.winnaar5} keer uit de top 5. We kijken een paar keer per dag of er voor koersen in de komende drie weken al een startlijst is. Is die bijna compleet, dan tellen vanzelf alleen die rensters mee. Op de pagina van de koers zie je of dat al zo is.
 + Without a start list it is right less often. The top favourite then won ${zonder.winnaar1} of the ${zonder.n} races, and the winner came from the top 5 ${zonder.winnaar5} times. A few times a day we check whether there are start lists for races in the next three weeks. Once a list is almost complete, only those riders are included. The race page shows whether that is the case.
-- >Veldrijden</h2><p>Daar rekent het model op dezelfde manier: punten voor de eerste twintig, en recente uitslagen tellen zwaarder. De vorm van de laatste weken telt flink mee. Zand, modder en hoogtemeters kent het model niet apart. Hoe vaak het klopt, staat op de <a href="/veldrijden.html">pagina over veldrijden</a>. In de rekenaar zit het veldrijden nog niet.</p><h2 style="margin-top:28px">Het weer</h2><p>Vanaf een week voor de koers laten we bij crossen en grote eendagskoersen de weersverwachting zien. Het weer telt niet mee in de kansen. We hebben het getest op 48 crossen, en de voorspelling werd er niet beter van.</p>
-+ >Cyclo-cross</h2><p>The model works the same way there: points for the top twenty, and recent results count for more. Form in recent weeks matters a lot. The model does not look at sand, mud or climbing separately. The <a href="/veldrijden.html">cyclo-cross page</a> shows how often it is right. Cyclo-cross is not in the predictor yet.</p><h2 style="margin-top:28px">The weather</h2><p>From a week before the race we show the weather forecast for cyclo-cross races and big one-day races. The weather does not count towards the chances. We tested it on 48 cyclo-cross races, and it did not improve the predictions.</p>
+- >Veldrijden</h2><p>Daar rekent het model op dezelfde manier: punten voor de eerste twintig, en recente uitslagen tellen zwaarder. De vorm van de laatste weken telt flink mee. Zand, modder en hoogtemeters kent het model niet apart. Hoe vaak het klopt, staat op de <a href="/veldrijden.html">pagina over veldrijden</a>.</p><h2 style="margin-top:28px">Het weer</h2><p>Vanaf een week voor de koers laten we bij crossen en grote eendagskoersen de weersverwachting zien. Het weer telt niet mee in de kansen. We hebben het getest op 48 crossen, en de voorspelling werd er niet beter van.</p>
++ >Cyclo-cross</h2><p>The model works the same way there: points for the top twenty, and recent results count for more. Form in recent weeks matters a lot. The model does not look at sand, mud or climbing separately. The <a href="/veldrijden.html">cyclo-cross page</a> shows how often it is right.</p><h2 style="margin-top:28px">The weather</h2><p>From a week before the race we show the weather forecast for cyclo-cross races and big one-day races. The weather does not count towards the chances. We tested it on 48 cyclo-cross races, and it did not improve the predictions.</p>
 - >De analyses</h2><p>Na elke koers vergelijken we de uitslag met wat we vooraf verwachtten. De tekst maakt de computer uit plaatsen, tijden en uitvallers. Een val of vlucht staat er alleen in als we daar een nieuwsbericht over hebben; dan staat de bron erbij.</p>
 + >The analysis</h2><p>After every race we compare the result with what we expected. The computer writes the text from places, times and abandons. A crash or a breakaway is only mentioned if we have a news report about it, and then the source is shown.</p>
 - >Ranglijst en parcours</h2><p>De ranglijst geeft elke renster een score per terrein. Per koers mengen we die scores naar wat het parcours vraagt. Zo zie je wie er goed bij past. Die score staat los van de winstkansen, die ook kijken naar eerdere edities en recente uitslagen.</p><p>Voor het veldrijden is er een <a href="/veldrijden/ranglijst.html">eigen ranglijst</a>. Die werkt hetzelfde, maar zonder terrein.</p>
@@ -252,8 +252,8 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + >What the model does not know</h2><p>Illness, crashes, team tactics and the weather. Without a start list it does not know who takes part either. So do not use the chances for betting.</p>
 - id="bronnen">Bronnen</h2><p>Uitslagen, ploegen en geboortejaren: UCI DataRide. De kalender van het veldrijden komt ook van de UCI. Startlijsten: Domestique (weg), ChronoRace, de sites van de Wereldbeker veldrijden en de Superprestige, en de Europese, Belgische en Nederlandse wielerbond (veldrijden). Weer: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Parcoursen en hoogtemeters: organisaties en wielermedia. Per koers staat de bron erbij. De profielen tekenen we zelf uit die gegevens. Transfers voor 2027: wielermedia. Deze site hoort niet bij de UCI, een ploeg of een organisator.</p>
 + id="bronnen">Sources</h2><p>Results, teams and years of birth: UCI DataRide. The cyclo-cross calendar comes from the UCI as well. Start lists: Domestique (road), ChronoRace, the websites of the Cyclo-cross World Cup and the Superprestige, and the European, Belgian and Dutch cycling federations (cyclo-cross). Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Courses and climbing metres: organisers and cycling media. The source is shown for each race. We draw the profiles ourselves from that data. Transfers for 2027: cycling media. This site is not connected to the UCI, a team or an organiser.</p>
-- <p>Deze site plaatst geen cookies en volgt je niet. Wat je in de rekenaar invult en welke taal je kiest, blijft op je eigen apparaat. De site staat bij GitHub Pages; GitHub kan technische gegevens zoals je IP-adres verwerken om de site te tonen en te beveiligen.</p><p>Van rensters tonen we naam, ploeg, leeftijd, uitslagen en onze eigen scores. De uitslagen zijn openbaar en gaan over hun sport.</p><p>Meld je je aan voor de nieuwsbrief, dan bewaren we je e-mailadres alleen om die te versturen. We delen het met niemand. Meld je je af, dan halen we het weg.</p><p>Klopt er iets niet, of wil je dat we gegevens aanpassen of weghalen? Mail naar
-+ <p>This site sets no cookies and does not track you. What you enter in the predictor and the language you choose stay on your own device. The site is hosted by GitHub Pages; GitHub may process technical data such as your IP address to show and secure the site.</p><p>For riders we show name, team, age, results and our own scores. The results are public and are about their sport.</p><p>If you sign up for the newsletter, we keep your email address only to send it to you. We share it with no one. If you unsubscribe, we remove it.</p><p>Is something wrong, or would you like us to change or remove data? Email
+- <p>Deze site plaatst geen cookies en volgt je niet. Welke rensters je kiest, wat je in de rekenaar invult en welke taal je kiest, blijft op je eigen apparaat. De site staat bij GitHub Pages; GitHub kan technische gegevens zoals je IP-adres verwerken om de site te tonen en te beveiligen.</p><p>Van rensters tonen we naam, ploeg, leeftijd, uitslagen en onze eigen scores. De uitslagen zijn openbaar en gaan over hun sport.</p><p>Meld je je aan voor de nieuwsbrief, dan bewaren we je e-mailadres alleen om die te versturen. We delen het met niemand. Meld je je af, dan halen we het weg.</p><p>Klopt er iets niet, of wil je dat we gegevens aanpassen of weghalen? Mail naar
++ <p>This site sets no cookies and does not track you. The riders you pick, what you enter in the predictor and the language you choose stay on your own device. The site is hosted by GitHub Pages; GitHub may process technical data such as your IP address to show and secure the site.</p><p>For riders we show name, team, age, results and our own scores. The results are public and are about their sport.</p><p>If you sign up for the newsletter, we keep your email address only to send it to you. We share it with no one. If you unsubscribe, we remove it.</p><p>Is something wrong, or would you like us to change or remove data? Email
 - 'Waarom is iemand met maar 30% kans toch de favoriet?', '<p>Omdat niemand anders een grotere kans heeft. Er starten vaak meer dan honderd rensters, en één lekke band of val kan alles omgooien. Bij 30% wint zij ongeveer drie van de tien keer. De andere zeven keer wint iemand anders.</p>'
 + 'Why is someone with only a 30% chance the favourite?', '<p>Because nobody else has a bigger chance. There are often more than a hundred starters, and a single puncture or crash can change everything. At 30% she wins about three times out of ten. The other seven times, someone else does.</p>'
 - 'Waarom zaten jullie ernaast?', `<p>Dat gebeurt vaak. Zelfs met de startlijst erbij won in 2026 in ${T.n - T.winnaar1} van de ${T.n} grote koersen niet onze topfavoriet. De berekening kent uitslagen, maar weet niets van ziekte, valpartijen of ploegtactiek. In elke analyse staat wat we vooraf verwachtten, dus je kunt het altijd nakijken.</p>`
@@ -280,10 +280,10 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + >Who is behind it</h2><p>De Koersvrouw was created by Wouter, who does not want to miss a race. Questions, tips or spotted a mistake? Email
 - >Voor wie</h2><p><b>Voor liefhebbers</b> die de rensters al kennen en meer willen dan een podium: kansen, tijdsverschillen, scores per terrein en elke etappe apart.</p><p><b>Voor nieuwe kijkers</b> die voor de start willen weten op wie ze moeten letten. Je hoeft niets van wielrennen te weten om te beginnen.</p>
 + >Who it is for</h2><p><b>For fans</b> who already know the riders and want more than a podium: chances, time gaps, scores by terrain and every stage on its own.</p><p><b>For new viewers</b> who want to know who to watch before the start. You do not need to know anything about cycling to begin.</p>
-- >Wat je hier vindt</h2><ul><li><a href="/koersen.html">Koerskalender</a>: alle koersen van ${seizoen} op datum, met klasse. Van de ${K.length} WorldTour-koersen ook de kansen, het parcours en eerdere winnaressen.</li><li><a href="/uitslagen.html">Uitslagen</a>: ${grote.length} grote koersen sinds augustus 2021, elk met een analyse.</li><li><a href="/veldrijden.html">Veldrijden</a>: kalender, kansen en analyses.</li><li><a href="/ranglijst.html">Ranglijst</a>: wie is de beste, en op welk terrein? Ook <a href="/veldrijden/ranglijst.html">voor het veldrijden</a>.</li><li><a href="/app.html">Rekenaar</a>: pas de voorspelling zelf aan.</li></ul>
-+ >What you will find here</h2><ul><li><a href="/koersen.html">Race calendar</a>: all races of ${seizoen} by date, with their class. For the ${K.length} WorldTour races also the chances, the course and previous winners.</li><li><a href="/uitslagen.html">Results</a>: ${grote.length} big races since August 2021, each with an analysis.</li><li><a href="/veldrijden.html">Cyclo-cross</a>: calendar, chances and analysis.</li><li><a href="/ranglijst.html">Rankings</a>: who is the best, and on which terrain? Also <a href="/veldrijden/ranglijst.html">for cyclo-cross</a>.</li><li><a href="/app.html">Predictor</a>: adjust the prediction yourself.</li></ul>
-- >Zo gebruik je de site</h2><ol class="stap"><li><b>Voor de koers.</b> Open de koers in de <a href="/koersen.html">koerskalender</a>. Je ziet tien favorieten en het parcours. Tik op een renster om te zien waarom ze daar staat.</li><li><b>Kort voor de koers.</b> Kijk dan nog eens. Is de startlijst bekend, dan halen we die vanzelf op en rekenen we alleen met wie er start. In de <a href="/app.html">rekenaar</a> kun je zelf nog iemand wegstrepen.</li><li><b>Tijdens een ronde.</b> Kom na een etappe terug. De gereden etappes en de tijdsverschillen tellen dan mee in de kans op de eindzege.</li><li><b>Na de koers.</b> Lees bij <a href="/uitslagen.html">Uitslagen</a> wie beter of minder reed dan verwacht, en wat dat zegt over de volgende koers.</li></ol>
-+ >How to use the site</h2><ol class="stap"><li><b>Before the race.</b> Open the race in the <a href="/koersen.html">calendar</a>. You will see ten favourites and the course. Tap a rider to see why she is there.</li><li><b>Just before the race.</b> Check again. If the start list is known, we pick it up automatically and only count who starts. In the <a href="/app.html">predictor</a> you can still cross out a rider yourself.</li><li><b>During a stage race.</b> Come back after a stage. The completed stages and the time gaps then count towards the chance of winning overall.</li><li><b>After the race.</b> Under <a href="/uitslagen.html">Results</a> you can read who did better or worse than expected, and what that says about the next race.</li></ol>
+- >Wat je hier vindt</h2><ul><li><a href="/koersen.html">Koerskalender</a>: alle koersen van ${seizoen} op datum, met klasse. Van de ${K.length} WorldTour-koersen ook de kansen, het parcours en eerdere winnaressen.</li><li><a href="/uitslagen.html">Uitslagen</a>: ${grote.length} grote koersen sinds augustus 2021, elk met een analyse.</li><li><a href="/veldrijden.html">Veldrijden</a>: kalender, kansen en analyses.</li><li><a href="/ranglijst.html">Ranglijst</a>: wie is de beste, en op welk terrein? Ook <a href="/veldrijden/ranglijst.html">voor het veldrijden</a>.</li><li><a href="/voorspellen.html">Zelf voorspellen</a>: kies jouw top 3 en kijk of je het beter deed dan wij.</li></ul>
++ >What you will find here</h2><ul><li><a href="/koersen.html">Race calendar</a>: all races of ${seizoen} by date, with their class. For the ${K.length} WorldTour races also the chances, the course and previous winners.</li><li><a href="/uitslagen.html">Results</a>: ${grote.length} big races since August 2021, each with an analysis.</li><li><a href="/veldrijden.html">Cyclo-cross</a>: calendar, chances and analysis.</li><li><a href="/ranglijst.html">Rankings</a>: who is the best, and on which terrain? Also <a href="/veldrijden/ranglijst.html">for cyclo-cross</a>.</li><li><a href="/voorspellen.html">Make your pick</a>: choose your top 3 and see whether you beat us.</li></ul>
+- >Zo gebruik je de site</h2><ol class="stap"><li><b>Voor de koers.</b> Open de koers in de <a href="/koersen.html">koerskalender</a>. Je ziet tien favorieten en het parcours. Tik op een renster om te zien waarom ze daar staat.</li><li><b>Kort voor de koers.</b> Kijk dan nog eens. Is de startlijst bekend, dan halen we die vanzelf op en rekenen we alleen met wie er start. Bij <a href="/voorspellen.html">Zelf voorspellen</a> kun je nog iemand wegstrepen en je eigen top 3 kiezen.</li><li><b>Tijdens een ronde.</b> Kom na een etappe terug. De gereden etappes en de tijdsverschillen tellen dan mee in de kans op de eindzege.</li><li><b>Na de koers.</b> Lees bij <a href="/uitslagen.html">Uitslagen</a> wie beter of minder reed dan verwacht, en wat dat zegt over de volgende koers.</li></ol>
++ >How to use the site</h2><ol class="stap"><li><b>Before the race.</b> Open the race in the <a href="/koersen.html">calendar</a>. You will see ten favourites and the course. Tap a rider to see why she is there.</li><li><b>Just before the race.</b> Check again. If the start list is known, we pick it up automatically and only count who starts. Under <a href="/voorspellen.html">Make your pick</a> you can cross out a rider and choose your own top 3.</li><li><b>During a stage race.</b> Come back after a stage. The completed stages and the time gaps then count towards the chance of winning overall.</li><li><b>After the race.</b> Under <a href="/uitslagen.html">Results</a> you can read who did better or worse than expected, and what that says about the next race.</li></ol>
 - >Gemaakt met AI</h2><p>Deze site is gebouwd met hulp van AI: Claude, van Anthropic. Het idee en de keuzes komen van Wouter. AI hielp met het programmeren, de teksten, de Engelse vertaling en het verzamelen van parcoursen en nieuws.</p><p>De kansen verzint de AI niet. Die komen uit een vaste berekening met officiële uitslagen. Ook de analyses maakt de computer met vaste regels, uit plaatsen en tijden. <a href="/uitleg.html">Lees hoe de berekening werkt</a>.</p><p>Er kunnen fouten in zitten. Zie je er een, mail dan naar
 + >Made with AI</h2><p>This site was built with the help of AI: Claude, by Anthropic. The idea and the choices are Wouter’s. AI helped with the programming, the texts, the English translation and collecting courses and news.</p><p>The AI does not make up the chances. They come from a fixed calculation with official results. The computer also writes the analyses with fixed rules, from places and times. <a href="/uitleg.html">Read how the calculation works</a>.</p><p>There may be mistakes. If you see one, email
 - >Veelgestelde vragen</h2>
@@ -305,6 +305,100 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 - Verwachting van <a
 + Forecast by <a
 
+## maak-voorspellen.mjs
+- 'Zelf voorspellen: kies jouw top 3 | De Koersvrouw', 'Wie wint volgens jou de volgende koers? Kies je eigen top 3, deel hem en kijk na de finish of je het beter deed dan wij.'
++ 'Make your pick: choose your top 3 | De Koersvrouw', 'Who do you think will win the next race? Choose your own top 3, share it and see after the finish whether you beat us.'
+- <h1>Zelf voorspellen</h1><p>Kies jouw top 3, deel hem en kijk na de finish of je het beter deed dan wij.</p>
++ <h1>Make your pick</h1><p>Choose your top 3, share it and see after the finish whether you beat us.</p>
+- aria-label="Koers"
++ aria-label="Race"
+- >Deel je top 3<
++ >Share your top 3<
+- >Kopieer als tekst<
++ >Copy as text<
+- <h2>Wie kies je?</h2><p>Tik op een renster om haar te kiezen. De kans is die van ons.</p>
++ <h2>Who do you pick?</h2><p>Tap a rider to pick her. The chance shown is ours.</p>
+- placeholder="Zoek een renster" aria-label="Zoek een renster"
++ placeholder="Find a rider" aria-label="Find a rider"
+- >Toon meer rensters<
++ >Show more riders<
+- >Zelf een startlijst plakken<
++ >Paste your own start list<
+- Eén renster per regel. Rugnummers, landen en ploegen mogen erbij staan. Daarna krijgen alleen deze rensters nog een kans.
++ One rider per line. Bib numbers, countries and teams are fine. Only these riders will then get a chance.
+- >Gebruik startlijst<
++ >Use start list<
+- >Verwijder startlijst<
++ >Remove start list<
+- <h2>Jouw voorspellingen</h2>
++ <h2>Your predictions</h2>
+- <h2>Zo tellen de punten</h2><ul><li><b>5 punten</b> voor elke renster op precies de goede plek.</li><li><b>2 punten</b> voor elke renster die wel op het podium staat, maar op een andere plek.</li></ul><p>Je kunt dus hooguit 15 punten halen. Je mag je top 3 veranderen tot de dag van de koers voorbij is. De punten verschijnen hier zodra de uitslag van de UCI er is.</p>
++ <h2>How points work</h2><ul><li><b>5 points</b> for each rider in exactly the right place.</li><li><b>2 points</b> for each rider who is on the podium, but in another place.</li></ul><p>So the maximum is 15 points. You can change your top 3 until race day is over. Your points appear here once the UCI result is in.</p>
+- <h2 class="ruim">Doe mee op Instagram</h2><p>Deel je top 3 vóór de start in je story en tag
++ <h2 class="ruim">Join in on Instagram</h2><p>Share your top 3 in your story before the start and tag
+- Zo kan iedereen zien dat je er vooraf bij was.</p><p class="z">Je keuzes blijven op dit apparaat. Wij zien ze pas als je ze deelt. Op de weg kun je in de <a href="/app.html">rekenaar</a> ook zelf uitslagen invullen.
++ That way everyone can see you picked before the race.</p><p class="z">Your picks stay on this device. We only see them if you share them. For road races you can also enter results yourself in the <a href="/app.html">predictor</a>.
+- leeg:'Nog geen keuze'
++ leeg:'No pick yet'
+- eerst:'Kies hieronder drie rensters.'
++ eerst:'Pick three riders below.'
+- nog:'Nog {n} te gaan.'
++ nog:'{n} to go.'
+- kans:'Jouw winnares heeft bij ons {p} kans.'
++ kans:'We give your winner a {p} chance.'
+- zelfde:'Je kiest dezelfde winnares als wij.'
++ zelfde:'You picked the same winner as we did.'
+- favoriet:'Onze favoriet is {r}, met {p}.'
++ favoriet:'Our favourite is {r}, at {p}.'
+- lijst:'Alleen rensters van de startlijst staan erbij.'
++ lijst:'Only riders on the start list are shown.'
+- geen:'De startlijst is nog niet bekend. Er kunnen rensters bij staan die niet meedoen.'
++ geen:'The start list is not known yet. Some riders shown may not take part.'
+- pagina:'Bekijk de koers'
++ pagina:'See the race'
+- start:'Start niet'
++ start:'Not starting'
+- uitleg:'Weggestreept, tik om terug te zetten:'
++ uitleg:'Crossed out, tap to put back:'
+- niemand:'Niemand gevonden.'
++ niemand:'Nobody found.'
+- mijn:'Mijn top 3'
++ mijn:'My top 3'
+- jij:'En wie kies jij?'
++ jij:'And who do you pick?'
+- op:'Doe mee op'
++ op:'Join in at'
+- klaar:'De tekst is gekopieerd.'
++ klaar:'The text has been copied.'
+- bewaard:'Je kaart is gedownload.'
++ bewaard:'Your card has been downloaded.'
+- mis:'Dit lukte niet. Maak anders een schermafbeelding.'
++ mis:'That did not work. You can take a screenshot instead.'
+- herkend:'{n} rensters herkend. Alleen zij krijgen nu een kans.'
++ herkend:'{n} riders recognised. Only they get a chance now.'
+- tewein:'Te weinig namen herkend. Zet voor- en achternaam van één renster op elke regel.'
++ tewein:'Too few names recognised. Put the first and last name of one rider on each line.'
+- niets:'Je hebt nog niets voorspeld.'
++ niets:'You have not made a prediction yet.'
+- wacht:'De uitslag is er nog niet.'
++ wacht:'The result is not in yet.'
+- punten:'{a} punten'
++ punten:'{a} points'
+- punt:'1 punt'
++ punt:'1 point'
+- wij:'Wij haalden er {a}.'
++ wij:'We scored {a}.'
+- beter:'Jij deed het beter dan wij!'
++ beter:'You beat us!'
+- totaal:'Samen: {a} voor jou, {b} voor ons.'
++ totaal:'Together: {a} for you, {b} for us.'
+- podium:'Uitslag:'
++ podium:'Result:'
+- jouw:'Jouw top 3:'
++ jouw:'Your top 3:'
+- ' www.koersvrouw.nl/voorspellen.html
++ ' www.koersvrouw.nl/en/voorspellen.html
+
 ## disciplinenamen.mjs
 - { NED: 'Nederland', BEL: 'België', FRA: 'Frankrijk', ESP: 'Spanje', ITA: 'Italië', GBR: 'Groot-Brittannië', CZE: 'Tsjechië', CHN: 'China', HKG: 'Hongkong', MAS: 'Maleisië', AUS: 'Australië', TUR: 'Turkije', CHI: 'Chili', DEN: 'Denemarken', CAN: 'Canada', GER: 'Duitsland', JPN: 'Japan', USA: 'Verenigde Staten', IRL: 'Ierland', POR: 'Portugal', HUN: 'Hongarije', SVK: 'Slowakije', ROU: 'Roemenië', POL: 'Polen', SUI: 'Zwitserland', EGY: 'Egypte', NZL: 'Nieuw-Zeeland', AUT: 'Oostenrijk', NOR: 'Noorwegen', SWE: 'Zweden', FIN: 'Finland', LUX: 'Luxemburg', COL: 'Colombia', BRA: 'Brazilië', ARG: 'Argentinië', MEX: 'Mexico', RUS: 'Rusland', UKR: 'Oekraïne', BUL: 'Bulgarije', INA: 'Indonesië', AND: 'Andorra', SLO: 'Slovenië', LAT: 'Letland', LTU: 'Litouwen', EST: 'Estland', GRE: 'Griekenland', CRO: 'Kroatië', SRB: 'Servië', RSA: 'Zuid-Afrika', KOR: 'Zuid-Korea', TPE: 'Taiwan', THA: 'Thailand', KSA: 'Saoedi-Arabië', ISR: 'Israël', AIN: 'neutraal', VEN: 'Venezuela', ECU: 'Ecuador', KAZ: 'Kazachstan', IND: 'India', BLR: 'Belarus', UZB: 'Oezbekistan', NGR: 'Nigeria', SCO: 'Schotland' }
 + { NED: 'Netherlands', BEL: 'Belgium', FRA: 'France', ESP: 'Spain', ITA: 'Italy', GBR: 'Great Britain', CZE: 'Czechia', CHN: 'China', HKG: 'Hong Kong', MAS: 'Malaysia', AUS: 'Australia', TUR: 'Turkey', CHI: 'Chile', DEN: 'Denmark', CAN: 'Canada', GER: 'Germany', JPN: 'Japan', USA: 'United States', IRL: 'Ireland', POR: 'Portugal', HUN: 'Hungary', SVK: 'Slovakia', ROU: 'Romania', POL: 'Poland', SUI: 'Switzerland', EGY: 'Egypt', NZL: 'New Zealand', AUT: 'Austria', NOR: 'Norway', SWE: 'Sweden', FIN: 'Finland', LUX: 'Luxembourg', COL: 'Colombia', BRA: 'Brazil', ARG: 'Argentina', MEX: 'Mexico', RUS: 'Russia', UKR: 'Ukraine', BUL: 'Bulgaria', INA: 'Indonesia', AND: 'Andorra', SLO: 'Slovenia', LAT: 'Latvia', LTU: 'Lithuania', EST: 'Estonia', GRE: 'Greece', CRO: 'Croatia', SRB: 'Serbia', RSA: 'South Africa', KOR: 'South Korea', TPE: 'Taiwan', THA: 'Thailand', KSA: 'Saudi Arabia', ISR: 'Israel', AIN: 'neutral', VEN: 'Venezuela', ECU: 'Ecuador', KAZ: 'Kazakhstan', IND: 'India', BLR: 'Belarus', UZB: 'Uzbekistan', NGR: 'Nigeria', SCO: 'Scotland' }
@@ -315,6 +409,8 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + CX: 'Cyclo-cross', XCO: 'Cross-country', XCC: 'Short track'
 
 ## maak-disciplines.mjs
+- >Zelf voorspellen</a>
++ >Make your pick</a>
 - >Bekijk haar profiel</a>
 + >View her profile</a>
 - import { naam, label,

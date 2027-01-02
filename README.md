@@ -41,6 +41,9 @@ Het terrein van een koers zonder bekende route is een schatting.
 ## Analyses
 `verslag.js` schrijft de analyses uit de gegevens. `finish.js` (gemaakt met `maak-finish.mjs`) bevat hoeveel rensters elke oudere koers uitreden; nieuwe uitslagen krijgen dat getal meteen mee.
 
+## Zelf voorspellen
+`maak-voorspellen.mjs` maakt `voorspellen.html`: bezoekers kiezen hun top 3 voor een koers op de weg of in het veld, strepen rensters weg en delen een kaart. Elke koerspagina heeft een knop ernaartoe. Keuzes staan alleen op het apparaat van de bezoeker. Koersen van de laatste 21 dagen blijven in de pagina staan voor de punten: 5 voor de goede plek, 2 voor een andere plek op het podium. De rekenaar (`app.html`) staat niet meer in het menu, maar bestaat nog voor wie zelf uitslagen wil invullen.
+
 ## Webadres
 De app staat op https://www.koersvrouw.nl. Het bestand `CNAME` regelt die koppeling; laat het staan.
 
