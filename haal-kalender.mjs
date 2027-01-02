@@ -20,9 +20,8 @@ if (rijen.length < 90) throw Error('Kalender lijkt onvolledig: ' + rijen.length 
 const plat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), LEEG = new Set('de la le the of van der den du des del d l dames femmes femenina feminas feminin feminine femminile women woman womens s ladies donne vrouwen elite race tour gp grand prix grote prijs classic trofeo international internationale int en and pb'.split(' '));
 const woorden = s => new Set(plat(s).replace(/[^a-z0-9]+/g, ' ').split(' ').filter(w => w && !LEEG.has(w) && !/^20\d\d$/.test(w)));
 const lijkt = (a, b) => { const A = woorden(a), B = woorden(b), n = [...A].filter(x => B.has(x)).length; return n ? n / Math.min(A.size, B.size) + n / 100 : 0; };
-// Burgos: de UCI houdt 6 t/m 10 mei aan, Domestique 9 mei
 const vrij = new Set(DATA.overig), uit = [], anders = [];
-for (const r of rijen.filter(r => /WWT/.test(r[3]))) if (!/Burgos/.test(r[2]) && !DATA.kalender.some(k => k.start === r[0] && k.eind === r[1])) anders.push(r.slice(0, 3).join(' '));
+for (const r of rijen.filter(r => /WWT/.test(r[3]))) if (!DATA.kalender.some(k => k.start === r[0] && k.eind === r[1])) anders.push(r.slice(0, 3).join(' '));
 for (const r of rijen.filter(r => !/WWT/.test(r[3]))) {
   const ver = k => { const d = Math.abs(Date.parse(k.start) - Date.parse(r[0])) / 864e5; return Math.min(d, Math.abs(d - 364)); };   // al gereden dit jaar? Dan staat onze schatting op volgend jaar
   const k = [...vrij].map(k => ({ k, s: lijkt(r[2], DATA.koersen[k.koers].naam), v: ver(k) })).filter(x => x.s >= .66 && x.v <= 45 || x.s >= 1 && x.v <= 200).sort((a, b) => b.s - a.s || a.v - b.v)[0];

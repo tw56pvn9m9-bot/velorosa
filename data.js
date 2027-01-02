@@ -51,7 +51,7 @@ const DATA = {
     {"koers":"amstel","start":"2027-04-18","eind":"2027-04-18"},
     {"koers":"fleche","start":"2027-04-21","eind":"2027-04-21"},
     {"koers":"lbl","start":"2027-04-25","eind":"2027-04-25"},
-    {"koers":"burgos","start":"2027-05-06","eind":"2027-05-10"},
+    {"koers":"burgos","start":"2027-05-06","eind":"2027-05-09"},
     {"koers":"itzulia","start":"2027-05-14","eind":"2027-05-16"},
     {"koers":"giro","start":"2027-05-29","eind":"2027-06-06"},
     {"koers":"cph","start":"2027-06-12","eind":"2027-06-12"},
