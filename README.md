@@ -7,7 +7,10 @@ Voorspeller en ranglijst voor het vrouwenwielrennen, als app voor je beginscherm
 - `app.html`: de rekenaar (voorspelling, analyse, invullen, test). `ranglijst.html`: ranglijst.
 - `maak-site.mjs` maakt de andere pagina's: `index.html`, `koersen.html`, `uitslagen.html`, `over.html`, `uitleg.html`, `404.html` en alles in `koersen/` en `analyses/`. Pas die niet met de hand aan. Opmaak: `site.css` en `app.css`.
 - `uitslagen.js`, `nieuw.js`, `weer.js`, `rangdata.js`: gegevens. `model.js`, `passend.js`: berekening.
-- Iets aangepast? Draai `node maak-rang.mjs && node maak-analyses.mjs && node maak-site.mjs && node maak-sw.mjs`, anders krijgen telefoons de update niet.
+- Iets aangepast? Draai `node maak-rang.mjs && node maak-analyses.mjs && node maak-site.mjs && node maak-engels.mjs && node maak-sw.mjs`, anders krijgen telefoons de update niet.
+
+## Engels
+De site is standaard Nederlands. Het taalmenu bovenin gaat naar de Engelse versie in `en/`, met dezelfde adressen. `maak-engels.mjs` maakt die uit dezelfde bouwbestanden, met de vertalingen in `engels.txt`. Pas `en/` niet met de hand aan. Verander je een Nederlandse tekst, pas dan ook `engels.txt` aan, anders stopt `maak-engels.mjs` met een lijst van wat niet klopt. Engelse namen van koersen staan bovenin `maak-engels.mjs`.
 
 ## Koerskalender
 `haal-kalender.mjs` zet alle koersen onder de WorldTour in `kalender.js`, met datum en klasse (bron: Domestique). Draait mee met de uitslagen. De WorldTour-koersen staan in `data.js`, WK en EK in `haal-kalender.mjs`.
@@ -36,6 +39,8 @@ De app staat op https://www.koersvrouw.nl. Het bestand `CNAME` regelt die koppel
 ## Ranglijst
 `maak-rang.mjs` maakt `rangdata.js` bij elke nieuwe uitslag opnieuw. `rangbasis.json` bevat de afgesloten seizoenen t/m 2025 en het terrein van oudere koersen; laat dat bestand staan. Het nieuwe seizoen begint bij de eerste WorldTour- of ProSeries-koers.
 
+Voor het veldrijden maakt `crossranglijst.mjs` de stand en `maak-disciplines.mjs` de pagina `veldrijden/ranglijst.html`.
+
 ## Routes
 `.github/workflows/routes.yml` kijkt elke dag of Domestique of Cyclingnews een ontbrekende route heeft (`node zoek-routes.mjs`, zonder Claude). Zo ja, dan maakt GitHub een issue met het label `route`. Dat label start een taak in Claude, die de route controleert, op de site zet en het issue sluit. Per koers komt er één issue per jaar.
 
@@ -44,4 +49,5 @@ Een route toevoegen:
 2. Ronde: in `data.js` bij `etappes` per etappe `["Start – Finish", terrein, km, bijzonderheid]`, met Nederlandse plaatsnamen waar die bestaan. Terrein: sprint, heuvel, klim, kassei, tijdrit of ploegentijdrit. Hoogtemeters als "2.100 hoogtemeters.", alleen als een bron ze geeft.
 3. Eendagskoers: in `data.js` bij `parcours` de tekst met afstand en `(jaar)`. Pas `profiel` alleen aan als het karakter echt verandert.
 4. In `parcours.js` bij de koers: `jaar`, `bron`, en `km`, `p` en `h` (eendagskoers) of `etappes` (ronde). De uitleg staat bovenin dat bestand. Onbekende klimmen weglaten, en `zwaarst` en oude gegevens van een vorig jaar weghalen.
-5. `node zoek-routes.mjs controle`, daarna de bouwregel bovenaan. "Wie past bij deze koers?" volgt vanzelf uit de etappes.
+5. Zet van elke nieuwe zin in `data.js` en `parcours.js` een Engelse vertaling in `engels.txt`, met `~` voor de Nederlandse en `+` voor de Engelse regel. `maak-engels.mjs` waarschuwt als er een ontbreekt. Losse hoogtemeters vertaalt het zelf.
+6. `node zoek-routes.mjs controle`, daarna de bouwregel bovenaan. "Wie past bij deze koers?" volgt vanzelf uit de etappes.

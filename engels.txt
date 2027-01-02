@@ -1,0 +1,1041 @@
+Engelse versie van de site. maak-engels.mjs vervangt in een kopie van elk bestand de regel met "-" door de regel met "+".
+Pas je een Nederlandse tekst aan, pas hem dan hier ook aan; anders stopt de bouw met een melding.
+Regels met "~" zijn gegevens (routes, bijzonderheden). Ontbreekt er een, dan blijft die zin Nederlands en volgt een waarschuwing.
+ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
+
+## maak-site.mjs
+- 'nl-NL'
++ 'en-GB'
+- x => String(x).replace('.', ',')
++ x => String(x)
+- { sprint: 'Vlak, vaak een sprint', kassei: 'Kasseien en korte hellingen', heuvel: 'Heuvels', klim: 'Klimwerk, klassement' }
++ { sprint: 'Flat, often a sprint', kassei: 'Cobbles and short climbs', heuvel: 'Hilly', klim: 'Mountains, for the overall contenders' }
+- { sprint: 'Vlak', kassei: 'Kasseien', heuvel: 'Heuvels', klim: 'Bergen', tijdrit: 'Tijdrit', ploegentijdrit: 'Ploegentijdrit' }
++ { sprint: 'Flat', kassei: 'Cobbles', heuvel: 'Hilly', klim: 'Mountains', tijdrit: 'Time trial', ploegentijdrit: 'Team time trial' }
+- top: 'WK, EK en Spelen'
++ top: 'Worlds, Euros and Olympics'
+- ' t/m ' + datum(k.eind)
++ ' to ' + datum(k.eind)
+- '/koersen/' + slug(naam(k))
++ '/koersen/' + slug(DATA.koersen[k].nl)
+- '/analyses/' + slug(naam(u.koers)
++ '/analyses/' + slug(DATA.koersen[u.koers].nl
+- ['/koersen.html', 'Koerskalender', '<path
++ ['/koersen.html', 'Calendar', '<path
+- ['/uitslagen.html', 'Uitslagen', '<path
++ ['/uitslagen.html', 'Results', '<path
+- ['/ranglijst.html', 'Ranglijst', '<path
++ ['/ranglijst.html', 'Rankings', '<path
+- ['/app.html', 'Rekenaar', '<path
++ ['/app.html', 'Predictor', '<path
+- href="/over.html">Over</a>
++ href="/over.html">About</a>
+- const TAAL = 'nl'
++ const TAAL = 'en'
+- aria-label="Taal: Nederlands">NL<
++ aria-label="Language: English">EN<
+- De Koersvrouw, naar home
++ De Koersvrouw, go to home
+- <script>try{if(localStorage.taal==='en')location.replace('/en'+location.pathname+location.search+location.hash)}catch{}</script>
++ 
+- Kijkt vooruit. Pluist het uit.</p>
++ Looks ahead. Works it out.</p>
+- >Over De Koersvrouw</a><a href="/uitleg.html">Zo werkt het</a><a href="/uitleg.html#bronnen">Bronnen</a>
++ >About De Koersvrouw</a><a href="/uitleg.html">How it works</a><a href="/uitleg.html#bronnen">Sources</a>
+- <p>Uitslagen: UCI DataRide. Kansen zijn een eigen berekening, geen gokadvies.</p>
++ <p>Results: UCI DataRide. The chances are our own calculation, not betting advice.</p>
+- const url = SITE + (pad
++ const url = SITE + 'en/' + (pad
+- <html lang="nl">
++ <html lang="en">
+- content="nl_NL"
++ content="en_GB"
+- 'Gewonnen door '
++ 'Won by '
+- 'Favoriet: '
++ 'Favourite: '
+- 'De Koersvrouw: alles over vrouwenkoersen, vooraf en achteraf', 'De Koersvrouw is een site over vrouwenwielrennen, met een koerskalender, winstkansen, uitslagen met analyse en een ranglijst van alle rensters.'
++ 'De Koersvrouw: women’s cycling, before and after the race', 'De Koersvrouw is a website about women’s cycling, with a race calendar, win chances, results with analysis and a ranking of all riders.'
+- <h1>Kijkt vooruit. Pluist het uit.</h1><p>De Koersvrouw is een site over vrouwenwielrennen. Hier zie je wie er kans maakt in de volgende koers. Na de finish lees je hoe het echt ging.</p>
++ <h1>Looks ahead. Works it out.</h1><p>De Koersvrouw is a Dutch website about women’s cycling. See who has a chance in the next race. After the finish, read how it really went.</p>
+- <h2>Wat vind je hier?</h2>
++ <h2>What can you find here?</h2>
+- ['/koersen.html', 'Koerskalender', `Alle ${K.length + KALENDER.koersen.length} koersen van ${seizoen} op datum, op de weg, van WorldTour tot klasse 2, met favorieten en parcours.`], ['/uitslagen.html', 'Uitslagen en analyses', `De grote koersen sinds 2021. Wie won, hoe ging het, en klopte de voorspelling?`], ['/ranglijst.html', 'Ranglijst', 'Alle rensters met een score, ook per terrein: sprinten, heuvels, bergen, kasseien en tijdrijden. En de beste veldrijdsters.'], ['/app.html', 'Rekenaar', 'Zelf voorspellen. Streep iemand weg of plak zelf een startlijst, en de kansen veranderen mee.']
++ ['/koersen.html', 'Race calendar', `All ${K.length + KALENDER.koersen.length} road races of ${seizoen} by date, from WorldTour to class 2, with favourites and courses.`], ['/uitslagen.html', 'Results and analysis', `The big races since 2021. Who won, how did it go, and was the prediction right?`], ['/ranglijst.html', 'Rankings', 'All riders with a score, also by terrain: sprinting, hills, mountains, cobbles and time trials. Plus the best cyclo-cross riders.'], ['/app.html', 'Predictor', 'Make your own prediction. Cross out a rider or paste a start list, and the chances change with it.']
+- <h2 class="ruim">Niet alleen op de weg</h2><p>Ook van deze disciplines vind je de kalender, de kansen en de analyses. Dit komt eraan:</p>
++ <h2 class="ruim">Not only on the road</h2><p>We also have the calendar, the chances and the analysis for these disciplines. Coming up:</p>
+- 'Nu bezig' : 'Vandaag'
++ 'Under way' : 'Today'
+- ` Favoriet${o ? ' op de ' + o : ''}: ${esc(r)}
++ ` Favourite${o ? ' in the ' + o : ''}: ${esc(r)}
+- 'Nu bezig' : 'De volgende koers'
++ 'Under way' : 'The next race'
+- >Bekijk alle kansen<
++ >See all chances<
+- Daarna in de WorldTour
++ Next in the WorldTour
+- >Hele koerskalender<
++ >Full race calendar<
+- <h2>Laatste uitslagen</h2>
++ <h2>Latest results</h2>
+- >Alle uitslagen en analyses<
++ >All results and analysis<
+- Hoe vaak klopt het?
++ How often is it right?
+- ${T.winnaar1} van ${T.n}</div>keer won onze topfavoriet
++ ${T.winnaar1} of ${T.n}</div>times our top favourite won
+- ${T.winnaar5} van ${T.n}</div>keer kwam de winnares uit onze top 5
++ ${T.winnaar5} of ${T.n}</div>times the winner came from our top 5
+- Alle WorldTour-koersen van 2026, achteraf nagerekend met de startlijst en alleen uitslagen van vóór de start. Zolang de startlijst niet bekend is, zitten we er vaker naast. <a href="/uitleg.html">Zo werkt het</a>
++ All WorldTour races of 2026, recalculated afterwards with the start list and only results from before the start. As long as there is no start list, we are wrong more often. <a href="/uitleg.html">How it works</a>
+- <h2>De beste rensters</h2>
++ <h2>The best riders</h2>
+- >Hele ranglijst<
++ >Full rankings<
+- <h2>De beste op elk terrein</h2>
++ <h2>The best on each terrain</h2>
+- [['sprint', 'Sprinten'], ['heuvel', 'Heuvels'], ['klim', 'Bergen'], ['kassei', 'Kasseien'], ['tijdrit', 'Tijdrijden']]
++ [['sprint', 'Sprints'], ['heuvel', 'Hills'], ['klim', 'Mountains'], ['kassei', 'Cobbles'], ['tijdrit', 'Time trials']]
+- Bijgewerkt tot en met ${datum(RANG.bijgewerkt)}
++ Updated to ${datum(RANG.bijgewerkt)}
+- <h2>Reken zelf mee</h2><p>Streep iemand weg, plak zelf een startlijst of vul een uitslag in. De rekenaar past de kansen meteen aan.</p><a class="knop" href="/app.html">Open de rekenaar</a>
++ <h2>Try it yourself</h2><p>Cross out a rider, paste a start list or enter a result. The predictor updates the chances right away.</p><a class="knop" href="/app.html">Open the predictor</a>
+- location.replace('/app.html'
++ location.replace('/en/app.html'
+- ['top', 'WK en EK'], ['pro', 'ProSeries (1.Pro en 2.Pro)'], ['k1', 'Klasse 1 (1.1 en 2.1)'], ['k2', 'Klasse 2 (1.2 en 2.2)']
++ ['top', 'Worlds and Euros'], ['pro', 'ProSeries (1.Pro and 2.Pro)'], ['k1', 'Class 1 (1.1 and 2.1)'], ['k2', 'Class 2 (1.2 and 2.2)']
+- return { s, e, n, kl, so: soort(kl)
++ return { s, e, n: ENG(n), kl: ENG(kl), so: soort(kl)
+- 't/m ' + kort(r.e)
++ 'to ' + kort(r.e)
+- `Koerskalender ${seizoen}: alle vrouwenkoersen op datum | De Koersvrouw`, `Alle ${rijen.length} vrouwenkoersen van ${seizoen} op datum, met klasse en favoriet. Van WorldTour tot 1.1 en 1.2.`
++ `Women’s cycling calendar ${seizoen}: all races by date | De Koersvrouw`, `All ${rijen.length} women’s road races of ${seizoen} by date, with class and favourite. From WorldTour to 1.1 and 1.2.`
+- <h1>Koerskalender ${seizoen}</h1><p>Alle ${rijen.length} koersen op datum. Achter elke koers staat de klasse.</p>
++ <h1>Race calendar ${seizoen}</h1><p>All ${rijen.length} races by date. The class is shown next to each race.</p>
+- aria-label="Soort koers"><option value="">Alle koersen<
++ aria-label="Type of race"><option value="">All races<
+- >Naar de volgende koers<
++ >Go to the next race<
+- <summary>Wat betekent 1.1, 2.Pro of WorldTour?</summary><p>Het eerste cijfer zegt hoe lang de koers duurt: 1 is een eendagskoers, 2 een rittenkoers van meer dagen. Daarachter staat het niveau. WorldTour is het hoogste, dan Pro, dan klasse 1 en dan klasse 2. Een 1.2 is dus een eendagskoers van klasse 2.</p>
++ <summary>What do 1.1, 2.Pro and WorldTour mean?</summary><p>The first number tells you how long the race is: 1 is a one-day race, 2 is a stage race of several days. After that comes the level. WorldTour is the highest, then Pro, then class 1 and then class 2. So a 1.2 is a one-day race of class 2.</p>
+- Bron: UCI en Domestique. Data kunnen nog veranderen. Nationale kampioenschappen staan er niet bij. Bij koersen onder de WorldTour rekenen we met de rensters die er de vorige keer bij waren. Staat er geen favoriet, dan weten we nog te weinig van die koers.
++ Source: UCI and Domestique. Dates may still change. National championships are not included. For races below the WorldTour we use the riders who took part last time. If there is no favourite, we do not know enough about that race yet.
+- ', etappe ' + w.etappe
++ ', stage ' + w.etappe
+- { punten: 'puntenklassement', berg: 'bergklassement', jongeren: 'jongerenklassement' }
++ { punten: 'points classification', berg: 'mountains classification', jongeren: 'youth classification' }
+- <h2>Wie wint?</h2><div class="hd z"><span>Tik op een renster voor uitleg</span><span>Winst</span>
++ <h2>Who will win?</h2><div class="hd z"><span>Tap a rider for details</span><span>Win</span>
+- Telt het zwaarst mee:
++ Counts the most:
+- <li>${w.plek}e in ${esc(plekNaam(w))}
++ <li>${ORD(w.plek)} in ${esc(plekNaam(w))}
+- >Haar scores per terrein<
++ >Her scores by terrain<
+- `Hierin ${G.length === 1 ? 'telt 1 gereden etappe' : `tellen ${G.length} gereden etappes`} mee.` : starters(k) ? 'Alleen rensters van de startlijst tellen mee.' : 'Dit is nog zonder startlijst: we rekenen met iedereen die het afgelopen jaar WorldTour reed. Een favoriet kan dus nog ontbreken. Zodra de startlijst bekend is, rekenen we daar vanzelf mee.'
++ `This includes ${G.length === 1 ? '1 completed stage' : `${G.length} completed stages`}.` : starters(k) ? 'Only riders on the start list are included.' : 'There is no start list yet, so we use everyone who rode a WorldTour race in the past year. A favourite may turn out not to start. Once the start list is known, we switch to it automatically.'
+- 'Reken zelf verder' : 'Open in de rekenaar'
++ 'Adjust it yourself' : 'Open in the predictor'
+- >Startlijst</h2>
++ >Start list</h2>
+- `Nog niet compleet: van ${sl.vol} van de ${sl.ploegen.length} ploegen weten we wie er start. We rekenen ermee zodra de lijst bijna vol is. `}Laatst gewijzigd op ${datum(sl.op)}.
++ `Not complete yet: we know the riders of ${sl.vol} of the ${sl.ploegen.length} teams. We will use the list once it is almost full. `}Last changed on ${datum(sl.op)}.
+- <summary>Bekijk de ${sl.ploegen.reduce((a, p) => a + p[1].length, 0)} rensters</summary>
++ <summary>See the ${sl.ploegen.reduce((a, p) => a + p[1].length, 0)} riders</summary>
+- ' (uitgestapt)'
++ ' (abandoned)'
+- Bron: <a
++ Source: <a
+- >Parcours</h2>
++ >Course</h2>
+- >Etappes</h2>
++ >Stages</h2>
+- De route van ${j} zit nog niet in onze gegevens. We rekenen met het terrein van de vorige editie.
++ We do not have the ${j} route yet. We use the terrain of the previous edition.
+- Tik op een etappe voor het profiel en de ${u ? 'uitslag' : 'favorieten'}.
++ Tap a stage for the profile and the ${u ? 'result' : 'favourites'}.
+- '. Gewonnen door '
++ '. Won by '
+- <b>Uitslag:</b>
++ <b>Result:</b>
+- <b>Favorieten:</b>
++ <b>Favourites:</b>
+- Een ploegentijdrit voorspellen we niet.
++ We do not predict team time trials.
+- >Eerdere edities</h2>
++ >Previous editions</h2>
+- >Lees de analyse<
++ >Read the analysis<
+- <h2>Uitslag</h2>
++ <h2>Result</h2>
+- 'koersen/' + slug(n) + '.html'
++ 'koersen/' + slug(DATA.koersen[k.koers].nl) + '.html'
+- `${n} ${j}: uitslag en parcours | De Koersvrouw` : `${n} ${j}: wie wint? | De Koersvrouw`, u ? `${n} ${j} werd gewonnen door ${u.podium[0]}. Uitslag, parcours en analyse.` : `Wie wint ${n} ${j}? Winstkansen, parcours en eerdere winnaressen.${l[0] ? ` Favoriet: ${l[0].naam}
++ `${n} ${j}: result and course | De Koersvrouw` : `${n} ${j}: who will win? | De Koersvrouw`, u ? `${n} ${j} was won by ${u.podium[0]}. Result, course and analysis.` : `Who will win ${n} ${j}? Win chances, course and previous winners.${l[0] ? ` Favourite: ${l[0].naam}
+- <p class="pad"><a href="/koersen.html">Koerskalender</a></p>
++ <p class="pad"><a href="/koersen.html">Race calendar</a></p>
+- 'Uitslagen en analyses van vrouwenkoersen | De Koersvrouw', 'Uitslagen van alle grote vrouwenkoersen sinds 2021, met per koers een analyse.'
++ 'Women’s cycling results and analysis | De Koersvrouw', 'Results of all big women’s road races since 2021, with an analysis of each race.'
+- <h1>Uitslagen</h1><p>Van elke grote koers sinds augustus 2021 de eerste drie. Tik op een koers voor de hele analyse.</p>
++ <h1>Results</h1><p>The top three of every big race since August 2021. Tap a race for the full analysis.</p>
+- aria-label="Seizoen"><option value="">Alle seizoenen<
++ aria-label="Season"><option value="">All seasons<
+- Geen koersen gevonden. Kies een ander seizoen of soort.
++ No races found. Choose another season or type.
+- `${n} ${j}: uitslag en analyse | De Koersvrouw`, `${Verslag.maak(DATA, u).verloop} Uitslag, tijdsverschillen en analyse.`
++ `${n} ${j}: result and analysis | De Koersvrouw`, `${Verslag.maak(DATA, u).verloop} Result, time gaps and analysis.`
+- >Alle uitslagen</a>
++ >All results</a>
+- Weer: ${Math.round(w.temp)} °C, ${w.regen < .5 ? 'droog' : km(w.regen) + ' mm regen'}, wind tot ${Math.round(w.wind)} km/u
++ Weather: ${Math.round(w.temp)} °C, ${w.regen < .5 ? 'dry' : km(w.regen) + ' mm of rain'}, wind up to ${Math.round(w.wind)} km/h
+- Bron: ${esc(b.bron)}
++ Source: ${esc(b.bron)}
+- <h3>De eerste tien</h3>
++ <h3>The top ten</h3>
+- 'verwacht ' + x.verwacht + 'e' : 'niet voorzien'
++ 'expected ' + ORD(x.verwacht) : 'not expected'
+- <h3>Zo verging het onze favorieten</h3>
++ <h3>How our favourites did</h3>
+- x.kans + ' kans'
++ x.kans + ' chance'
+- Achteraf nagerekend, met alleen uitslagen van vóór de koers.
++ Recalculated afterwards, using only results from before the race.
+- <h3>Etappe voor etappe</h3>
++ <h3>Stage by stage</h3>
+- Wie de leiding had, rekenen we zelf uit met de etappetijden en de bonificaties aan de finish.
++ We work out the race leader ourselves from the stage times and the bonus seconds at the finish.
+- <b>Etappe ${e.nr}
++ <b>Stage ${e.nr}
+- >Analyse van ${vor.datum.slice(0, 4)}<
++ >${vor.datum.slice(0, 4)} analysis<
+- ['Eendagskoersen en eindklassementen', T], ['Etappes', test('etappe')], ['Puntenklassementen', test('punten')], ['Bergklassementen', test('berg')], ['Jongerenklassementen', test('jongeren')]
++ ['One-day races and overall classifications', T], ['Stages', test('etappe')], ['Points classifications', test('punten')], ['Mountains classifications', test('berg')], ['Youth classifications', test('jongeren')]
+- 'Zo werkt het | De Koersvrouw', 'Hoe De Koersvrouw winstkansen berekent, hoe vaak het klopt, welke bronnen we gebruiken en hoe het zit met je privacy.'
++ 'How it works | De Koersvrouw', 'How De Koersvrouw calculates win chances, how often it is right, which sources we use and how we handle your privacy.'
+- <h1>Zo werkt het</h1><p>Geen onderbuikgevoel, wel uitslagen. En vaak genoeg mis.</p>
++ <h1>How it works</h1><p>No gut feeling, just results. And wrong often enough.</p>
+- <h2>De berekening</h2><p>Elke plaats bij de eerste twintig levert punten op. Recente koersen, zware koersen en koersen op vergelijkbaar terrein tellen zwaarder. Daarna delen we door het aantal starts. Zo ontstaat per renster een kans om te winnen.</p><p>Tijdens een ronde tellen de gereden etappes en de tijdsverschillen mee. Een kans van 30% betekent: van tien van zulke koersen wint zij er ongeveer drie.</p>
++ <h2>The calculation</h2><p>Every place in the top twenty earns points. Recent races, big races and races on similar terrain count for more. We then divide by the number of starts. That gives each rider a chance of winning.</p><p>During a stage race, the completed stages and the time gaps count too. A 30% chance means she would win about three out of ten races like this one.</p>
+- Dit is seizoen 2026, achteraf nagerekend. Per koers kende het model de startlijst en alleen uitslagen van vóór die dag. Het is niet op 2026 afgesteld.
++ This is the 2026 season, recalculated afterwards. For each race the model knew the start list and only results from before that day. It was not tuned on 2026.
+- <th>Onderdeel</th><th>Topfavoriet won</th><th>Winnares uit top 5</th>
++ <th>Type</th><th>Top favourite won</th><th>Winner from top 5</th>
+- ${r.winnaar1} van ${r.n}</td><td>${r.winnaar5} van ${r.n}
++ ${r.winnaar1} of ${r.n}</td><td>${r.winnaar5} of ${r.n}
+- Zonder startlijst klopt het minder vaak. Dan won de topfavoriet ${zonder.winnaar1} van de ${zonder.n} koersen, en kwam de winnares ${zonder.winnaar5} keer uit de top 5. We kijken een paar keer per dag of er voor koersen in de komende drie weken al een startlijst is. Is die bijna compleet, dan tellen vanzelf alleen die rensters mee. Op de pagina van de koers zie je of dat al zo is.
++ Without a start list it is right less often. The top favourite then won ${zonder.winnaar1} of the ${zonder.n} races, and the winner came from the top 5 ${zonder.winnaar5} times. A few times a day we check whether there are start lists for races in the next three weeks. Once a list is almost complete, only those riders are included. The race page shows whether that is the case.
+- >Veldrijden en mountainbike</h2><p>Daar rekent het model op dezelfde manier: punten voor de eerste twintig, recente uitslagen tellen zwaarder, en vorm telt mee als dat helpt. Elke discipline heeft eigen instellingen, afgesteld op eerdere seizoenen. Hoe vaak het klopt, staat op de pagina van de discipline zelf. Ploegtactiek en het parcours tellen daar niet mee, en in de rekenaar zitten deze disciplines nog niet.</p>
++ >Cyclo-cross and mountain bike</h2><p>The model works the same way there: points for the top twenty, recent results count for more, and form counts when it helps. Each discipline has its own settings, tuned on earlier seasons. The page of each discipline shows how often it is right. Team tactics and the course are not included, and these disciplines are not in the predictor yet.</p>
+- >De analyses</h2><p>Na elke koers vergelijken we de uitslag met wat we vooraf verwachtten. De tekst maakt de computer uit plaatsen, tijden en uitvallers. Een val of vlucht staat er alleen in als we daar een nieuwsbericht over hebben; dan staat de bron erbij.</p>
++ >The analysis</h2><p>After every race we compare the result with what we expected. The computer writes the text from places, times and abandons. A crash or a breakaway is only mentioned if we have a news report about it, and then the source is shown.</p>
+- >Ranglijst en parcours</h2><p>De ranglijst geeft elke renster een score per terrein. Per koers mengen we die scores naar wat het parcours vraagt. Zo zie je wie er goed bij past. Die score staat los van de winstkansen, die ook kijken naar eerdere edities en recente uitslagen.</p><p>Voor het veldrijden is er een <a href="/veldrijden/ranglijst.html">eigen ranglijst</a>. Die werkt hetzelfde, maar zonder terrein.</p>
++ >Rankings and courses</h2><p>The rankings give each rider a score per terrain. For each race we mix those scores to match the course, so you can see who it suits. That score is separate from the win chances, which also look at previous editions and recent results.</p><p>Cyclo-cross has <a href="/veldrijden/ranglijst.html">its own rankings</a>. They work the same way, but without terrain.</p>
+- >Wat het model niet weet</h2><p>Ziekte, valpartijen, ploegtactiek en het weer. Zonder startlijst weet het ook niet wie er meedoet. Gebruik de kansen dus niet om te gokken.</p>
++ >What the model does not know</h2><p>Illness, crashes, team tactics and the weather. Without a start list it does not know who takes part either. So do not use the chances for betting.</p>
+- id="bronnen">Bronnen</h2><p>Uitslagen, ploegen en geboortejaren: UCI DataRide, ook voor veldrijden en mountainbike. De kalender van die disciplines komt ook van de UCI. Startlijsten: Domestique (weg), ChronoRace, de sites van de Wereldbeker veldrijden en de Superprestige, en de Europese, Belgische en Nederlandse wielerbond (veldrijden en mountainbike). Parcoursen en hoogtemeters: organisaties en wielermedia. Per koers staat de bron erbij. De profielen tekenen we zelf uit die gegevens. Transfers voor 2027: wielermedia. Deze site hoort niet bij de UCI, een ploeg of een organisator.</p>
++ id="bronnen">Sources</h2><p>Results, teams and years of birth: UCI DataRide, also for cyclo-cross and mountain bike. The calendar of those disciplines comes from the UCI as well. Start lists: Domestique (road), ChronoRace, the websites of the Cyclo-cross World Cup and the Superprestige, and the European, Belgian and Dutch cycling federations (cyclo-cross and mountain bike). Courses and climbing metres: organisers and cycling media. The source is shown for each race. We draw the profiles ourselves from that data. Transfers for 2027: cycling media. This site is not connected to the UCI, a team or an organiser.</p>
+- <p>Deze site plaatst geen cookies en volgt je niet. Wat je in de rekenaar invult en welke taal je kiest, blijft op je eigen apparaat. De site staat bij GitHub Pages; GitHub kan technische gegevens zoals je IP-adres verwerken om de site te tonen en te beveiligen.</p><p>Van rensters tonen we naam, ploeg, leeftijd, uitslagen en onze eigen scores. De uitslagen zijn openbaar en gaan over hun sport.</p><p>Klopt er iets niet, of wil je dat we gegevens aanpassen of weghalen? Mail naar
++ <p>This site sets no cookies and does not track you. What you enter in the predictor and the language you choose stay on your own device. The site is hosted by GitHub Pages; GitHub may process technical data such as your IP address to show and secure the site.</p><p>For riders we show name, team, age, results and our own scores. The results are public and are about their sport.</p><p>Is something wrong, or would you like us to change or remove data? Email
+- 'Waarom is iemand met maar 30% kans toch de favoriet?', '<p>Omdat niemand anders een grotere kans heeft. Er starten vaak meer dan honderd rensters, en één lekke band of val kan alles omgooien. Bij 30% wint zij ongeveer drie van de tien keer. De andere zeven keer wint iemand anders.</p>'
++ 'Why is someone with only a 30% chance the favourite?', '<p>Because nobody else has a bigger chance. There are often more than a hundred starters, and a single puncture or crash can change everything. At 30% she wins about three times out of ten. The other seven times, someone else does.</p>'
+- 'Waarom zaten jullie ernaast?', `<p>Dat gebeurt vaak. Zelfs met de startlijst erbij won in 2026 in ${T.n - T.winnaar1} van de ${T.n} grote koersen niet onze topfavoriet. De berekening kent uitslagen, maar weet niets van ziekte, valpartijen of ploegtactiek. In elke analyse staat wat we vooraf verwachtten, dus je kunt het altijd nakijken.</p>`
++ 'Why were you wrong?', `<p>That happens a lot. Even with the start list, our top favourite did not win ${T.n - T.winnaar1} of the ${T.n} big races in 2026. The calculation knows results, but nothing about illness, crashes or team tactics. Every analysis shows what we expected beforehand, so you can always check.</p>`
+- `Waarom staat ${vaakst} zo vaak bovenaan?`, `<p>Ze is nu de favoriet in ${keer} van de ${komend.length} koersen die nog komen. Dat komt door haar uitslagen van de laatste tijd. Of ze al die koersen ook rijdt, weten we pas als de startlijsten er zijn.</p>`
++ `Why is ${vaakst} at the top so often?`, `<p>She is currently the favourite in ${keer} of the ${komend.length} races still to come. That is because of her recent results. We only know whether she will ride all of them once the start lists are out.</p>`
+- 'Waarom staat er een favoriet bij die niet meedoet?', '<p>Dan is de startlijst nog niet bekend. Die komt meestal pas kort voor de koers. Zodra die er is, halen we hem vanzelf op en telt alleen nog mee wie er echt start. Bij veldrijden en mountainbike lukt dat voor de meeste Wereldbekers en EK&#39;s, en bij veldrijden ook voor de Superprestige, het NK en het BK. Andere wedstrijden hebben nog geen lijst.</p>'
++ 'Why is there a favourite who is not taking part?', '<p>Then the start list is not known yet. It usually comes out shortly before the race. Once it is there, we pick it up automatically and only count who really starts. For cyclo-cross and mountain bike this works for most World Cups and European Championships, and in cyclo-cross also for the Superprestige and the Dutch and Belgian championships. Other races do not have a list yet.</p>'
+- 'Hoe snel staat een uitslag erop?', '<p>De site kijkt zes keer per dag of de UCI nieuwe uitslagen heeft. Meestal staan ze er een paar uur na publicatie op.</p>'
++ 'How quickly does a result appear?', '<p>The site checks six times a day whether the UCI has new results. They usually appear a few hours after publication.</p>'
+- 'Kan ik hiermee gokken?', '<p>Doe dat niet. De kansen zijn een eigen berekening, gemaakt voor het plezier van het kijken.</p>'
++ 'Can I use this for betting?', '<p>Please don’t. The chances are our own calculation, made to add to the fun of watching.</p>'
+- 'Kost het iets, of moet ik een account maken?', '<p>Nee. Je hebt geen account nodig en er staan geen advertenties op de site. Lees ook hoe het zit met je <a href="/uitleg.html#privacy">privacy</a>.</p>'
++ 'Does it cost anything, or do I need an account?', '<p>No. You do not need an account and there are no ads on the site. Also read how we handle your <a href="/uitleg.html#privacy">privacy</a>.</p>'
+- 'Kan ik de site als app gebruiken?', '<p>Ja. Open de site op je iPhone in Safari, tik op de deelknop en kies Zet op beginscherm. Op Android vind je dit in het menu van Chrome. Wat je eerder opende, werkt daarna ook zonder internet.</p>'
++ 'Can I use the site as an app?', '<p>Yes. On your iPhone, open the site in Safari, tap the share button and choose Add to Home Screen. On Android you will find this in the Chrome menu. Pages you opened before will then also work offline.</p>'
+- 'Over De Koersvrouw: waarom deze site er is', 'Wie er achter De Koersvrouw zit, waarom de site er is, hoe je haar gebruikt en hoe AI heeft geholpen.'
++ 'About De Koersvrouw: why this site exists', 'Who is behind De Koersvrouw, why the site exists, how to use it and how AI helped.'
+- <h1>Over De Koersvrouw</h1><p>Een site over vrouwenwielrennen die vooraf zegt wie er kan winnen, en achteraf eerlijk laat zien of dat klopte.</p>
++ <h1>About De Koersvrouw</h1><p>A website about women’s cycling that tells you beforehand who can win, and honestly shows afterwards whether that was right.</p>
+- <h2>Waarom deze site er is</h2><p>Vrouwenwielrennen is een stuk minder voorspelbaar dan mannenwielrennen. Dat maakt het leuk om naar te kijken, en nog leuker om te voorspellen.</p><p>Toch krijgt het minder aandacht dan het wielrennen bij de mannen, terwijl er juist heel veel groei in zit. De Koersvrouw geeft het die aandacht wel: vooraf met kansen, achteraf met een analyse van hoe het liep.</p><p>Klopte een voorspelling niet? Dan staat dat er gewoon bij. Dat hoort bij een sport die zich niet laat voorspellen.</p>
++ <h2>Why this site exists</h2><p>Women’s cycling is a lot less predictable than men’s cycling. That makes it fun to watch, and even more fun to predict.</p><p>Yet it gets less attention than the men’s side of the sport, even though it is growing fast. De Koersvrouw does give it that attention: chances beforehand, and an analysis of how it went afterwards.</p><p>Was a prediction wrong? Then we simply say so. That is part of a sport that refuses to be predicted.</p><p>The name is Dutch. Koers is the Dutch and Flemish word for a bike race, and vrouw means woman.</p>
+- >Wie erachter zit</h2><p>De Koersvrouw is bedacht en gemaakt door Wouter, liefhebber van het vrouwenwielrennen. Vragen, tips of een fout gezien? Mail naar
++ >Who is behind it</h2><p>De Koersvrouw was created by Wouter, a fan of women’s cycling. Questions, tips or spotted a mistake? Email
+- >Voor wie</h2><p><b>Voor liefhebbers</b> die de rensters al kennen en meer willen dan een podium: kansen, tijdsverschillen, scores per terrein en elke etappe apart.</p><p><b>Voor nieuwe kijkers</b> die voor de start willen weten op wie ze moeten letten. Je hoeft niets van wielrennen te weten om te beginnen.</p>
++ >Who it is for</h2><p><b>For fans</b> who already know the riders and want more than a podium: chances, time gaps, scores by terrain and every stage on its own.</p><p><b>For new viewers</b> who want to know who to watch before the start. You do not need to know anything about cycling to begin.</p>
+- >Wat je hier vindt</h2><ul><li><a href="/koersen.html">Koerskalender</a>: alle koersen van ${seizoen} op datum, met klasse. Van de ${K.length} WorldTour-koersen ook de kansen, het parcours en eerdere winnaressen.</li><li><a href="/uitslagen.html">Uitslagen</a>: ${grote.length} grote koersen sinds augustus 2021, elk met een analyse.</li><li><a href="/veldrijden.html">Veldrijden</a> en <a href="/mountainbike.html">mountainbike</a>: kalender, kansen en analyses.</li><li><a href="/ranglijst.html">Ranglijst</a>: wie is de beste, en op welk terrein? Ook <a href="/veldrijden/ranglijst.html">voor het veldrijden</a>.</li><li><a href="/app.html">Rekenaar</a>: pas de voorspelling zelf aan.</li></ul>
++ >What you will find here</h2><ul><li><a href="/koersen.html">Race calendar</a>: all races of ${seizoen} by date, with their class. For the ${K.length} WorldTour races also the chances, the course and previous winners.</li><li><a href="/uitslagen.html">Results</a>: ${grote.length} big races since August 2021, each with an analysis.</li><li><a href="/veldrijden.html">Cyclo-cross</a> and <a href="/mountainbike.html">mountain bike</a>: calendar, chances and analysis.</li><li><a href="/ranglijst.html">Rankings</a>: who is the best, and on which terrain? Also <a href="/veldrijden/ranglijst.html">for cyclo-cross</a>.</li><li><a href="/app.html">Predictor</a>: adjust the prediction yourself.</li></ul>
+- >Zo gebruik je de site</h2><ol class="stap"><li><b>Voor de koers.</b> Open de koers in de <a href="/koersen.html">koerskalender</a>. Je ziet tien favorieten en het parcours. Tik op een renster om te zien waarom ze daar staat.</li><li><b>Kort voor de koers.</b> Kijk dan nog eens. Is de startlijst bekend, dan halen we die vanzelf op en rekenen we alleen met wie er start. In de <a href="/app.html">rekenaar</a> kun je zelf nog iemand wegstrepen.</li><li><b>Tijdens een ronde.</b> Kom na een etappe terug. De gereden etappes en de tijdsverschillen tellen dan mee in de kans op de eindzege.</li><li><b>Na de koers.</b> Lees bij <a href="/uitslagen.html">Uitslagen</a> wie beter of minder reed dan verwacht, en wat dat zegt over de volgende koers.</li></ol>
++ >How to use the site</h2><ol class="stap"><li><b>Before the race.</b> Open the race in the <a href="/koersen.html">calendar</a>. You will see ten favourites and the course. Tap a rider to see why she is there.</li><li><b>Just before the race.</b> Check again. If the start list is known, we pick it up automatically and only count who starts. In the <a href="/app.html">predictor</a> you can still cross out a rider yourself.</li><li><b>During a stage race.</b> Come back after a stage. The completed stages and the time gaps then count towards the chance of winning overall.</li><li><b>After the race.</b> Under <a href="/uitslagen.html">Results</a> you can read who did better or worse than expected, and what that says about the next race.</li></ol>
+- >Gemaakt met AI</h2><p>Deze site is gebouwd met hulp van AI: Claude, van Anthropic. Het idee en de keuzes komen van Wouter. AI hielp met het programmeren, de teksten, de Engelse vertaling en het verzamelen van parcoursen en nieuws.</p><p>De kansen verzint de AI niet. Die komen uit een vaste berekening met officiële uitslagen. Ook de analyses maakt de computer met vaste regels, uit plaatsen en tijden. <a href="/uitleg.html">Lees hoe de berekening werkt</a>.</p><p>Er kunnen fouten in zitten. Zie je er een, mail dan naar
++ >Made with AI</h2><p>This site was built with the help of AI: Claude, by Anthropic. The idea and the choices are Wouter’s. AI helped with the programming, the texts, the English translation and collecting courses and news.</p><p>The AI does not make up the chances. They come from a fixed calculation with official results. The computer also writes the analyses with fixed rules, from places and times. <a href="/uitleg.html">Read how the calculation works</a>.</p><p>There may be mistakes. If you see one, email
+- >Veelgestelde vragen</h2>
++ >Frequently asked questions</h2>
+
+## disciplinenamen.mjs
+- { NED: 'Nederland', BEL: 'België', FRA: 'Frankrijk', ESP: 'Spanje', ITA: 'Italië', GBR: 'Groot-Brittannië', CZE: 'Tsjechië', CHN: 'China', HKG: 'Hongkong', MAS: 'Maleisië', AUS: 'Australië', TUR: 'Turkije', CHI: 'Chili', DEN: 'Denemarken', CAN: 'Canada', GER: 'Duitsland', JPN: 'Japan', USA: 'Verenigde Staten', IRL: 'Ierland', POR: 'Portugal', HUN: 'Hongarije', SVK: 'Slowakije', ROU: 'Roemenië', POL: 'Polen', SUI: 'Zwitserland', EGY: 'Egypte', NZL: 'Nieuw-Zeeland', AUT: 'Oostenrijk', NOR: 'Noorwegen', SWE: 'Zweden', FIN: 'Finland', LUX: 'Luxemburg', COL: 'Colombia', BRA: 'Brazilië', ARG: 'Argentinië', MEX: 'Mexico', RUS: 'Rusland', UKR: 'Oekraïne', BUL: 'Bulgarije', INA: 'Indonesië', AND: 'Andorra', SLO: 'Slovenië', LAT: 'Letland', LTU: 'Litouwen', EST: 'Estland', GRE: 'Griekenland', CRO: 'Kroatië', SRB: 'Servië', RSA: 'Zuid-Afrika', KOR: 'Zuid-Korea', TPE: 'Taiwan', THA: 'Thailand', KSA: 'Saoedi-Arabië', ISR: 'Israël', AIN: 'neutraal', VEN: 'Venezuela', ECU: 'Ecuador', KAZ: 'Kazachstan', IND: 'India', BLR: 'Belarus', UZB: 'Oezbekistan', NGR: 'Nigeria', SCO: 'Schotland' }
++ { NED: 'Netherlands', BEL: 'Belgium', FRA: 'France', ESP: 'Spain', ITA: 'Italy', GBR: 'Great Britain', CZE: 'Czechia', CHN: 'China', HKG: 'Hong Kong', MAS: 'Malaysia', AUS: 'Australia', TUR: 'Turkey', CHI: 'Chile', DEN: 'Denmark', CAN: 'Canada', GER: 'Germany', JPN: 'Japan', USA: 'United States', IRL: 'Ireland', POR: 'Portugal', HUN: 'Hungary', SVK: 'Slovakia', ROU: 'Romania', POL: 'Poland', SUI: 'Switzerland', EGY: 'Egypt', NZL: 'New Zealand', AUT: 'Austria', NOR: 'Norway', SWE: 'Sweden', FIN: 'Finland', LUX: 'Luxembourg', COL: 'Colombia', BRA: 'Brazil', ARG: 'Argentina', MEX: 'Mexico', RUS: 'Russia', UKR: 'Ukraine', BUL: 'Bulgaria', INA: 'Indonesia', AND: 'Andorra', SLO: 'Slovenia', LAT: 'Latvia', LTU: 'Lithuania', EST: 'Estonia', GRE: 'Greece', CRO: 'Croatia', SRB: 'Serbia', RSA: 'South Africa', KOR: 'South Korea', TPE: 'Taiwan', THA: 'Thailand', KSA: 'Saudi Arabia', ISR: 'Israel', AIN: 'neutral', VEN: 'Venezuela', ECU: 'Ecuador', KAZ: 'Kazakhstan', IND: 'India', BLR: 'Belarus', UZB: 'Uzbekistan', NGR: 'Nigeria', SCO: 'Scotland' }
+- export function naam(soort, w) {
++ export const naam = (soort, w) => ENG(naamNL(soort, w));
++> export function naamNL(soort, w) {
+- CX: 'Veldrijden', XCO: 'Crosscountry', XCC: 'Shorttrack'
++ CX: 'Cyclo-cross', XCO: 'Cross-country', XCC: 'Short track'
+
+## maak-disciplines.mjs
+- import { naam, label,
++ import { naam, naamNL, label,
+- t: 'Veldrijden', w: 'cross', mv: 'crossen', o: ['CX'], oms: "Zo'n vijftig minuten door modder, door zand en over balkjes."
++ t: 'Cyclo-cross', w: 'race', mv: 'races', o: ['CX'], oms: 'About fifty minutes through mud and sand and over barriers.'
+- t: 'Mountainbike', w: 'wedstrijd', mv: 'wedstrijden', o: ['XCO', 'XCC', 'DHI'], oms: 'Over rotsen, wortels en steile klimmen, of zo snel mogelijk de berg af.'
++ t: 'Mountain bike', w: 'race', mv: 'races', o: ['XCO', 'XCC', 'DHI'], oms: 'Over rocks, roots and steep climbs, or down the mountain as fast as possible.'
+- aria-label="Ranglijst">${[['/ranglijst.html', 'Weg'], ['/veldrijden/ranglijst.html', 'Veldrijden']]
++ aria-label="Rankings">${[['/ranglijst.html', 'Road'], ['/veldrijden/ranglijst.html', 'Cyclo-cross']]
+- [['/koersen.html', 'Weg']
++ [['/koersen.html', 'Road']
+- { XCO: 'Ruim een uur over een rondje met klimmen en afdalingen. De klassieke mountainbikewedstrijd, ook op de Spelen.', XCC: 'Korte, felle race van zo\'n twintig minuten op een kleiner rondje.', DHI: 'Eén voor één de berg af. De snelste tijd wint.' }
++ { XCO: 'More than an hour on a lap with climbs and descents. The classic mountain bike race, also at the Olympics.', XCC: 'A short, fierce race of about twenty minutes on a smaller lap.', DHI: 'Down the mountain one by one. The fastest time wins.' }
+- ['nul', 'één', 'twee', 'drie', 'vier', 'vijf', 'zes', 'zeven', 'acht', 'negen', 'tien']
++ ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
+- .replace(/^één/, 'Eén')
++ 
+- ' en ' + l.at(-1)
++ ' and ' + l.at(-1)
+- ">${l}</span>`, heel
++ ">${ENG(l)}</span>`, heel
+- ' t/m ' + datum(b)
++ ' to ' + datum(b)
+- x.toFixed(2).replace('.', ',')
++ x.toFixed(2)
+- 'z.t.'
++ 's.t.'
+- sec(x, o) + ' seconden' : x + (x === 1 ? ' seconde' : ' seconden')
++ sec(x, o) + ' seconds' : x + (x === 1 ? ' second' : ' seconds')
+- p === 'uit' ? 'viel uit' : p ? 'werd ' + p + 'e' : 'deed niet mee'
++ p === 'uit' ? 'did not finish' : p ? 'came ' + ORD(p) : 'did not take part'
+- t.naam = naam(s, t.w);
++ t.naam = naam(s, t.w); t.nl = naamNL(s, t.w);
+- return { k, naam: naam(s, k),
++ return { k, nl: naamNL(s, k), naam: naam(s, k),
+- let a = slug(t.naam)
++ let a = slug(t.nl)
+- `${a} won, voor ${b} en ${c}.`
++ `${a} won, ahead of ${b} and ${c}.`
+- `${a} was ${duur(g, w.o)} sneller dan ${b}. ${c} werd derde.`
++ `${a} was ${duur(g, w.o)} faster than ${b}. ${c} came third.`
+- `${a} kwam alleen aan, ${duur(g, w.o)} voor ${b}. ${c} werd derde${t[2] ? ' op ' + duur(t[2], w.o) : ''}.` : `${a} won nipt van ${b}${g ? ', met ' + duur(g, w.o) + ' verschil' : ''}. ${c} werd derde${t[2] > 3 ? ' op ' + duur(t[2], w.o) : ''}.`
++ `${a} finished alone, ${duur(g, w.o)} ahead of ${b}. ${c} came third${t[2] ? ' at ' + duur(t[2], w.o) : ''}.` : `${a} narrowly beat ${b}${g ? ', by ' + duur(g, w.o) : ''}. ${c} came third${t[2] > 3 ? ' at ' + duur(t[2], w.o) : ''}.`
+- `${nm(r)} was vooraf ook onze topfavoriet, met ${pct(p)} kans.` : `${e <= 10 ? `${nm(r)} stond vooraf bij ons op plek ${e}, met ${pct(p || 0)} kans.` : `Een verrassing: vooraf stond ${nm(r)} bij ons pas op plek ${e}.`} Topfavoriet ${nm(f)}
++ `${nm(r)} was our top favourite too, with a ${pct(p)} chance.` : `${e <= 10 ? `We had ${nm(r)} in ${ORD(e)} place beforehand, with a ${pct(p || 0)} chance.` : `A surprise: we only had ${nm(r)} in ${ORD(e)} place beforehand.`} Top favourite ${nm(f)}
+- `Voor ${nm(r)} was het ${zeges === 1 ? 'de eerste' : `al de ${zeges}e`} grote zege ${X.o.length > 1 ? 'op dit onderdeel ' : ''}van ${s === 'cross' ? 'het seizoen' : jaar(w)}.`
++ `It was the ${zeges === 1 ? 'first' : ORD(zeges)} big win of ${s === 'cross' ? 'the season' : jaar(w)} for ${nm(r)}${X.o.length > 1 ? ' in this event' : ''}.`
+- van de eerste tien ${raak === 1 ? 'stond' : 'stonden'} ook vooraf in onze top 10.
++ of the top ten ${raak === 1 ? 'was' : 'were'} in our top 10 beforehand too.
+- 'vijf seconden' : w.o === 'XCC' ? 'tien seconden' : 'een minuut'
++ 'five seconds' : w.o === 'XCC' ? 'ten seconds' : 'a minute'
+- 'De verschillen' : 'Zo viel het uiteen'
++ 'The gaps' : 'How the field split'
+- 'Niemand bleef' : m === 1 ? 'Alleen ' + nm(w.top[1]) + ' bleef' : hoofd(tel(m)) + ' rensters bleven'} binnen ${gr} van ${nm(r)}.
++ 'Nobody finished' : m === 1 ? 'Only ' + nm(w.top[1]) + ' finished' : hoofd(tel(m)) + ' riders finished'} within ${gr} of ${nm(r)}.
+- `De nummer tien kwam ${w.o === 'DHI' ? 'op' : 'binnen op'} ${duur(t[9], w.o)}.`
++ `Tenth place was ${duur(t[9], w.o)} behind.`
+- `De nummer twintig op ${duur(t[19], w.o)}.`
++ `Twentieth place was ${duur(t[19], w.o)} behind.`
+- 'uit' ? 'uitgevallen' : plek(v, r) + 'e'}`
++ 'uit' ? 'did not finish' : ORD(plek(v, r))}`
+- 'De winnaar' : 'De winnares'
++ 'The winner' : 'The winner'
+- `${nm(r)} uit ${lnd(r)} werd dat jaar ${lft}.`
++ `${nm(r)} (${lnd(r)}) turned ${lft} that year.`
+- `${W ? 'Dit land won' : 'Ze won'} hier eerder in ${en(
++ `${W ? 'This country' : 'She'} had won here before, in ${en(
+- `In onze gegevens, die voor deze wedstrijd vanaf ${eerder[0].datum.slice(0, 4)} lopen, had ${W ? 'het land' : 'ze'} hier nog niet gewonnen.`
++ `In our data, which starts in ${eerder[0].datum.slice(0, 4)} for this race, ${W ? 'the country' : 'she'} had not won here before.`
+- `Eerdere plaatsen hier: ${en(mijn)}.`
++ `Previous places here: ${en(mijn)}.`
+- : ${plek(w, x)}e, verwacht ${a.plek.get(x)}e.`
++ : ${ORD(plek(w, x))}, expected ${ORD(a.plek.get(x))}.`
+- 'Beter dan verwacht'
++ 'Better than expected'
+- 'Minder dan verwacht'
++ 'Worse than expected'
+- 'Uitvallers', [`Van de ${w.veld.length} rensters reden er ${w.top.length} de wedstrijd uit, ${q}% viel dus uit.`, bek.length ? `Onder hen ${en(bek)}, vooraf bij ons in de top 10.`
++ 'Did not finish', [`${w.top.length} of the ${w.veld.length} riders finished the race, so ${q}% did not.`, bek.length ? `Among them ${en(bek)}, who ${bek.length > 1 ? 'were' : 'was'} in our top 10 beforehand.`
+- `Vergeleken met ${vorige
++ `Compared with ${vorige
+- `Toen won ${nm(vorige.top[0])}, voor ${nm(vorige.top[1])} en ${nm(vorige.top[2])}.`, vorige.top[0] !== r ? `Nu ${plek(w, vorige.top[0]) ? plekT(plek(w, vorige.top[0])) + ' ' + nm(vorige.top[0]) : 'deed ' + nm(vorige.top[0]) + ' niet mee'}.`.replace(/^Nu (werd \d+e|viel uit) (.*)\.$/, 'Nu $1 voor $2.').replace(/^Nu werd (\d+e) voor (.*)\.$/, 'Nu werd $2 $1.').replace(/^Nu viel uit voor (.*)\.$/, 'Nu viel $1 uit.')
++ `${nm(vorige.top[0])} won then, ahead of ${nm(vorige.top[1])} and ${nm(vorige.top[2])}.`, vorige.top[0] !== r ? `This time ${nm(vorige.top[0])} ${plekT(plek(w, vorige.top[0]))}.`
+- `Wat betekent dit voor volgende ${X.mv}?`
++ `What does this mean for the next ${X.mv}?`
+- ${stijgt.length > 1 ? 'krijgen' : 'krijgt'} hierdoor de weken erna meer kans.
++ ${stijgt.length > 1 ? 'get' : 'gets'} a better chance in the following weeks because of this.
+- ${zakt.length > 1 ? 'zakken' : 'zakt'} juist wat.
++ ${zakt.length > 1 ? 'drop' : 'drops'} a little.
+- `De volgende grote ${X.w === 'toernooi' ? 'wedstrijd op dit onderdeel' : X.w} was ${naam(s, na)}, op ${datum(na.datum)}. Daar won ${nm(na.top[0])}${na.top[0] === r ? ' opnieuw' : plek(na, r) ? ` en ${plekT(plek(na, r)).replace('werd', 'werd ' + nm(r)).replace('viel uit', 'viel ' + nm(r) + ' uit')}` : ''}.`
++ `The next big ${X.w} was ${naam(s, na)}, on ${datum(na.datum)}. ${nm(na.top[0])} won${na.top[0] === r ? ' again' : plek(na, r) ? ` and ${nm(r)} ${plekT(plek(na, r))}` : ''}.`
+- <h3>De eerste tien</h3>
++ <h3>The top ten</h3>
+- 'verwacht ' + a.plek.get(x) + 'e' : 'niet voorzien'
++ 'expected ' + ORD(a.plek.get(x)) : 'not expected'
+- <h3>Zo verging het onze favorieten</h3>
++ <h3>How our favourites did</h3>
+- pct(k) + ' kans'
++ pct(k) + ' chance'
+- ${p === 'uit' ? 'uit' : p + 'e'}
++ ${p === 'uit' ? 'DNF' : ORD(p)}
+- Achteraf nagerekend, met alleen uitslagen van vóór de wedstrijd.
++ Recalculated afterwards, using only results from before the race.
+- : uitslag en analyse | De Koersvrouw`
++ : result and analysis | De Koersvrouw`
+- >Analyse van ${eerder.start.slice(0, 4)}<
++ >${eerder.start.slice(0, 4)} analysis<
+- : favorieten en winstkansen | De Koersvrouw`, `Wie wint ${k.naam} op ${datum(k.start)}? Favoriet:
++ : favourites and win chances | De Koersvrouw`, `Who will win ${k.naam} on ${datum(k.start)}? Favourite:
+- 'Dit zijn de kansen zolang de startlijst niet bekend is.' : k.O.every(x => x.lijst) ? 'Alleen rensters van de <a href="#startlijst">startlijst</a> tellen mee.' : 'Van ' + en(k.O.filter(x => x.lijst).map(x => ON[x.o].toLowerCase())) + ' is de <a href="#startlijst">startlijst</a> bekend. Daar tellen alleen die rensters mee.'
++ 'These are the chances as long as there is no start list.' : k.O.every(x => x.lijst) ? 'Only riders on the <a href="#startlijst">start list</a> are included.' : 'We have the <a href="#startlijst">start list</a> for ' + en(k.O.filter(x => x.lijst).map(x => ON[x.o].toLowerCase())) + '. Only those riders are included there.'
+- 'Wie maakt de meeste kans?'
++ 'Who has the best chance?'
+- `${p}e ${naam(s, w)}
++ `${ORD(p)} ${naam(s, w)}
+- Telt het zwaarst mee:
++ Counts the most:
+- 'Nog weinig uitslagen.'
++ 'Few results so far.'
+- >Eerdere edities</h3>
++ >Previous editions</h3>
+- Van deze wedstrijd hebben we nog geen eerdere edities.
++ We have no previous editions of this race yet.
+- Tik op een naam om te zien welke uitslagen het zwaarst meetellen.
++ Tap a name to see which results count the most.
+- `Wie meedoet weten we vaak pas kort van tevoren. Daarom telt mee hoe vaak iemand de laatste tijd aan de start stond${W.klasse === 'CN' ? ', maar bij een NK of BK doet dat er niet toe' : ''}.`
++ `We often only know who takes part shortly before the race. That is why it counts how often a rider has started lately${W.klasse === 'CN' ? ', although that does not matter for a national championship' : ''}.`
+- id="startlijst">Startlijst</h2><p>De inschrijvingen, laatst gewijzigd op ${datum(sl.op)}. Er kan nog iemand afvallen.</p>
++ id="startlijst">Start list</h2><p>The entries, last changed on ${datum(sl.op)}. Riders may still drop out.</p>
+- ${l.length} rensters</summary>
++ ${l.length} riders</summary>
+- Bron: <a href="${esc(sl.url)}">${sl.bron}</a>
++ Source: <a href="${esc(sl.url)}">${ENG(sl.bron)}</a>
+- j - 1 - D.namen[r][2] + ' jaar'
++ 'age ' + (j - 1 - D.namen[r][2])
+- a[1].localeCompare(b[1], 'nl')
++ a[1].localeCompare(b[1], 'en')
+- !o ? 'nieuw' : v > 0 ? '▲ ' + v : v < 0 ? '▼ ' + -v : 'gelijk'
++ !o ? 'new' : v > 0 ? '▲ ' + v : v < 0 ? '▼ ' + -v : 'same place'
+- ${dit.length === 1 ? 'cross' : 'crossen'}, ${won} keer gewonnen, ${pod} keer op het podium.
++ ${dit.length === 1 ? 'race' : 'races'}, ${won} ${won === 1 ? 'win' : 'wins'}, ${pod} ${pod === 1 ? 'podium' : 'podiums'}.
+- <li>${plek}e in ${pad
++ <li>${ORD(plek)} in ${pad
+- Plek per seizoen: ${oud.map(([j, y]) => `${sz(j)} ${y.plek}e`).join(', ')}.
++ Place per season: ${oud.map(([j, y]) => `${sz(j)} ${ORD(y.plek)}`).join(', ')}.
+- `Ranglijst veldrijden voor vrouwen ${sz(nuS.s)} | De Koersvrouw`, `Wie is de beste veldrijdster van ${sz(nuS.s)}? Nummer 1 is ${nm(nuS.lijst[0].id)}. De beste 100 met score, per seizoen.`
++ `Women’s cyclo-cross rankings ${sz(nuS.s)} | De Koersvrouw`, `Who is the best female cyclo-cross rider of ${sz(nuS.s)}? Number 1 is ${nm(nuS.lijst[0].id)}. The top 100 with scores, per season.`
+- <h1>Ranglijst veldrijden</h1><p>De beste veldrijdsters van dit moment. Wie bovenaan staat krijgt 100, de rest wordt met haar vergeleken.</p>
++ <h1>Cyclo-cross rankings</h1><p>The best cyclo-cross riders right now. The rider at the top gets 100, and the rest are compared with her.</p>
+- aria-label="Seizoen"
++ aria-label="Season"
+- aria-label="Land"><option value="">Alle landen<
++ aria-label="Country"><option value="">All countries<
+- placeholder="Zoek een renster" aria-label="Zoek een renster"
++ placeholder="Find a rider" aria-label="Find a rider"
+- `Stand na de laatste cross van het seizoen, op ${datum(x.eind)}.` : `Bijgewerkt tot en met ${datum(x.eind)}. Tik op een naam voor haar uitslagen.`
++ `Standings after the last race of the season, on ${datum(x.eind)}.` : `Updated to ${datum(x.eind)}. Tap a name for her results.`
+- Niemand gevonden. Kies een ander seizoen of land.
++ Nobody found. Choose another season or country.
+- >Zo werkt de score</h2><p>Een plaats bij de eerste twintig levert punten op. Een WK of EK telt het zwaarst, dan de Wereldbeker, dan de Superprestige en de X²O Trofee, en daarna de andere crossen. Een uitslag van een jaar geleden telt nog half.</p><p>Daarna delen we door het aantal starts. Vaak meedoen zonder resultaat helpt dus niet, en wie weinig crosst kan toch hoog staan. Wie minder dan vijf crossen reed, staat er niet bij.</p><p>De pijltjes laten zien hoeveel plaatsen iemand steeg of zakte vergeleken met het seizoen ervoor.</p><p class="z">Bron: UCI DataRide, grote crossen sinds 2021. Dit is een eigen berekening, geen officiële ranglijst van de UCI.</p>
++ >How the score works</h2><p>A place in the top twenty earns points. The World and European Championships count the most, then the World Cup, then the Superprestige and the X²O Trofee, and after that the other races. A result from a year ago counts for half.</p><p>We then divide by the number of starts. So starting often without a result does not help, and a rider who races little can still rank high. Riders with fewer than five races are not listed.</p><p>The arrows show how many places a rider went up or down compared with the season before.</p><p class="z">Source: UCI DataRide, big cyclo-cross races since 2021. This is our own calculation, not an official UCI ranking.</p>
+- <th>Renster</th><th>Gewonnen</th>
++ <th>Rider</th><th>Wins</th>
+- Geteld over ${x.n} grote wedstrijden.
++ Counted over ${x.n} big races.
+- `${X.t} voor vrouwen: kalender, kansen en analyses | De Koersvrouw`, `${X.t} voor vrouwen: wie maakt kans in de volgende ${X.w}, de uitslagen en van elke grote ${X.w} een analyse.`
++ `Women’s ${X.t.toLowerCase()}: calendar, chances and analysis | De Koersvrouw`, `Women’s ${X.t.toLowerCase()}: who has a chance in the next ${X.w}, the results and an analysis of every big ${X.w}.`
+- Hier zie je wie er kans maakt, en na afloop hoe het ging.
++ See who has a chance, and afterwards how it went.
+- <h2>Komende ${X.mv}</h2>
++ <h2>Upcoming ${X.mv}</h2>
+- 't/m ' + kort(k.eind) : k.start === vandaag ? 'Vandaag'
++ 'to ' + kort(k.eind) : k.start === vandaag ? 'Today'
+- `Favoriet: ${esc(
++ `Favourite: ${esc(
+- 'Favorieten: ' : 'Favoriet: '
++ 'Favourites: ' : 'Favourite: '
+- De volgende data zijn nog niet bekend.
++ The next dates are not known yet.
+- Kalender van de UCI. Data kunnen nog veranderen.
++ Calendar by the UCI. Dates may still change.
+- `<h2>Wie ${sz(nu) < vandaag.slice(0, 4) && s !== 'cross' ? 'won' : 'wint'} er in ${sz(nu)}?</h2>
++ `<h2>Who ${sz(nu) < vandaag.slice(0, 4) && s !== 'cross' ? 'won' : 'is winning'} in ${sz(nu)}?</h2>
+- >Hele ranglijst veldrijden<
++ >Full cyclo-cross rankings<
+- Hoe vaak klopt het?
++ How often is it right?
+- ${R.eerste} van ${R.n}</div>keer won onze topfavoriet
++ ${R.eerste} of ${R.n}</div>times our top favourite won
+- ${R.vijf} van ${R.n}</div>keer kwam de winnares uit onze top 5
++ ${R.vijf} of ${R.n}</div>times the winner came from our top 5
+- Alle grote ${X.mv} van ${sz(seiz)}, achteraf nagerekend met de deelneemsters en alleen uitslagen van vóór de start. Zonder startlijst kwam de winnares ${Z.vijf} keer uit de top 5.
++ All big ${X.mv} of ${sz(seiz)}, recalculated afterwards with the riders who took part and only results from before the start. Without a start list, the winner came from the top 5 ${Z.vijf} times.
+- <h2>Uitslagen en analyses</h2><p>Tik op een ${X.w} voor de hele analyse.</p>
++ <h2>Results and analysis</h2><p>Tap a ${X.w} for the full analysis.</p>
+- aria-label="Soort"><option value="">Alles<
++ aria-label="Type"><option value="">All<
+- `<option>${l}</option>`
++ `<option value="${l}">${ENG(l)}</option>`
+- >Kampioenschappen<
++ >Championships<
+- Geen wedstrijden gevonden. Kies een ander seizoen of een andere soort.
++ No races found. Choose another season or type.
+- >Wat is wat?<
++ >What is what?<
+- Bron: UCI DataRide. Alleen de elite${{ cross: ', en alleen crossen van de hoogste klassen', mtb: '. Marathon en enduro doen nog niet mee' }[s]}.
++ Source: UCI DataRide. Elite only${{ cross: ', and only races of the highest classes', mtb: '. Marathon and enduro are not included yet' }[s]}.
+
+## verslag.js
+- " uur en " + Math.round(s % 3600 / 60) + " minuten"
++ " hours and " + Math.round(s % 3600 / 60) + " minutes"
+- (s === 1 ? " seconde" : " seconden")
++ (s === 1 ? " second" : " seconds")
+- " en " + l[l.length - 1]
++ " and " + l[l.length - 1]
+- "minder dan 1%"
++ "less than 1%"
+- .replace("één", "Eén")
++ 
+- ["nul", "één", "twee", "drie", "vier", "vijf", "zes", "zeven", "acht", "negen", "tien"]
++ ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"]
+- "nl-NL"
++ "en-GB"
+- { sprint: "vlak terrein", kassei: "kasseien", heuvel: "heuvels", klim: "de bergen", tijdrit: "tijdritten" }
++ { sprint: "on flat terrain", kassei: "on cobbles", heuvel: "in hilly races", klim: "in the mountains", tijdrit: "in time trials" }
+- p === "uit" ? "staat niet in de einduitslag" : p === "ver" ? "eindigde buiten de eerste twintig" : p ? `werd ${p}e` : "stond niet in de uitslag"
++ p === "uit" ? "is not in the final result" : p === "ver" ? "finished outside the top twenty" : p ? `came ${ORD(p)}` : "was not in the result"
+- " won het eindklassement" : " won de tijdrit") + (gat ? " met " + tijd(gat) + " voorsprong op " + u.podium[1]
++ " won overall" : " won the time trial") + (gat ? ", " + tijd(gat) + " ahead of " + u.podium[1]
+- `${w} won, voor ${en(u.podium.slice(1, 3))}.`
++ `${w} won, ahead of ${en(u.podium.slice(1, 3))}.`
+- `${w} kwam alleen aan, ${tijd(gat)} voor ${u.podium[1]}.`
++ `${w} finished alone, ${tijd(gat)} ahead of ${u.podium[1]}.`
+- `${w} won de sprint met twee van ${u.podium[1]}, met ${u.podium[2]} als derde${t[2] ? " op " + tijd(t[2]) : ""}.`
++ `${w} beat ${u.podium[1]} in a two-up sprint, with ${u.podium[2]} third${t[2] ? " at " + tijd(t[2]) : ""}.`
+- "de massasprint" : "uit een groep van " + g + " rensters die samen aankwamen"}, voor ${en(
++ "the bunch sprint" : "from a group of " + g + " riders who finished together"}, ahead of ${en(
+- `Ze was vooraf ook onze topfavoriet, met ${pct(k)} kans.` : (e && e <= 10 ? `Ze stond vooraf bij ons op plek ${e}, met ${pct(k || 0)} kans.` : `Een verrassing: ${e ? "vooraf stond ze bij ons pas op plek " + e : "ons model had haar niet in beeld"}.`)
++ `She was our top favourite too, with a ${pct(k)} chance.` : (e && e <= 10 ? `We had her in ${ORD(e)} place beforehand, with a ${pct(k || 0)} chance.` : `A surprise: ${e ? "we only had her in " + ORD(e) + " place beforehand" : "our model had not seen her coming"}.`)
+- ` Topfavoriet ${top}
++ ` Top favourite ${top}
+- "Ze stond van de eerste tot de laatste etappe bovenaan." : v === E.length - 1 ? "Pas in de laatste etappe nam ze de leiding over." : `Vanaf etappe ${E[v].etappe} stond ze bovenaan.`
++ "She led from the first stage to the last." : v === E.length - 1 ? "She only took the lead on the last stage." : `She led from stage ${E[v].etappe} onwards.`
+- `Het was haar ${zeges}e grote zege van ${j}, etappes meegeteld.` : `Het was haar eerste grote zege van ${j}.`
++ `It was her ${ORD(zeges)} big win of ${j}, including stages.` : `It was her first big win of ${j}.`
+- van de eerste tien ${raak === 1 ? "stond" : "stonden"} ook vooraf in onze top 10.` : "Niemand uit de eerste tien stond vooraf in onze top 10."
++ of the top ten ${raak === 1 ? "was" : "were"} in our top 10 beforehand too.` : "Nobody in the top ten was in our top 10 beforehand."
+- `Op ${tijd(g.op)}: ${g.n.length > 4 ? `een groep van ${G
++ `At ${tijd(g.op)}: ${g.n.length > 4 ? `a group of ${G
+- "minstens " : ""}${g.n.length} rensters, met ${g.n[0]} voorop`
++ "at least " : ""}${g.n.length} riders, led by ${g.n[0]}`
+- "Zo viel het uiteen"
++ "How the field split"
+- `Vooraan bleven ${tel(G[0].n.length)} rensters over`
++ `${hoofd(tel(G[0].n.length))} riders were left at the front`
+- `De nummer twintig kwam pas na ${tijd(laatst)} binnen. Het was dus een koers waarin het veld helemaal uit elkaar viel.` : laatst > 60 ? `De nummer twintig volgde op ${tijd(laatst)}.` : `De eerste twintig kwamen binnen ${tijd(laatst)} van elkaar binnen. Het bleef dus dicht bij elkaar.`
++ `Twentieth place was ${tijd(laatst)} behind, so the field fell apart completely.` : laatst > 60 ? `Twentieth place was ${tijd(laatst)} behind.` : `The top twenty finished within ${tijd(laatst)} of each other, so it stayed close.`
+- "De eerste twintig kwamen in dezelfde groep aan. Niemand kreeg een gat."
++ "The top twenty finished in the same group. Nobody got a gap."
+- "De verschillen", [`Tussen de nummers 1 en 3 zat ${tijd(t[2])}${t.length > 9 ? `, tussen de nummers 1 en 10 ${tijd(t[9])}` : ""}.`]
++ "The gaps", [`There was ${tijd(t[2])} between first and third${t.length > 9 ? `, and ${tijd(t[9])} between first and tenth` : ""}.`]
+- `Het grootste verschil met nummer twee ${tw} maakte ${w} in etappe ${b.v.etappe}: ${tijd(b.d)}.${los ? " Niet van elke etappe zijn de tijden bekend." : ""}`
++ `${w} gained the most time on runner-up ${tw} on stage ${b.v.etappe}: ${tijd(b.d)}.${los ? " We do not have the times of every stage." : ""}`
+- `Het eindverschil was klein: ${tijd(t[1])}.`
++ `The final gap was small: ${tijd(t[1])}.`
+- `De nummer tien eindigde op ${tijd(t[9])}.`
++ `Tenth place was ${tijd(t[9])} behind.`
+- wonnen elk ${tel(m[0][1].length)} etappes, meer dan de rest.` : `${m[0][0]} won de meeste etappes: ${tel(
++ won ${tel(m[0][1].length)} stages each, more than anyone else.` : `${m[0][0]} won the most stages: ${tel(
+- `De ${tel(E.length)} etappes hadden allemaal een andere winnares.`
++ `The ${tel(E.length)} stages all had a different winner.`
+- `Zelf won ${w} ${W[w].length === 1 ? "etappe " + W[w][0] : tel(W[w].length) + " etappes"}.` : E.length ? `${w} won zelf geen etappe.`
++ `${w} won ${W[w].length === 1 ? "stage " + W[w][0] : tel(W[w].length) + " stages"}.` : E.length ? `${w} did not win a stage.`
+- "Zo werd de ronde beslist"
++ "How the race was decided"
+- ["punten", "Puntenklassement"], ["berg", "Bergklassement"], ["jongeren", "Jongerenklassement"]
++ ["punten", "Points classification"], ["berg", "Mountains classification"], ["jongeren", "Youth classification"]
+- ${v.podium[0]}, voor ${en(v.podium
++ ${v.podium[0]}, ahead of ${en(v.podium
+- "De andere klassementen"
++ "The other classifications"
+- "De winnares"
++ "The winner"
+- `${w} reed in ${j} voor ${ploeg(w)}${leeftijd(w) ? ` en werd dat jaar ${leeftijd(w)}` : ""}.` : leeftijd(w) ? `${w} werd in ${j} ${leeftijd(w)}.`
++ `${w} rode for ${ploeg(w)} in ${j}${leeftijd(w) ? ` and turned ${leeftijd(w)} that year` : ""}.` : leeftijd(w) ? `${w} turned ${leeftijd(w)} in ${j}.`
+- `Ze won deze koers al eerder, in ${en(hier.map(jaar))}.` : eerder.length ? `In onze gegevens, die voor deze koers vanaf ${eerste} lopen, had ze hier nog niet gewonnen.`
++ `She had won this race before, in ${en(hier.map(jaar))}.` : eerder.length ? `In our data, which starts in ${eerste} for this race, she had not won here before.`
+- `Haar eerdere plaatsen hier: ${en(
++ `Her previous places here: ${en(
+- "niet gefinisht" : p === "ver" ? "buiten de top 20" : p + "e"}`
++ "did not finish" : p === "ver" ? "outside the top 20" : ORD(p)}`
+- "niet gefinisht" : p === "ver" ? "buiten de eerste twintig" : p + "e"}, verwacht ${e}e.`
++ "did not finish" : p === "ver" ? "outside the top twenty" : ORD(p)}, expected ${ORD(e)}.`
+- "Beter dan verwacht"
++ "Better than expected"
+- ${nieuw.length > 1 ? "stonden" : "stond"} helemaal niet in onze voorspelling en ${nieuw.length > 1 ? "eindigden" : "eindigde"} toch bij de eerste tien.
++ ${nieuw.length > 1 ? "were" : "was"} not in our prediction at all, yet finished in the top ten.
+- "Minder dan verwacht"
++ "Worse than expected"
+- "Uitvallers", [x ? `Van de ${starters} starters haalden er ${fin} ${ronde ? "het einde" : "de finish"}. ${Math.round(nu * 100)}% viel dus uit${gem === null || oud.length < 2 ? "" : `. ${nu > gem + .07 ? "Dat is meer dan anders: " : nu < gem - .07 ? "Dat is minder dan anders: " : "Dat is ongeveer normaal: "}in ${oud.length} eerdere edities was het gemiddeld ${Math.round(gem * 100)}%`}.` : `Alle ${starters} starters haalden ${ronde ? "het einde" : "de finish"}.`
++ "Did not finish", [x ? `${fin} of the ${starters} starters reached ${ronde ? "the end" : "the finish"}, so ${Math.round(nu * 100)}% did not${gem === null || oud.length < 2 ? "" : `. ${nu > gem + .07 ? "That is more than usual: " : nu < gem - .07 ? "That is less than usual: " : "That is about normal: "}the average of ${oud.length} previous editions was ${Math.round(gem * 100)}%`}.` : `All ${starters} starters reached ${ronde ? "the end" : "the finish"}.`
+- `Van onze favorieten ${weg.length > 1 ? "vielen" : "viel"} ${en(weg)} uit. Dat telt niet als slechte vorm, want vaak is het pech, ziekte of een val.`
++ `Of our favourites, ${en(weg)} did not finish. That does not count as bad form, because it is often bad luck, illness or a crash.`
+- "Ploegen", [m.length ? "" : "Geen ploeg had meer dan twee rensters bij de eerste twintig.", mk.length ? `De beste ploeggenote van ${w} was ${mk[0][0]}, op plek ${mk[0][1]}.` : ploeg(w) ? `${w} was de enige van haar ploeg bij de eerste twintig.`
++ "Teams", [m.length ? "" : "No team had more than two riders in the top twenty.", mk.length ? `The best teammate of ${w} was ${mk[0][0]}, in ${ORD(mk[0][1])} place.` : ploeg(w) ? `${w} was the only rider of her team in the top twenty.`
+- ${tel(l.length)} bij de eerste twintig, ${en(l.map(x => `${x[0]} (${x[1]}e)`))}.
++ ${tel(l.length)} in the top twenty, ${en(l.map(x => `${x[0]} (${ORD(x[1])})`))}.
+- "Jong talent", [`Rensters van 22 of jonger bij de eerste twintig: ${en(jong.map(r => `${r} (${leeftijd(r)} jaar, ${nr(r)}e)`))}.`]
++ "Young talent", [`Riders aged 22 or under in the top twenty: ${en(jong.map(r => `${r} (age ${leeftijd(r)}, ${ORD(nr(r))})`))}.`]
+- `Vergeleken met ${jaar(vorige)}`
++ `Compared with ${jaar(vorige)}`
+- "Nu won ze dus opnieuw." : p0 ? `Nu ${p0 === "uit" ? `haalde ${v0} ${ronde ? "het einde" : "de finish"} niet` : p0 === "ver" ? `eindigde ${v0} buiten de eerste twintig` : `werd ${v0} ${p0}e`}.` : `${v0} was er nu niet bij.`
++ "So this time she won again." : p0 ? `This time ${v0} ${p0 === "uit" ? `did not reach ${ronde ? "the end" : "the finish"}` : p0 === "ver" ? "finished outside the top twenty" : `came ${ORD(p0)}`}.` : `${v0} was not there this time.`
+- ${terug.length > 1 ? "stonden" : "stond"} beide keren op het podium.
++ ${terug.length > 1 ? "were" : "was"} on the podium both times.
+- ${best.length > 1 ? "krijgen" : "krijgt"} hierdoor de weken erna meer kans, vooral op ${WAAR[type] || "vergelijkbaar terrein"}.`.replace("op heuvels", "in heuvelkoersen").replace("op de bergen", "in de bergen").replace("op tijdritten", "in tijdritten")
++ ${best.length > 1 ? "get" : "gets"} a better chance in the following weeks because of this, especially ${WAAR[type] || "on similar terrain"}.`
+- ${slecht.length > 1 ? "zakken" : "zakt"} juist wat.
++ ${slecht.length > 1 ? "drop" : "drops"} a little.
+- `De volgende WorldTour-koers op zulk terrein was ${naam(data, na)}, op ${DAG(na.datum)}. ${B.length ? `Hoe het daar ging: ${en(B.map(([r, p]) => `${r} ${p === "uit" ? "finishte niet" : p === "ver" ? "eindigde buiten de eerste twintig" : "werd " + p + "e"}`))}.` : "Zij stonden daar niet aan de start."}`
++ `The next WorldTour race on this kind of terrain was ${naam(data, na)}, on ${DAG(na.datum)}. ${B.length ? `How it went there: ${en(B.map(([r, p]) => `${r} ${p === "uit" ? "did not finish" : p === "ver" ? "finished outside the top twenty" : "came " + ORD(p)}`))}.` : "They did not start there."}`
+- `De volgende WorldTour-koers op zulk terrein is ${data.koersen[k.koers].naam}, op ${DAG(k.start)}.`
++ `The next WorldTour race on this kind of terrain is ${data.koersen[k.koers].naam}, on ${DAG(k.start)}.`
+- "Wat betekent dit voor volgende koersen?"
++ "What does this mean for the next races?"
+- "z.t."
++ "s.t."
+- "uitgevallen" : nr(r) === "ver" ? "buiten top 20" : nr(r) ? nr(r) + "e" : "onbekend"
++ "did not finish" : nr(r) === "ver" ? "outside top 20" : nr(r) ? ORD(nr(r)) : "unknown"
+- `${l[i]} bleef aan de leiding.` : i ? `${l[i]} nam de leiding over van ${l[i - 1]}.` : `${l[i]} kreeg de leiding.`
++ `${l[i]} kept the lead.` : i ? `${l[i]} took the lead from ${l[i - 1]}.` : `${l[i]} took the lead.`
+
+## model.js
+- { sprint: "sprinter", kassei: "klassiekerrenster", heuvel: "heuvelrenster", klim: "klimmer", tijdrit: "tijdrijdster" }
++ { sprint: "sprinter", kassei: "classics rider", heuvel: "puncheur", klim: "climber", tijdrit: "time trialist" }
+- return "allrounder"
++ return "all-rounder"
+
+## parcours.js
+- "nl-NL"
++ "en-GB"
+- { k: "Klim", kk: "Kasseiklim", s: "Kasseien", g: "Gravel" }
++ { k: "Climb", kk: "Cobbled climb", s: "Cobbles", g: "Gravel" }
+- Profiel van ${g(x.km)} km met ${nrs.length} genummerde punten. De lijst staat eronder.
++ Profile of ${g(x.km)} km with ${nrs.length} numbered points. The list is below.
+- ["k", "klim"], heeft(["s", "kk"]) && ["s", "kasseien"]
++ ["k", "climb"], heeft(["s", "kk"]) && ["s", "cobbles"]
+- `Laagste punt ${g(lo, 0)} m, hoogste ${g(hoog, 0)} m.` : "Schets: alleen de plek van klimmen en stroken klopt, het terrein ertussen ontbreekt."
++ `Lowest point ${g(lo, 0)} m, highest ${g(hoog, 0)} m.` : "Sketch: only the position of the climbs and sectors is accurate, the terrain in between is missing."
+- (kl === 1 ? " klim" : " klimmen"), st && st + (st === 1 ? " strook" : " stroken")].filter(Boolean).join(" en ")
++ (kl === 1 ? " climb" : " climbs"), st && st + (st === 1 ? " sector" : " sectors")].filter(Boolean).join(" and ")
+- <b>${esc(q[1])}</b>
++ <b>${esc(PLEK(q[1]))}</b>
+- " aan " + g(q[4]) + "%"
++ " at " + g(q[4]) + "%"
+- (q[6] === 1 ? " ster" : " sterren")
++ (q[6] === 1 ? " star" : " stars")
+- "nog " + (q[5] === "plek" ? "ca. " : "") + g(nog) + " km" : "plek onbekend"
++ (q[5] === "plek" ? "ca. " : "") + g(nog) + " km to go" : "position unknown"
+- <summary>Bekijk ${t}</summary>
++ <summary>See ${t}</summary>
+- ${g(x.km)} km, zonder geklasseerde klimmen.
++ ${g(x.km)} km, without categorised climbs.
+- `Dit is het parcours van ${c.jaar}. Dat van ${jaar} hebben we nog niet. ` : ""}Bron: ${esc(c.bron)}
++ `This is the ${c.jaar} course. We do not have the ${jaar} course yet. ` : ""}Source: ${esc(c.bron.replace(/organisatie/g, "organiser"))}
+- const Parcours = (() => {
++ const Parcours = (() => {
++> const PLEK = s => s.replace("(finish)", "(finish)").replace("(hele tijdrit)", "(whole time trial)").replace("(twee keer)", "(twice)").replace(", met een korte afdaling", ", with a short descent").replace("Muur van Geraardsbergen", "Muur van Geraardsbergen").replace("Muur van Hoei", "Mur de Huy").replace(", eerste van drie onverharde stroken", ", first of three unpaved sectors").replace("Derde onverharde strook", "Third unpaved sector").replace(", steile kant", ", steep side").replace("Oude Kruisberg en Hotond", "Oude Kruisberg and Hotond");
+~ Door sneeuw is er in 2026 uiteindelijk 146,1 km gereden.
++ Because of snow, only 146.1 km were raced in 2026.
+~ Nieuw parcours. De organisatie gaf de hellingen, maar nog geen kilometerpunten. De volgorde is afgeleid uit de aankondiging en de vorige editie.
++ New course. The organiser has named the climbs, but not their distances yet. The order is based on the announcement and the previous edition.
+~ Van Roskilde naar Kopenhagen, met drie slotrondes in de stad.
++ From Roskilde to Copenhagen, with three closing laps in the city.
+~ Ongeveer 2.800 hoogtemeters over heuvelwegen in Bretagne. De plekken van de klimmen zijn niet gevonden.
++ About 2,800 metres of climbing on hilly roads in Brittany. We could not find the positions of the climbs.
+
+## data.js
+~ Grote valpartij in de finale, met naar schatting 20 rensters. Bewolkt, wat wind en een beetje regen.
++ Big crash in the finale, involving an estimated 20 riders. Cloudy, with some wind and a little rain.
+~ Vollering en Ferrand-Prévot kregen materiaalpech. Daarna reed hun achtervolgende groep verkeerd en was kansloos. Droog weer.
++ Vollering and Ferrand-Prévot had mechanical trouble. Their chasing group then took a wrong turn and was out of it. Dry weather.
+~ Zware val in de afdaling van de Cipressa: Niewiadoma gaf op en Le Court verloor alle kans. Longo Borghini (ziek) en Vos startten niet.
++ Heavy crash on the descent of the Cipressa: Niewiadoma abandoned and Le Court lost all chance. Longo Borghini (ill) and Vos did not start.
+~ Reusser en Le Court liepen breuken op bij een val. Kopecky verloor hulp van Wiebes door een incident op de Koppenberg. Vos en Niewiadoma startten niet.
++ Reusser and Le Court suffered fractures in a crash. Kopecky lost the help of Wiebes after an incident on the Koppenberg. Vos and Niewiadoma did not start.
+~ Balsamo gaf op na lekke banden. Brand viel na een botsing met een toeschouwer. Reusser en Le Court ontbraken door de val in Vlaanderen.
++ Balsamo abandoned after punctures. Brand crashed after hitting a spectator. Reusser and Le Court were missing because of the crash in Flanders.
+~ Vos brak haar sleutelbeen. Rüegg viel als leider uit na een val in etappe 2.
++ Vos broke her collarbone. Rüegg abandoned as race leader after a crash on stage 2.
+~ Wiebes won etappe 1, maar werd uit koers gezet omdat haar fiets te licht was. Ferguson viel uit na een val in etappe 1.
++ Wiebes won stage 1, but was removed from the race because her bike was too light. Ferguson abandoned after a crash on stage 1.
+~ Reusser viel in de slotrit en zakte van het podium tot buiten de top 10.
++ Reusser crashed on the final stage and dropped from the podium to outside the top 10.
+~ Reusser stapte al in etappe 1 af, ziek.
++ Reusser abandoned on stage 1 already, ill.
+~ 134,8 km (2027). Vanuit Geelong naar de kust, langs Torquay en Bells Beach. Daarna twee keer de Challambra Crescent, een klim van 830 meter.
++ 134.8 km (2027). From Geelong to the coast, past Torquay and Bells Beach. Then twice up Challambra Crescent, a climb of 830 metres.
+~ 137,6 km (2026). Kasseistroken en Vlaamse hellingen, finale verzwaard met Tenbosse en Parikeberg.
++ 137.6 km (2026). Cobbled sectors and Flemish climbs, with a harder finale over Tenbosse and Parikeberg.
+~ 133 km en 2.226 hoogtemeters (2026). Elf gravelstroken, samen 32,6 km. Steile slotklim in Siena.
++ 133 km and 2,226 metres of climbing (2026). Eleven gravel sectors, 32.6 km in total. Steep final climb in Siena.
+~ 156 km en 1.334 hoogtemeters (2026). Cipressa en Poggio vlak voor de finish.
++ 156 km and 1,334 metres of climbing (2026). Cipressa and Poggio just before the finish.
+~ 135 km (2026). Kemmelberg en drie onverharde stroken, laatste 35 km bijna vlak.
++ 135 km (2026). Kemmelberg and three unpaved sectors, last 35 km almost flat.
+~ 130 km (2027). Nieuw parcours met elf hellingen en zes kasseistroken.
++ 130 km (2027). New course with eleven climbs and six cobbled sectors.
+~ 164,1 km (2026). Negen hellingen en zes kasseistroken, vooral in de laatste 45 km.
++ 164.1 km (2026). Nine climbs and six cobbled sectors, mostly in the last 45 km.
+~ 143,1 km (2026). Twintig kasseistroken, finish op de wielerbaan.
++ 143.1 km (2026). Twenty cobbled sectors, finish on the velodrome.
+~ 156 km en 2.830 hoogtemeters (2026). Tien klimmen, La Roche-aux-Faucons op 13 km van de finish.
++ 156 km and 2,830 metres of climbing (2026). Ten climbs, La Roche-aux-Faucons 13 km from the finish.
+~ Finish boven op de Muur van Hoei.
++ Finish at the top of the Mur de Huy.
+~ Negen etappes, 1.156 km en 17.665 hoogtemeters (2027). Ploegentijdrit in Londen, slot op de Puy de Dôme: 11,3 km aan 7,8%.
++ Nine stages, 1,156 km and 17,665 metres of climbing (2027). Team time trial in London, finale on the Puy de Dôme: 11.3 km at 7.8%.
+~ Nettle Hill ligt op 22 km van de finish.
++ Nettle Hill is 22 km from the finish.
+~ Aankomst boven op Willunga Hill.
++ Finish at the top of Willunga Hill.
+~ Massa – Genua
++ Massa – Genoa
+~ 1.350 hoogtemeters, vooral in het begin.
++ 1,350 metres of climbing, mostly at the start.
+~ Bijna vlak.
++ Almost flat.
+~ Klimtijdrit, 500 hoogtemeters.
++ Uphill time trial, 500 metres of climbing.
+~ 2.800 hoogtemeters, drie steile klimmen aan het eind.
++ 2,800 metres of climbing, three steep climbs near the end.
+~ ["Londen"
++ ["London"
+~ Cap Blanc-Nez op 12 km van de finish.
++ Cap Blanc-Nez is 12 km from the finish.
+~ 1.940 hoogtemeters, oplopende finish.
++ 1,940 metres of climbing, uphill finish.
+
+## ranglijst.html
+- <html lang="nl">
++ <html lang="en">
+- <title>De Koersvrouw ranglijst</title>
++ <title>Women’s cycling rankings | De Koersvrouw</title><meta name="description" content="All women’s road cyclists with a score, overall and by terrain: sprints, hills, mountains, cobbles and time trials.">
+- 'nl-NL'
++ 'en-GB'
+- <h1>Koersranglijst</h1>
++ <h1>Road rankings</h1>
+- aria-label="Seizoen"
++ aria-label="Season"
+- aria-label="Kies een koers of etappe"
++ aria-label="Choose a race or stage"
+- aria-label="Onderdeel"
++ aria-label="Category"
+- placeholder="Zoek een renster" aria-label="Zoek een renster"
++ placeholder="Find a rider" aria-label="Find a rider"
+- aria-label="Ploeg"
++ aria-label="Team"
+- aria-label="Leeftijd"><option value="">Alle leeftijden</option><option value="22">Tot en met 22 jaar</option>
++ aria-label="Age"><option value="">All ages</option><option value="22">22 and under</option>
+- >Toon meer<
++ >Show more<
+- <h2>Zo werkt de score</h2>
++ <h2>How the score works</h2>
+- <p>De beste van het gekozen seizoen krijgt 100. De rest wordt met haar vergeleken.</p>
++ <p>The best rider of the chosen season gets 100. The rest are compared with her.</p>
+- <p>Een plaats bij de eerste twintig levert punten op. Een WorldTour-koers telt het zwaarst en een uitslag van een jaar geleden telt nog half. Daarna delen we door het aantal starts, dus vaak meedoen zonder resultaat helpt niet.</p>
++ <p>A place in the top twenty earns points. A WorldTour race counts the most, and a result from a year ago counts for half. We then divide by the number of starts, so starting often without a result does not help.</p>
+- <p>Sprinten telt alleen koersen waarin minstens twintig rensters samen aankwamen. Vlak telt alle vlakke koersen, ook als een vluchter won. Rondes zijn eindklassementen.</p>
++ <p>Sprints only counts races in which at least twenty riders finished together. Flat counts all flat races, even if a breakaway won. Stage races are overall classifications.</p>
+- <h2>Score per parcours</h2>
++ <h2>Score per course</h2>
+- <p>Kies bovenaan een koers of etappe. Dan mengen we de scores van de onderdelen die daar tellen. Voor Vlaanderen zijn dat bijvoorbeeld kasseien, heuvels en sprinten. De verdeling is een eigen inschatting van de route.</p>
++ <p>Choose a race or stage at the top. We then mix the scores of the categories that matter there. For Flanders, for example, those are cobbles, hills and sprints. The mix is our own estimate of the route.</p>
+- <p>Dit laat zien wie bij het parcours past, niet wie er start of wie in vorm is. De winstkansen in de voorspelling kijken daar beter naar.</p>
++ <p>This shows who the course suits, not who starts or who is in form. The win chances in the prediction are better for that.</p>
+- <h2>Terrein en hoogtemeters</h2>
++ <h2>Terrain and climbing</h2>
+- <p>Een uitslag telt alleen bij een terrein als de route bekend is, of als het terrein vrijwel zeker is. Dat laatste leidt de app af uit de rensters die vooraan eindigden. Bij een test op bekende koersen klopte dat in 94 van de 100 gevallen. Was het terrein onzeker, dan telt de uitslag alleen algemeen mee. Nieuwe koersen vanaf 2027 tellen mee zoals de vorige editie, of op het geschatte terrein. De ranglijst werkt zichzelf bij zodra er nieuwe uitslagen zijn.</p>
++ <p>A result only counts for a terrain if the route is known, or if the terrain is almost certain. The app works that out from the riders who finished at the front. In a test on known races this was right in 94 out of 100 cases. If the terrain was uncertain, the result only counts towards the overall score. New races from 2027 count like the previous edition, or on the estimated terrain. The rankings update themselves as soon as there are new results.</p>
+- <p>Een heuvelkoers met veel hoogtemeters telt ook deels bij de bergen. Een zware bergrit telt zwaarder dan een lichte.</p>
++ <p>A hilly race with a lot of climbing also counts partly towards the mountains. A hard mountain stage counts for more than an easy one.</p>
+- Uitslagen: UCI DataRide, vanaf 2020, bijgewerkt tot en met <span id="tot"></span>. Hoogtemeters: organisaties en wielermedia. Bronnen verschillen soms honderden meters. Kasseien en tijdrijden steunen op weinig koersen. Dit is een eigen berekening, geen officiële ranglijst.
++ Results: UCI DataRide, from 2020, updated to <span id="tot"></span>. Climbing metres: organisers and cycling media. Sources sometimes differ by hundreds of metres. Cobbles and time trials are based on few races. This is our own calculation, not an official ranking.
+- {alg:'Algemeen',vlak:'Vlak',sprint:'Sprinten',heuvel:'Heuvels',klim:'Bergen',kassei:'Kasseien',tijdrit:'Tijdrijden',ronde:'Rondes'}
++ {alg:'Overall',vlak:'Flat',sprint:'Sprints',heuvel:'Hills',klim:'Mountains',kassei:'Cobbles',tijdrit:'Time trials',ronde:'Stage races'}
+- {alg:'Alle koersen samen.',vlak:'Vlakke koersen en etappes.',sprint:'Koersen die eindigden in een sprint van een grote groep.',heuvel:'Heuvelkoersen en heuveletappes.',klim:'Bergetappes, en deels zware heuvelkoersen.',kassei:'Koersen met kasseien.',tijdrit:'Individuele tijdritten.',ronde:'Eindklassementen van rondes.'}
++ {alg:'All races together.',vlak:'Flat races and stages.',sprint:'Races that ended in a sprint of a large group.',heuvel:'Hilly races and stages.',klim:'Mountain stages, and partly hard hilly races.',kassei:'Races with cobbles.',tijdrit:'Individual time trials.',ronde:'Overall classifications of stage races.'}
+- >Te weinig koersen<
++ >Too few races<
+- ${stand(j,d).plek.get(id)}e</span>
++ ${ORD(stand(j,d).plek.get(id))}</span>
+- <h3>${NAAM[deel]} per seizoen</h3>
++ <h3>${NAAM[deel]} per season</h3>
+- <h3>Telt het zwaarst mee</h3>
++ <h3>Counts the most</h3>
+- <b>${x[2]}e</b><span>${esc(R.koersen[x[0]])}
++ <b>${ORD(x[2])}</b><span>${esc(ENG(R.koersen[x[0]]))}
+- String(x[4]).replace('.',',')
++ String(x[4])
+- hoogtemeters`:'Terrein onzeker, telt alleen algemeen'
++ m of climbing`:'Terrain uncertain, only counts overall'
+- <h3>Past het best bij</h3>
++ <h3>Suits her best</h3>
+- <b>${p}e</b><span>${esc(f.naam)}
++ <b>${ORD(p)}</b><span>${esc(f.naam)}
+- Rijdt in ${+nu+1} voor ${esc(R.volgend[id])}, volgens wielermedia.
++ Rides for ${esc(R.volgend[id])} in ${+nu+1}, according to cycling media.
+- 'Telt mee: '
++ 'Included: '
+- ${f.length===1?'renster':'rensters'}. Tik op een naam voor alle scores.`:'Niemand gevonden. Misschien heeft ze op dit onderdeel te weinig koersen gereden, of past een filter niet.'
++ ${f.length===1?'rider':'riders'}. Tap a name for all scores.`:'Nobody found. Maybe she has ridden too few races in this category, or a filter does not match.'
+- !o?'nieuw':v>0?'▲ '+v:v<0?'▼ '+-v:'gelijk'
++ !o?'new':v>0?'▲ '+v:v<0?'▼ '+-v:'same place'
+- jaar-R.geboren[r[0]]+' jaar'
++ 'age '+(jaar-R.geboren[r[0]])
+- De route van ${j} hebben we nog niet.
++ We do not have the ${j} route yet.
+- >Bekijk de winstkansen<
++ >See the win chances<
+- >Wie past hierbij?<
++ >Who does it suit?<
+- >Kies een koers of etappe<
++ >Choose a race or stage<
+- >Alle ploegen<
++ >All teams<
+- `Klopt het een beetje? In ${T.jaar} stond de winnares in ${T.top5} van de ${T.n} grote koersen en etappes vooraf bij de vijf hoogste scores aan de start. In ${T.top1} daarvan had ze de hoogste.`
++ `Is it any good? In ${T.jaar} the winner had one of the five highest scores at the start in ${T.top5} of the ${T.n} big races and stages. In ${T.top1} of those she had the highest.`
+- `Van de grote koersen en etappes in ${T.jaar} is het terrein bij ${B.route} bekend, bij ${B.berekend} afgeleid en bij ${B.onbekend} onzeker. Van ${B.hm} hebben we de hoogtemeters.`
++ `Of the big races and stages in ${T.jaar}, the terrain is known for ${B.route}, worked out for ${B.berekend} and uncertain for ${B.onbekend}. For ${B.hm} we have the climbing metres.`
+- <script>{
++ <script>for(const f of RANG.fit){f.naam=ENG(f.naam);f.t=ENG(f.t)}
++> {
+
+## app.html
+- <html lang="nl">
++ <html lang="en">
+- <title>Rekenaar | De Koersvrouw</title><meta name="description" content="Reken zelf uit wie de volgende vrouwenkoers wint: plak de startlijst, streep rensters weg of vul een uitslag in.">
++ <title>Predictor | De Koersvrouw</title><meta name="description" content="Work out who will win the next women’s race: paste the start list, cross out riders or enter a result.">
+- Kijkt vooruit. Pluist het uit.
++ Looks ahead. Works it out.
+- 'nl-NL'
++ 'en-GB'
+- aria-label="Rekenaar"><a href="#koers">Voorspelling</a><a href="#analyse">Analyse</a><a href="#uitslag">Invullen</a>
++ aria-label="Predictor"><a href="#koers">Prediction</a><a href="#analyse">Analysis</a><a href="#uitslag">Enter</a>
+- aria-label="Vorige koers"
++ aria-label="Previous race"
+- aria-label="Koers"
++ aria-label="Race"
+- aria-label="Volgende koers"
++ aria-label="Next race"
+- aria-label="Klassement of etappe"
++ aria-label="Classification or stage"
+- aria-label="Terrein van deze etappe"
++ aria-label="Terrain of this stage"
+- <span>Tik op een renster voor uitleg</span><span>Winst</span>
++ <span>Tap a rider for details</span><span>Win</span>
+- <summary>Zelf een startlijst plakken</summary>
++ <summary>Paste your own start list</summary>
+- Eén renster per regel. Rugnummers, landen en ploegen mogen erbij staan.
++ One rider per line. Bib numbers, countries and teams are fine.
+- >Gebruik startlijst<
++ >Use start list<
+- >Verwijder startlijst<
++ >Remove start list<
+- <h1>Zo ging het</h1><p>Van elke gereden koers een samenvatting. Wat eruit komt, telt mee in de volgende voorspellingen.</p>
++ <h1>How it went</h1><p>A summary of every race. What we learn counts towards the next predictions.</p>
+- aria-label="Seizoen"
++ aria-label="Season"
+- aria-label="Soort koers"
++ aria-label="Type of race"
+- WK, EK en Spelen
++ Worlds, Euros and Olympics
+- >Zo telt een analyse mee</h2><p>Na elke koers vergelijkt de app de uitslag met wat ze vooraf verwachtte. Wie beter reed dan verwacht krijgt de weken erna wat meer kans, wie slechter reed wat minder. Na dertig dagen telt dat nog half. Rijden haar ploeggenoten goed, dan helpt dat ook.</p><p>Een heuvelkoers zegt daarbij meer over een andere heuvelkoers dan over een vlakke. Dit werkt bij WorldTour-koersen en etappes. Bij kleinere koersen werd de voorspelling er niet beter van.</p><p>Verwacht geen wonderen. Over 2022 t/m 2025 gaf het een kleine verbetering. In de test op 2026 maakte het geen verschil: met en zonder vorm kwam de winnares 18 van de 25 keer uit onze top 5, en de winstkansen waren met vorm gemiddeld iets minder scherp.</p>
++ >How an analysis counts</h2><p>After every race the app compares the result with what it expected. A rider who did better than expected gets a slightly better chance in the following weeks, a rider who did worse a slightly smaller one. After thirty days that counts for half. Good results by her teammates help too.</p><p>A hilly race says more about another hilly race than about a flat one. This works for WorldTour races and stages. For smaller races it did not improve the prediction.</p><p>Do not expect miracles. Over 2022 to 2025 it gave a small improvement. In the test on 2026 it made no difference: with and without form the winner came from our top 5 in 18 of 25 races, and with form the win chances were slightly less sharp on average.</p>
+- >Zo lees je een analyse</h2><p>Alles komt uit de uitslagen zelf: plaatsen, tijden en wie niet finishte. Wat er onderweg gebeurde, zoals een val of een vlucht, staat er alleen bij als we er een nieuwsbericht over hebben.</p><p>Een grote zege is een zege in de WorldTour, de ProSeries of op een WK, EK of Spelen. De verwachting rekenen we uit met alleen de koersen van vóór die dag.</p>
++ >How to read an analysis</h2><p>Everything comes from the results themselves: places, times and who did not finish. What happened during the race, such as a crash or a breakaway, is only mentioned if we have a news report about it.</p><p>A big win is a win in the WorldTour, the ProSeries or at the Worlds, Euros or Olympics. We calculate the expectation using only races from before that day.</p>
+- <h1>Hoe goed zat het model?</h1>
++ <h1>How good was the model?</h1>
+- aria-label="Onderdeel"
++ aria-label="Category"
+- <option value="eind">Koersen en eindklassementen</option><option value="overig">Koersen onder de WorldTour</option><option value="etappe">Etappes</option><option value="onderweg">Na elke etappe</option><option value="punten">Puntenklassementen</option><option value="berg">Bergklassementen</option><option value="jongeren">Jongerenklassementen</option>
++ <option value="eind">Races and overall classifications</option><option value="overig">Races below the WorldTour</option><option value="etappe">Stages</option><option value="onderweg">After each stage</option><option value="punten">Points classifications</option><option value="berg">Mountains classifications</option><option value="jongeren">Youth classifications</option>
+- aria-label="Startlijst"
++ aria-label="Start list"
+- >Met startlijst</option><option value="">Zonder startlijst<
++ >With start list</option><option value="">Without start list<
+- <h1>Uitslag invullen</h1><p>Elke uitslag telt meteen mee in de volgende voorspellingen.</p>
++ <h1>Enter a result</h1><p>Every result counts towards the next predictions right away.</p>
+- <label>Koers<select
++ <label>Race<select
+- <label>Winnaar<
++ <label>Winner<
+- <label>Tweede<
++ <label>Second<
+- <label>Derde<
++ <label>Third<
+- Of plak de hele uitslag<span class="z" style="font-weight:400">Eén renster per regel, met tijd erachter als die er is. Dan telt ook de tussenstand van een ronde mee.</span>
++ Or paste the full result<span class="z" style="font-weight:400">One rider per line, followed by the time if you have it. Then the standings of a stage race count too.</span>
+- >Uitslag opslaan<
++ >Save result<
+- <h2>Officiële uitslagen</h2><p class="z" style="margin-top:6px">Nieuwe uitslagen komen vanzelf binnen, meestal een paar uur nadat de UCI ze publiceert. Wil je niet wachten, vul ze dan zelf in. Een officiële uitslag vervangt die van jou.</p>
++ <h2>Official results</h2><p class="z" style="margin-top:6px">New results come in automatically, usually a few hours after the UCI publishes them. If you do not want to wait, enter them yourself. An official result replaces yours.</p>
+- >Door jou ingevuld</h2>
++ >Entered by you</h2>
+- >Reservekopie</h2>
++ >Backup</h2>
+- Wat je invult staat alleen op dit apparaat. Verwijder je de app, dan ben je het kwijt. Bewaar daarom af en toe een reservekopie.
++ What you enter is only stored on this device. If you delete the app, it is gone. So save a backup now and then.
+- >Kopie bewaren<
++ >Save backup<
+- >Kopie terugzetten<
++ >Restore backup<
+- Kalender 2027: UCI, via Domestique. Bijzonderheden: nieuwsberichten, met bron erbij. Parcoursen: organisaties, Cyclingnews en Cyclingstage. Jongerenklassement: afgeleid uit het eindklassement en de leeftijden bij de UCI.
++ Calendar 2027: UCI, via Domestique. Race incidents: news reports, with the source. Courses: organisers, Cyclingnews and Cyclingstage. Youth classification: worked out from the overall classification and the ages at the UCI.
+- {sprint:'Vlak, vaak een sprint',kassei:'Kasseien en korte hellingen',heuvel:'Heuvels',klim:'Klimwerk, klassement'}
++ {sprint:'Flat, often a sprint',kassei:'Cobbles and short climbs',heuvel:'Hilly',klim:'Mountains, for the overall contenders'}
+- 'Online bewaren lukte niet. Het staat wel in deze browser.'
++ 'Saving online failed. It is stored in this browser.'
+- 'Wat je invult wordt online bewaard en staat ook op je andere apparaten.'
++ 'What you enter is saved online and is also on your other devices.'
+- {sprint:'Vlak',kassei:'Kasseien',heuvel:'Heuvels',klim:'Bergen',tijdrit:'Tijdrit',ploegentijdrit:'Ploegentijdrit'}
++ {sprint:'Flat',kassei:'Cobbles',heuvel:'Hilly',klim:'Mountains',tijdrit:'Time trial',ploegentijdrit:'Team time trial'}
+- {eind:'Eindklassement',punten:'Puntenklassement',berg:'Bergklassement',jongeren:'Jongerenklassement'}
++ {eind:'Overall',punten:'Points classification',berg:'Mountains classification',jongeren:'Youth classification'}
+- ', etappe '
++ ', stage '
+- >Etappe ${e.nr}: 
++ >Stage ${e.nr}: 
+- String(et.km).replace('.',',')
++ String(et.km)
+- ' t/m '
++ ' to '
+- 'Rond '+datum(k.start)+' (datum geschat). '
++ 'Around '+datum(k.start)+' (estimated date). '
+- 'ProSeries':'Klasse 1'
++ 'ProSeries':'Class 1'
+- 'Terrein door jou gekozen.':'Route nog niet in de app. Het terrein is overgenomen van de vorige editie, pas het hierboven aan als de route bekend is.'
++ 'Terrain chosen by you.':'Route not in the app yet. The terrain is taken from the previous edition; change it above once the route is known.'
+- 'Het terrein is afgeleid uit de vorige uitslag. Klopt het niet, pas het dan hierboven aan.'
++ 'The terrain is worked out from the previous result. If it is wrong, change it above.'
+- <h2>Parcours</h2>
++ <h2>Course</h2>
+- De route van ${jaar(k)} is nog niet verwerkt. Dit ${pc.zwaarst.length>1?'waren de zwaarste etappes':'was de zwaarste etappe'} van ${pc.jaar}.
++ We do not have the ${jaar(k)} route yet. ${pc.zwaarst.length>1?'These were the hardest stages':'This was the hardest stage'} of ${pc.jaar}.
+- <b>Etappe ${x.nr}
++ <b>Stage ${x.nr}
+- Bron: ${esc(
++ Source: ${esc(
+- `Hierin tellen ${T.n===1?'1 gereden etappe':T.n+' gereden etappes'} mee`+(T.tijden?', met de tijdsverschillen.':'. Plak bij Uitslagen de hele uitslag met tijden, dan telt ook de tussenstand mee.')
++ `This includes ${T.n===1?'1 completed stage':T.n+' completed stages'}`+(T.tijden?', with the time gaps.':'. Paste the full result with times under Enter, and the standings count too.')
+- 'Staat ongeveer '+mmss(T.achter.get(r.naam))+' achter de leidster.':'Staat bovenaan in de tussenstand.'
++ 'Is about '+mmss(T.achter.get(r.naam))+' behind the leader.':'Leads the standings.'
+- 'Sterkste kans van haar ploeg, dus waarschijnlijk kopvrouw.':'Ploeggenoot '+esc(kop[p])+' heeft hier meer kans, dus misschien rijdt ze in haar dienst.'
++ 'Best chance in her team, so probably the leader.':'Teammate '+esc(kop[p])+' has a better chance here, so she may ride in support.'
+- Telt het zwaarst mee:
++ Counts the most:
+- <li>${w.plek}e in
++ <li>${ORD(w.plek)} in
+- >Start niet<
++ >Not starting<
+- >Bekijk haar scores in de ranglijst<
++ >See her scores in the rankings<
+- 'Een ploegentijdrit wint een ploeg, geen renster. Die voorspelt de app nog niet.':`Overige kans: ${pct(Math.max(0,1-l.reduce((s,r)=>s+r.win,0)))} voor ${v.alle.length-l.length} andere rensters samen.`
++ 'A team time trial is won by a team, not a rider. The app does not predict those yet.':`Remaining chance: ${pct(Math.max(0,1-l.reduce((s,r)=>s+r.win,0)))} for ${v.alle.length-l.length} other riders together.`
+- >Uit de analyses</h2>
++ >From the analyses</h2>
+- <b>Vorm.</b> ${inVorm.length?'Reden de laatste weken beter dan verwacht: '
++ <b>Form.</b> ${inVorm.length?'Did better than expected in recent weeks: '
+- 'Niemand van de favorieten valt nu echt op.':'Er zijn nu geen recente koersen, dus vorm telt nog niet mee. Dat begint na de eerste uitslagen.'
++ 'None of the favourites stands out right now.':'There are no recent races, so form does not count yet. That starts after the first results.'
+- <b>Vorige keer, ${datum(vor.datum)}.</b>
++ <b>Last time, ${datum(vor.datum)}.</b>
+- `Jouw startlijst is actief: ${st.length} rensters herkend. Alleen zij krijgen een kans.${a&&a.klaar?' Verwijder je hem, dan gebruiken we weer de opgehaalde lijst.':''}`:a&&a.klaar?`De startlijst staat er al in: ${na} rensters, van ${datum(a.op)}. Alleen zij krijgen een kans. Bron: Domestique.`:(a?`De startlijst is nog niet compleet: ${a.vol} van de ${a.ploegen.length} ploegen. Tot die tijd rekent het model met `:'Er is nog geen startlijst. Zodra die bekend is, komt hij er vanzelf in. Tot die tijd rekent het model met ')+(k.geschat?'de rensters die er de vorige keer bij waren.':'iedereen die het afgelopen jaar WorldTour reed.')
++ `Your start list is active: ${st.length} riders recognised. Only they get a chance.${a&&a.klaar?' If you remove it, we use the official list again.':''}`:a&&a.klaar?`The start list is already in: ${na} riders, from ${datum(a.op)}. Only they get a chance. Source: Domestique.`:(a?`The start list is not complete yet: ${a.vol} of the ${a.ploegen.length} teams. Until then the model uses `:'There is no start list yet. Once it is known, it will appear automatically. Until then the model uses ')+(k.geschat?'the riders who took part last time.':'everyone who rode a WorldTour race in the past year.')
+- Weggestreept, tik om terug te zetten:
++ Crossed out, tap to put back:
+- Weer: ${Math.round(w.temp)} °C, ${w.regen<.5?'droog':String(w.regen).replace('.',',')+' mm regen'}, wind tot ${Math.round(w.wind)} km/u
++ Weather: ${Math.round(w.temp)} °C, ${w.regen<.5?'dry':String(w.regen)+' mm of rain'}, wind up to ${Math.round(w.wind)} km/h
+- <b>${op?'In vorm':'Minder in vorm'}.</b> ${l.map(({u})=>`${Model.analyse(DATA,u).verwacht.get(r.naam)}e verwacht en ${(u.starters||u.podium).indexOf(r.naam)+1}e geworden in ${plekNaam(u)}`).join('; ')}. Dat maakt haar kans hier ${op?'groter':'kleiner'}.
++ <b>${op?'In form':'Less in form'}.</b> ${l.map(({u})=>`expected ${ORD(Model.analyse(DATA,u).verwacht.get(r.naam))} and came ${ORD((u.starters||u.podium).indexOf(r.naam)+1)} in ${plekNaam(u)}`).join('; ')}. That makes her chance here ${op?'bigger':'smaller'}.
+- <p>Nog geen koersen.</p>
++ <p>No races yet.</p>
+- <h3>De eerste tien</h3>
++ <h3>The top ten</h3>
+- 'verwacht '+x.verwacht+'e':'niet voorzien'
++ 'expected '+ORD(x.verwacht):'not expected'
+- <h3>Zo verging het onze favorieten</h3>
++ <h3>How our favourites did</h3>
+- ${x.kans} kans</span>
++ ${x.kans} chance</span>
+- <h3>Etappe voor etappe</h3>
++ <h3>Stage by stage</h3>
+- Wie de leiding had, rekenen we zelf uit met de etappetijden en de bonificaties aan de finish.
++ We work out the race leader ourselves from the stage times and the bonus seconds at the finish.
+- <b>Etappe ${e.nr}, 
++ <b>Stage ${e.nr}, 
+- 'keer won de topfavoriet'
++ 'times the top favourite won'
+- 'keer won iemand uit de top 5'
++ 'times someone from the top 5 won'
+- 'podiumplaatsen uit de top 10'
++ 'podium places from the top 10'
+- 'Let op: op de jaren voor 2026 is het model afgesteld. Alleen 2026 is een eerlijke test. '
++ 'Note: the model was tuned on the years before 2026. Only 2026 is a fair test. '
+- 'Na elke etappe voorspelde het model opnieuw wie de ronde wint, met de tussenstand van dat moment.':dl==='etappe'?'Per etappe rekende het model met alles van vóór die dag, ook de eerdere etappes van dezelfde ronde.':'Per koers rekende het model alleen met uitslagen van vóór de eerste koersdag.'
++ 'After each stage the model predicted again who would win the race, with the standings at that moment.':dl==='etappe'?'For each stage the model used everything from before that day, including earlier stages of the same race.':'For each race the model only used results from before the first race day.'
+- ' Alleen de etappes van Giro, Tour, Vuelta en UAE Tour, omdat daarvan het parcours vooraf bekend was.')+' Achter elke naam staat haar plek in de voorspelling.'
++ ' Only the stages of the Giro, Tour, Vuelta and UAE Tour, because their courses were known beforehand.')+' Each name is followed by her place in the prediction.'
+- ', na etappe '
++ ', after stage '
+- 'niet voorzien':u.plekken[i]>25?'voorspeld buiten de top 25':'voorspeld op '+u.plekken[i]
++ 'not expected':u.plekken[i]>25?'predicted outside the top 25':'predicted '+ORD(u.plekken[i])
+- Topfavoriet was ${esc(u.top[0]?.naam||'onbekend')}
++ Top favourite was ${esc(u.top[0]?.naam||'unknown')}
+- 'Officiële uitslag: '+esc(u.bron):'Door jou ingevuld'
++ 'Official result: '+esc(u.bron):'Entered by you'
+- ', eindklassement'
++ ', overall'
+- Koers op ${datum(u.datum)}, binnen op ${new
++ Race on ${datum(u.datum)}, received on ${new
+- <p class="z">Nog niets binnen.</p>
++ <p class="z">Nothing received yet.</p>
+- ${u.starters.length} rensters${u.tijden?', met tijden':''}
++ ${u.starters.length} riders${u.tijden?', with times':''}
+- >Wis</button>
++ >Delete</button>
+- Nog niets. Vul na de eerste koers het podium in.
++ Nothing yet. Enter the podium after the first race.
+- ['Klasse 1',k=>
++ ['Class 1',k=>
+- 'Te weinig namen herkend. Zet voor- en achternaam van één renster op elke regel.'
++ 'Too few names recognised. Put the first and last name of one rider on each line.'
+- 'Alle koersen zijn al ingevuld.'
++ 'All races have been entered already.'
+- 'In de geplakte tekst staan geen drie rensters. Zet elke renster op een eigen regel, met voor- en achternaam.'
++ 'The pasted text does not contain three riders. Put each rider on a separate line, with first and last name.'
+- 'Vul alle drie de namen in.'
++ 'Enter all three names.'
+- 'Je hebt dezelfde renster twee keer ingevuld.'
++ 'You entered the same rider twice.'
+- 'Deze koers is nog niet verreden.'
++ 'This race has not been held yet.'
+- `Opgeslagen: ${heel.plek.length+heel.uitval.length} rensters, ${heel.herkend} herkend, ${heel.tijden?'met':'zonder'} tijden. Winnaar: ${p[0]}.`:'Opgeslagen.'
++ `Saved: ${heel.plek.length+heel.uitval.length} riders, ${heel.herkend} recognised, ${heel.tijden?'with':'without'} times. Winner: ${p[0]}.`:'Saved.'
+- <h2 style="margin-top:16px">Analyse</h2>
++ <h2 style="margin-top:16px">Analysis</h2>
+- >Hele analyse<
++ >Full analysis<
+- 'Kopie gemaakt.'
++ 'Backup made.'
+- 'Kopie gedownload.'
++ 'Backup downloaded.'
+- 'Kopie teruggezet: '+o.uit.length+(o.uit.length===1?' uitslag.':' uitslagen.')
++ 'Backup restored: '+o.uit.length+(o.uit.length===1?' result.':' results.')
+- 'Dit bestand is geen reservekopie van De Koersvrouw.'
++ 'This file is not a De Koersvrouw backup.'
+- `Uitslagen: UCI DataRide, ${DATA.uitslagen.length} uitslagen en klassementen vanaf 2020, ook van beloften, junioren en nationale kampioenschappen. Transfers voor 2027 komen uit wielermedia. Rol en type renster berekent de app zelf.`
++ `Results: UCI DataRide, ${DATA.uitslagen.length} results and classifications since 2020, including under-23, junior and national championships. Transfers for 2027 come from cycling media. The app works out roles and rider types itself.`

@@ -26,7 +26,7 @@ details{border-bottom:1px solid var(--lijn)}summary{cursor:pointer;list-style:no
 .tekst ul{margin:0 0 10px;padding-left:20px}.tekst li{margin-bottom:5px}.kern{font-size:18px}
 .etap>summary{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;padding:12px 0;align-items:center}.etap .uit{padding-left:0}
 .ed{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--lijn)}.ed .k{font-size:22px}
-.filter{display:flex;gap:8px;margin:14px 0 0;max-width:560px}.filter select{flex:1;font:inherit;min-height:44px;border-radius:6px;border:1.5px solid var(--zwart);background:#fff;color:var(--zwart);padding:8px 12px}
+.filter{display:flex;gap:8px;margin:14px 0 0;max-width:560px}.filter select,.filter input{flex:1;width:100%;font:inherit;min-height:44px;border-radius:6px;border:1.5px solid var(--zwart);background:#fff;color:var(--zwart);padding:8px 12px}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px 10px 0;border-bottom:1px solid var(--lijn);vertical-align:top}
 .pad{margin:0 0 8px;font-size:15px}.pad a{color:inherit;display:inline-block;padding:6px 0}
 @media(max-width:420px){.uit{padding-left:0}}

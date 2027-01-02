@@ -20,7 +20,11 @@ html{-webkit-text-size-adjust:100%}button,a,summary,select{touch-action:manipula
 .sub-nav{display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;padding:0 max(8px,calc(50vw - 388px));border-bottom:1px solid var(--lijn);background:var(--bg)}.sub-nav::-webkit-scrollbar{display:none}
 .sub-nav a{flex:1 0 auto;text-align:center;color:var(--ink);text-decoration:none;font-weight:600;padding:12px 8px 9px;border-bottom:4px solid transparent}.sub-nav a.aan{border-color:#f8a5c2}.sub-nav a:focus-visible{outline-offset:-4px}
 .voet{border-top:1px solid var(--lijn);color:var(--zacht);font-size:14px}.voet a{color:inherit;display:inline-block;padding:6px 0;margin-right:16px}
+/* Taalkeuze in de kop */
+.taal{position:relative;border:0;margin-left:auto}.merk .taal summary{display:block;list-style:none;cursor:pointer;color:#fff;font-weight:600;font-size:15px;line-height:1.5;padding:8px 6px}.taal summary::-webkit-details-marker{display:none}.taal summary:after{content:"";display:inline-block;width:6px;height:6px;border:solid #f8a5c2;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 2px 3px 7px}
+.taal div{position:absolute;right:0;top:100%;z-index:9;background:#fff;border:1.5px solid #26101b;border-radius:6px;overflow:hidden;min-width:150px}.merk .taal div a{display:block;color:#26101b;font-weight:600;text-decoration:none;padding:12px 16px}.merk .taal a[aria-current]{background:#f8a5c2}.taal a:hover{text-decoration:underline}.taal summary:focus-visible{outline-color:#f8a5c2}.taal a:focus-visible{outline-color:#b3125c;outline-offset:-3px}
+@media(max-width:350px){.merk svg{height:27px}}
 /* Op een groot scherm staat het menu bovenaan */
 @media(min-width:760px){body{padding-bottom:0;position:relative}.merk{padding-block:14px}.merk p{display:none}
-.tabs{position:absolute;inset:0 0 auto auto;right:max(16px,calc(50vw - 380px));padding:0;border:0;gap:20px;background:none;height:60px}.site .merk{padding-inline:max(16px,calc(50vw - 420px))}.site .tabs{right:max(16px,calc(50vw - 420px))}
+.tabs{position:absolute;inset:0 0 auto auto;right:calc(max(16px,50vw - 380px) + 62px);padding:0;border:0;gap:clamp(11px,2vw,20px);background:none;height:60px}.taal{margin-top:-6px}.site .merk{padding-inline:max(16px,calc(50vw - 420px))}.site .tabs{right:calc(max(16px,50vw - 420px) + 62px)}
 .tabs a{flex:none;height:60px;font-size:16px;color:#fff;border-bottom:4px solid transparent;border-top:4px solid transparent}.tabs a.aan{border-bottom-color:#f8a5c2;color:#fff}.tabs svg,.merk .over{display:none}.tabs .breed{display:grid}.nieuw{bottom:16px}}
