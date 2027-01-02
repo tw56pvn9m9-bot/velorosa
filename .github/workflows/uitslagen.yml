@@ -25,6 +25,7 @@ jobs:
       - run: node haal-uitslagen.mjs "$DAGEN"
         env: { DAGEN: '${{ inputs.dagen || 21 }}' }
       - run: node haal-kalender.mjs || echo "::warning::Kalender niet bijgewerkt"
+      - run: timeout 400 node haal-disciplines.mjs || echo "::warning::Veldrijden en baan niet bijgewerkt"
       - run: (node maak-rang.mjs || echo "::warning::Ranglijst niet bijgewerkt") && node maak-analyses.mjs && node maak-site.mjs && node maak-sw.mjs
       # GitHub zet een vaste taak na 60 stille dagen uit; dit houdt haar aan
       - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/uitslagen.yml/enable"

@@ -12,6 +12,9 @@ Voorspeller en ranglijst voor het vrouwenwielrennen, als app voor je beginscherm
 ## Koerskalender
 `haal-kalender.mjs` zet alle koersen onder de WorldTour in `kalender.js`, met datum en klasse (bron: Domestique). Draait mee met de uitslagen. De WorldTour-koersen staan in `data.js`, WK en EK in `haal-kalender.mjs`.
 
+## Veldrijden en baan
+`haal-disciplines.mjs` zet de grote uitslagen van de UCI in `disciplines.json` en draait mee met de andere uitslagen. De komende wedstrijden staan met de hand in `disciplinekalender.json`. `maak-site.mjs` maakt er `veldrijden.html` en `baan.html` van.
+
 ## Nieuwe uitslagen
 `.github/workflows/uitslagen.yml` draait zes keer per dag. `haal-uitslagen.mjs` haalt nieuwe uitslagen van vrouwenkoersen op bij UCI DataRide (`uci.mjs`) en zet ze in `nieuw.js`. Daarna worden de ranglijst, de analyses, de pagina's en `sw.js` opnieuw gemaakt en gaat de app online. Handmatig starten kan bij Actions, "Uitslagen ophalen", Run workflow.
 

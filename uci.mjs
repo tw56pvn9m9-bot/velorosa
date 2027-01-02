@@ -16,14 +16,15 @@ export const dag = s => { const t = +/-?\d+/.exec(s)[0]; return new Intl.DateTim
 const pagina = { take: 500, skip: 0, page: 1, pageSize: 500 };
 export const CATEGORIE = { 23: '', 27: 'belofte', 25: 'junior' };
 export const VROUWEN = { 23: 'Women Elite', 27: 'Women Under 23', 25: 'Women Junior' };   // een kampioenschap bevat ook de mannen
-export const seizoenen = () => vraag('GetRestrictedResultsDisciplineSeasons', { disciplineId: 10 }, true);
-export async function koersen(seizoen, categorie) {
+// d = discipline: 10 is de weg, 3 veldrijden, 9 de baan
+export const seizoenen = (d = 10) => vraag('GetRestrictedResultsDisciplineSeasons', { disciplineId: d }, true);
+export async function koersen(seizoen, categorie, d = 10) {
   const f = {}; [['RaceTypeId', 0], ['CategoryId', categorie], ['SeasonId', seizoen]].forEach(([k, v], i) => { f[`filter[filters][${i}][field]`] = k; f[`filter[filters][${i}][value]`] = v; });
-  return (await vraag('Competitions', { disciplineId: 10, ...pagina, ...f, 'sort[0][field]': 'StartDate', 'sort[0][dir]': 'desc' })).data;
+  return (await vraag('Competitions', { disciplineId: d, ...pagina, ...f, 'sort[0][field]': 'StartDate', 'sort[0][dir]': 'desc' })).data;
 }
-export const ritten = async id => (await vraag('Races', { disciplineId: 10, competitionId: id, ...pagina })).data;
-export const onderdelen = id => vraag('Events', { disciplineId: 10, raceId: id });
-export const uitslag = async id => (await vraag('Results', { disciplineId: 10, eventId: id, ...pagina })).data;
+export const ritten = async (id, d = 10) => (await vraag('Races', { disciplineId: d, competitionId: id, ...pagina })).data;
+export const onderdelen = (id, d = 10) => vraag('Events', { disciplineId: d, raceId: id });
+export const uitslag = async (id, d = 10) => (await vraag('Results', { disciplineId: d, eventId: id, ...pagina })).data;
 
 // ---- Omzetten ----
 const plat = s => s.replace(/ł/gi, 'l').replace(/ø/gi, 'o').replace(/đ/gi, 'd').replace(/ß/g, 'ss').replace(/æ/gi, 'ae').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
