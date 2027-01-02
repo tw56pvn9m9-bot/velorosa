@@ -80,7 +80,7 @@ const DATA = {
   // Eigen inschatting op basis van de route. Koersen zonder profiel krijgen dat van hun type.
   profiel: {"tdu": [3, 0, 0, 7, 3], "cadel": [5, 0, 0, 6, 0], "uae": [3, 0, 0, 1, 8], "omloop": [4, 7, 0, 5, 0], "strade": [1, 1, 9, 8, 1], "drenthe": [7, 6, 1, 2, 0], "binda": [4, 0, 0, 7, 1], "msr": [7, 0, 0, 5, 0], "brugge": [10, 1, 0, 0, 0], "gw": [8, 3, 2, 4, 0], "ddv": [5, 6, 0, 5, 0], "rvv": [2, 8, 0, 7, 0], "pr": [3, 10, 0, 0, 0], "amstel": [3, 0, 0, 8, 1], "fleche": [0, 0, 0, 9, 3], "lbl": [1, 0, 0, 9, 4], "vuelta": [0, 0, 0, 5, 9], "itzulia": [2, 0, 0, 8, 4], "burgos": [1, 0, 0, 5, 8], "london": [9, 0, 0, 3, 0], "britain": [5, 0, 0, 6, 2], "suisse": [1, 0, 0, 6, 7], "cph": [10, 0, 0, 0, 0], "giro": [1, 0, 0, 5, 9], "tdf": [1, 0, 0, 6, 9], "lorient": [5, 0, 1, 6, 0], "romandie": [1, 0, 0, 6, 7], "simac": [8, 1, 0, 3, 0], "chong": [10, 0, 0, 0, 0], "guangxi": [6, 0, 0, 5, 0]},
   parcours: {
-    "cadel": "141 km (2026). Lokale rondes met Challambra Crescent: 1,3 km aan 7,9%.",
+    "cadel": "134,8 km (2027). Vanuit Geelong naar de kust, langs Torquay en Bells Beach. Daarna twee keer de Challambra Crescent, een klim van 830 meter.",
     "omloop": "137,6 km (2026). Kasseistroken en Vlaamse hellingen, finale verzwaard met Tenbosse en Parikeberg.",
     "strade": "133 km en 2.226 hoogtemeters (2026). Elf gravelstroken, samen 32,6 km. Steile slotklim in Siena.",
     "msr": "156 km en 1.334 hoogtemeters (2026). Cipressa en Poggio vlak voor de finish.",
