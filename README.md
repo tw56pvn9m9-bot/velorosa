@@ -50,7 +50,7 @@ De app staat op https://www.koersvrouw.nl. Het bestand `CNAME` regelt die koppel
 Voor het veldrijden maakt `crossranglijst.mjs` de stand en `maak-disciplines.mjs` de pagina `veldrijden/ranglijst.html`. De ploegen komen uit `disciplines/ploegen.json`. `haal-crossploegen.mjs` haalt ze op uit de UCI-ranking en de deelnemerslijsten van de Wereldbekers; staat iemand daar niet in, dan telt de ploeg op de weg.
 
 ## Profielen
-`maak-profieldata.mjs` rekent voor de top 100 van de weg en van het veldrijden de score per maand uit (`profieldata.json`, niet in de repo). `maak-profielen.mjs` maakt daar `rensters/` van, als onderdeel van `maak-site.mjs`, en `profielen.js` met de links voor `ranglijst.html`. `profiel.js` tekent de lijngrafiek. Wie ooit een pagina kreeg, houdt die zolang ze in een ranglijst staat.
+`maak-profieldata.mjs` rekent voor de top 100 van de weg en van het veldrijden de score per maand uit (`profieldata.json`, niet in de repo). `maak-profielen.mjs` maakt daar `rensters/` van, als onderdeel van `maak-site.mjs`, en `profielen.js` met de links voor `ranglijst.html`. `profiel.js` tekent de lijngrafiek. Bovenaan staan de drie beste uitslagen van het jaar: daar telt hoe groot de koers was, niet hoe lang geleden. Wie ooit een pagina kreeg, houdt die zolang ze in een ranglijst staat.
 
 ## Routes
 `.github/workflows/routes.yml` kijkt elke dag of Domestique of Cyclingnews een ontbrekende route heeft (`node zoek-routes.mjs`, zonder Claude). Zo ja, dan maakt GitHub een issue met het label `route`. Dat label start een taak in Claude, die de route controleert, op de site zet en het issue sluit. Per koers komt er één issue per jaar.

@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { laad, stand, delenVan, DELEN, GEWICHT } from './maak-rang.mjs';
 import * as C from './crossranglijst.mjs';
-import { laadDiscipline } from './disciplinemodel.mjs';
+import { laadDiscipline, PUNTEN } from './disciplinemodel.mjs';
 import { reeks, slug } from './disciplinenamen.mjs';
 const TOP = 100, r1 = x => Math.round(x * 10) / 10, { DATA, UCI } = laad(), B = JSON.parse(readFileSync('rangbasis.json', 'utf8'));
 const RANG = Function(readFileSync('rangdata.js', 'utf8') + 'return RANG')(), nu = Math.max(...Object.keys(RANG.standen)), vandaag = process.env.VANDAAG || new Date().toISOString().slice(0, 10);
@@ -32,6 +32,14 @@ for (const { i, x } of stand(rijen, RANG.bijgewerkt, '' + nu, true)) { const p =
 for (const x of S) {
   const punt = (m, L) => L.forEach((r, i) => P[cn(r)] && zet(cn(r), 'cross', x.s, m, r.s, i + 1)), lopend = x === S[0] && vandaag < `${x.s}-03-01`;
   for (let m = 0; m <= 6; m++) { const e = einde(x.s - 1, 8 + m); if (m === 6 || lopend && e >= x.eind) { punt(m, x.lijst); break; } punt(m, C.stand(D.W, e, x.s, true)); }
+}
+// Beste prestaties van dit jaar (weg) en dit seizoen (veld): { z: zeges, p: podiumplaatsen, e: met etappes, b: [[koers, datum, etappe, plek]] }
+// Hier telt alleen hoe groot de koers was, niet hoe lang geleden. Het WK, de Spelen en lange rondes gaan voor
+const jaar = (L) => { const q = L.filter(x => x.plek), pod = q.filter(x => x.plek <= 3), goed = q.filter(x => x.plek <= 10), s = (goed.length ? goed : q).sort((a, b) => b.w * PUNTEN[b.plek - 1] - a.w * PUNTEN[a.plek - 1] || (a.r[1] < b.r[1] ? 1 : -1)); return { n: L.length, z: pod.filter(x => x.plek === 1).length, p: pod.length, e: pod.some(x => x.r[2]) ? 1 : 0, b: s.slice(0, 3).map(x => [...x.r, x.plek]) }; };
+const groot = u => u[2] === 'nk' ? .3 : GEWICHT[u[2]] * (/world-champ|olympic/.test(u[0]) ? 1.25 : u[6] && u[6] !== u[1] && !u[7] && (Date.parse(u[1]) - Date.parse(u[6])) / 864e5 >= 6 ? 1.2 : 1), nr = new Map(UCI.namen.map((n, i) => [n, i])), dit = rijen.filter(({ u }) => u[1].startsWith('' + nu) && u[3] !== 'ploegentijdrit');
+for (const n of wie) {
+  const i = nr.get(n), r = D.namen.findIndex(x => x[0] === n), w = dit.filter(({ u }) => u[4].includes(i) || u[5].includes(i)).map(({ u }) => ({ plek: u[4].indexOf(i) < 20 ? u[4].indexOf(i) + 1 : 0, w: groot(u), r: [u[0], u[1], u[7] || 0] })), c = D.W.filter(w => w.s === S[0].s && w.veld.includes(r)).map(w => ({ plek: w.top.indexOf(r) < 20 ? w.top.indexOf(r) + 1 : 0, w: C.gewicht(w) * (w.klasse === 'CM' ? 1.25 : 1), r: [w.id, w.datum, 0] }));
+  P[n].jaar = { ...(w.length ? { alg: jaar(w) } : {}), ...(c.length ? { cross: jaar(c) } : {}) };
 }
 for (const r of S[0].lijst) { const p = P[cn(r)]; if (p) p.best.cross = r.best.slice(0, 3).map(({ w, plek }) => [w.id, w.datum, 0, plek]); }
 for (const n of wie) { const r = D.namen.find(x => x[0] === n); if (r) P[n].land = r[1]; P[n].geboren = DATA.geboren.get(n) || (r && r[2]) || 0; P[n].weg = weg.indexOf(n) + 1; P[n].veld = veld.indexOf(n) + 1; }

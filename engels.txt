@@ -1057,6 +1057,20 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + `Results: UCI DataRide, ${DATA.uitslagen.length} results and classifications since 2020, including under-23, junior and national championships. Transfers for 2027 come from cycling media. The app works out roles and rider types itself.`
 
 ## maak-profielen.mjs
+- 'Geen podiumplaatsen. Dit zijn haar beste uitslagen.'
++ 'No podium finishes. These are her best results.'
+- ${z === 1 ? 'zege' : 'zeges'} en in totaal ${p} ${p === 1 ? 'podiumplaats' : 'podiumplaatsen'}`
++ ${z === 1 ? 'win' : 'wins'} and ${p} podium ${p === 1 ? 'finish' : 'finishes'} in total`
+- ${p === 1 ? 'podiumplaats' : 'podiumplaatsen'}, geen zege`
++ podium ${p === 1 ? 'finish' : 'finishes'}, no wins`
+- ', etappes meegeteld'
++ ', including stages'
+- 'Veldrijden' : 'Op de weg'
++ 'Cyclo-cross' : 'On the road'
+- <h2>Beste prestaties van het jaar</h2>
++ <h2>Best results of the year</h2>
+- <h2 class="ruim">In het kort</h2>
++ <h2 class="ruim">In short</h2>
 - { alg: 'Algemeen', cross: 'Veldrijden', vlak: 'Vlak', sprint: 'Sprinten', heuvel: 'Heuvels', klim: 'Bergen', kassei: 'Kasseien', tijdrit: 'Tijdrijden', ronde: 'Rondes' }
 + { alg: 'Overall', cross: 'Cyclo-cross', vlak: 'Flat', sprint: 'Sprints', heuvel: 'Hills', klim: 'Mountains', kassei: 'Cobbles', tijdrit: 'Time trials', ronde: 'Stage races' }
 - { alg: 'Alle koersen op de weg samen.', cross: 'Alle grote crossen.', vlak: 'Vlakke koersen en etappes.', sprint: 'Koersen die eindigden in een sprint van een grote groep.', heuvel: 'Heuvelkoersen en heuveletappes.', klim: 'Bergetappes, en deels zware heuvelkoersen.', kassei: 'Koersen met kasseien.', tijdrit: 'Individuele tijdritten.', ronde: 'Eindklassementen van rondes.' }
@@ -1095,8 +1109,8 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + <span class="z">too few races</span>
 - ', etappe ' + et
 + ', stage ' + et
-- <b>${plek}e</b>
-+ <b>${ORD(plek)}</b>
+- <b>${r[3]}e</b>
++ <b>${ORD(r[3])}</b>
 - `Nu te weinig ${x.k === 'cross' ? 'crossen' : 'koersen'} voor een score. Haar beste seizoen was ${sz(x.k, x.top.j)}, met plek ${x.top.v[1]}.`
 + `Too few races for a score right now. Her best season was ${sz(x.k, x.top.j)}, when she was ${ORD(x.top.v[1])}.`
 - 'Haar eerste seizoen met een score op dit onderdeel.'

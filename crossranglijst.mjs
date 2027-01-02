@@ -2,7 +2,7 @@
 // zware crossen en recente uitslagen tellen meer, gedeeld door het aantal starts. De beste krijgt 100.
 import { PUNTEN, dagnr } from './disciplinemodel.mjs';
 const STARTS = 5;   // minstens zoveel starts in het seizoen
-const gewicht = w => w.groep === 'kamp' ? 1.2 : w.groep === 'cdm' ? 1 : /superprestige|x[²2]o|exact/i.test(w.naam) ? .5 : w.groep === 'cn' ? .3 : .25;
+export const gewicht = w => w.groep === 'kamp' ? 1.2 : w.groep === 'cdm' ? 1 : /superprestige|x[²2]o|exact/i.test(w.naam) ? .5 : w.groep === 'cn' ? .3 : .25;
 // Stand op de dag eind. Loopt het seizoen nog, dan tellen de starts van het laatste jaar, zodat de lijst in september niet leeg is
 export function stand(W, eind, seizoen, lopend) {
   const E = dagnr(eind), R = new Map();
