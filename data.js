@@ -195,8 +195,10 @@ DATA.uitslagen = UCI.uitslagen.map(([koers, datum, niveau, type, top, rest, star
     if (erbij.length) { u.gefinisht = u.gefinisht || u.starters.length; u.starters = u.starters.concat(erbij); }
   }
 }
+// De Omloop der Kempen heet sinds 2025 ook naar Simac, maar is niet de Simac Ladies Tour
+for (const u of DATA.uitslagen) if (u.koers === "simac" && u.niveau === "klein") u.koers = "zlm-omloop-der-kempen-ladies";
 // Koersen onder de WorldTour (ProSeries en klasse 1): laatste editie met minstens 20 WorldTour-rensters.
-// De datum van de volgende editie is een schatting: 52 weken na de vorige.
+// De datum komt uit kalender.js. Staat de koers daar niet in, dan schatten we: 52 weken na de vorige.
 DATA.overig = (() => {
   if (!DATA.uitslagen.length) return [];
   // Kijk ruim een jaar terug, zodat de lijst in januari niet leeg is
@@ -205,7 +207,8 @@ DATA.overig = (() => {
   return Object.values(laatste).filter(u => !vast.has(u.koers) && u.starters.filter(r => wt.has(r)).length >= 20).map(u => {
     const d = new Date(Date.parse(u.datum) + 364 * 864e5).toISOString().slice(0, 10);
     DATA.koersen[u.koers].type = DATA.koersen[u.koers].type || u.type;
-    return { koers: u.koers, start: d, eind: d, geschat: true, pro: u.niveau === "pro", vorige: u.starters };
+    const x = typeof KALENDER !== "undefined" && KALENDER.koersen.find(x => x[4] === u.koers && x[0] > u.datum);
+    return { koers: u.koers, start: x ? x[0] : d, eind: x ? x[0] : d, tot: x ? x[1] : d, geschat: true, zeker: !!x, pro: u.niveau === "pro", vorige: u.starters };
   });
 })();
 for (const u of DATA.uitslagen) if (u.etappe) { const r = DATA.uitslagen.find(x => x.niveau === "wwt" && x.koers === u.koers && x.datum.slice(0, 4) === u.datum.slice(0, 4)); if (r) u.start = r.start; }

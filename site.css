@@ -17,6 +17,7 @@ main a{color:inherit;text-underline-offset:3px}main a:hover{color:var(--diep)}.k
 .pct{text-align:right;font-size:24px}.pct.p{font-size:20px;color:var(--zacht)}.hd{display:grid;grid-template-columns:minmax(0,1fr) 54px 58px;gap:12px;text-align:right}.hd :first-child{text-align:left}
 details{border-bottom:1px solid var(--lijn)}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}details .rij{border:0}.uit{padding:0 0 14px 54px}.uit ul{margin:4px 0;padding-left:18px}
 .lijst{list-style:none;margin:0;padding:0}.lijst li{border-bottom:1px solid var(--lijn)}.lijst a,.lijst .leeg{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;text-decoration:none}.lijst b{font-weight:600}.lijst a:hover b{text-decoration:underline}
+.kal a,.kal .leeg{grid-template-columns:52px minmax(0,1fr) auto}.klas{border:1.5px solid var(--lijn);border-radius:4px;padding:2px 7px;font-size:13px;font-weight:600;white-space:nowrap;align-self:center}.klas.wt{background:var(--roze);border-color:var(--roze);color:#26101b}.gids b{display:block;font-size:18px}.gids a{display:block}
 .kol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:30px 44px}
 .cijfers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:560px}.cijfers .k{font-size:46px}
 .band{background:var(--zwart);color:#fff}.band .z{color:#c9aeba}.band a:not(.knop){color:var(--roze)}
