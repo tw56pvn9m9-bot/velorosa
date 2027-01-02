@@ -1,14 +1,14 @@
 // Maakt de ranglijst (rangdata.js) opnieuw met de nieuwste uitslagen. Draait mee met de automatische taak.
 // De regels komen precies overeen met de ranglijst van december 2026 (rang.js is niet bewaard, de formule is teruggerekend).
-// rangbasis.json: afgesloten seizoenen, en per oudere koers bij welk terrein ze telt. Nieuwe koersen krijgen dat hier.
+// rangbasis.json: per oudere koers bij welk terrein ze telt. Nieuwe koersen krijgen dat hier.
 import { readFileSync, writeFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { createRequire } from 'node:module';
 const Passend = createRequire(import.meta.url)('./passend.js');
 
 const PUNTEN = [10, 7, 5, 4, 3.4, 3, 2.6, 2.2, 1.9, 1.6, 1.4, 1.2, 1, .9, .8, .7, .6, .5, .4, .3];
-const GEWICHT = { wwt: 1, top: .8, etappe: .7, pro: .5, klein: .2, klein2: .08, nk: .1, etappe2: .1, belofte: .05, junior: .03 };
-const DELEN = ['alg', 'vlak', 'sprint', 'heuvel', 'klim', 'kassei', 'tijdrit', 'ronde'], MINSTENS = { vlak: 3, sprint: 3, heuvel: 3, klim: 3, kassei: 2, tijdrit: 2, ronde: 2 };
+export const GEWICHT = { wwt: 1, top: .8, etappe: .7, pro: .5, klein: .2, klein2: .08, nk: .1, etappe2: .1, belofte: .05, junior: .03 };
+export const DELEN = ['alg', 'vlak', 'sprint', 'heuvel', 'klim', 'kassei', 'tijdrit', 'ronde'], MINSTENS = { vlak: 3, sprint: 3, heuvel: 3, klim: 3, kassei: 2, tijdrit: 2, ronde: 2 };
 const dag = s => Date.parse(s) / 864e5, klem = (x, a, b) => Math.min(b, Math.max(a, x)), r1 = x => Math.round(x * 10) / 10;
 export const sleutel = u => [u[0], u[1], u[2], u[7] || 0].join(' ');
 
@@ -90,8 +90,8 @@ if (process.argv[1] && process.argv[1].endsWith('maak-rang.mjs')) {
   // Het nieuwe seizoen begint in de ranglijst bij de eerste WorldTour- of ProSeries-koers
   const nu = rijen.filter(r => /^(wwt|etappe|pro)$/.test(r.u[2])).at(-1).u[1].slice(0, 4), laatste = rijen.at(-1).u[1], eind = laatste.slice(0, 4) > nu ? nu + '-12-31' : laatste;
   const namen = [], nr = new Map(), id = n => { if (!nr.has(n)) nr.set(n, namen.push(n) - 1); return nr.get(n); }; B.namen.forEach(id);
-  const standen = { ...B.standen }; let S;
-  for (let j = 2026; j <= +nu; j++) { S = stand(rijen, j < +nu ? j + '-12-31' : eind, '' + j, j === +nu && laatste.slice(0, 4) === nu); standen[j] = S.map(({ i, s }) => [id(UCI.namen[i]), ...s, DATA.ploeg(UCI.namen[i], '' + j)]); }
+  const standen = {}; let S;
+  for (let j = 2021; j <= +nu; j++) { S = stand(rijen, j < +nu ? j + '-12-31' : eind, '' + j, j === +nu && laatste.slice(0, 4) === nu); standen[j] = S.map(({ i, s }) => [id(UCI.namen[i]), ...s, DATA.ploeg(UCI.namen[i], '' + j)]); }
   const koersen = [], kn = new Map(), best = {};
   for (const { i, x } of S) {
     const l = x.best.sort((a, b) => b[0] - a[0] || (a[1][1] < b[1][1] ? 1 : -1)), kies = new Set(l.slice(0, 5));

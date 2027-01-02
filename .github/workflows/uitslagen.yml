@@ -29,7 +29,8 @@ jobs:
       - run: timeout 500 node haal-disciplines.mjs || echo "::warning::Andere disciplines niet bijgewerkt"
       - run: timeout 300 node haal-disciplinekalender.mjs || echo "::warning::Kalender andere disciplines niet bijgewerkt"
       - run: (which pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)) && timeout 200 node haal-disciplinestartlijsten.mjs || echo "::warning::Startlijsten andere disciplines niet bijgewerkt"
-      - run: (node maak-rang.mjs || echo "::warning::Ranglijst niet bijgewerkt") && node maak-analyses.mjs && node maak-site.mjs && (node maak-engels.mjs || echo "::error::Engelse versie niet bijgewerkt, zie engels.txt") && node maak-sw.mjs
+      - run: timeout 200 node haal-crossploegen.mjs || echo "::warning::Ploegen veldrijden niet bijgewerkt"
+      - run: (node maak-rang.mjs || echo "::warning::Ranglijst niet bijgewerkt") && (node maak-profieldata.mjs || echo "::warning::Profielen niet bijgewerkt") && node maak-analyses.mjs && node maak-site.mjs && (node maak-engels.mjs || echo "::error::Engelse versie niet bijgewerkt, zie engels.txt") && node maak-sw.mjs
       # GitHub zet een vaste taak na 60 stille dagen uit; dit houdt haar aan
       - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/uitslagen.yml/enable"
         env: { GH_TOKEN: '${{ github.token }}' }

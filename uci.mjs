@@ -74,3 +74,11 @@ export function leesUitslag(R) {
   if (tijden.slice(0, 20).some((t, i) => i && t < tijden[i - 1])) bruikbaar = 0;
   return { op, uit, groep, tijden: bruikbaar > 1 ? tijden : 0 };
 }
+
+// ---- Ranking (voor de ploegen in het veldrijden) ----
+// De dagen waarop een ranking is berekend: [{ id, dag }]
+export const momenten = async (ranking, d, seizoen) => (await vraag('GetRankingMoments', { rankingId: ranking, disciplineId: d, disciplineSeasonId: seizoen }, true)).filter(m => m.Id).map(m => ({ id: m.Id, dag: m.Name.split('/').reverse().join('-') }));
+export async function ranking(id, d, seizoen, moment) {
+  const f = {}; [['RaceTypeId', 0], ['CategoryId', 23], ['SeasonId', seizoen], ['MomentId', moment], ['CountryId', 0], ['IndividualName', ''], ['TeamName', '']].forEach(([k, v], i) => { f[`filter[filters][${i}][field]`] = k; f[`filter[filters][${i}][value]`] = v; });
+  return (await vraag('ObjectRankings', { rankingId: id, disciplineId: d, rankingTypeId: 1, take: 400, skip: 0, page: 1, pageSize: 400, ...f })).data;
+}

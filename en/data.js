@@ -185,6 +185,7 @@ const NETJES = { "TEAM SD WORX - PROTIME": "SD Worx-Protime", "FDJ UNITED - SUEZ
 // Ploegnaam leesbaar maken; landen (bij landenteams) weglaten
 const LAND = /^(poland|spain|united states|italy|france|germany|netherlands|belgium|great britain|australia|canada|switzerland|china|uzbekistan|colombia|mexico|thailand|vietnam|norway|denmark|sweden|austria|new zealand|south africa|ukraine|japan|kazakhstan|luxembourg|slovenia|czechia|czech republic|ireland|israel|cuba|chile|brazil|argentina|costa rica|guatemala|mauritius)$/i;
 const ploegnaam = p => LAND.test(p) ? "" : /[a-zà-ÿ]/.test(p) ? p : p.replace(/\p{L}+/gu, w => w.length < 4 && !/^(TOP|RED|DAS|PIE|MAT|SKY)$/.test(w) ? w : w[0] + w.slice(1).toLowerCase());
+DATA.ploegnaam = p => NETJES[p] || ploegnaam(p);
 DATA.ploeg = (naam, jaar) => {
   const laatst = Object.keys(PLOEG).sort().pop(), j = PLOEG[jaar] ? jaar : laatst;
   // Nog niet gestart dit jaar? Dan de transfer, en anders de ploeg van vorig jaar

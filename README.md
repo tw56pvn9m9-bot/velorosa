@@ -7,7 +7,7 @@ Voorspeller en ranglijst voor het vrouwenwielrennen, als app voor je beginscherm
 - `app.html`: de rekenaar (voorspelling, analyse, invullen, test). `ranglijst.html`: ranglijst.
 - `maak-site.mjs` maakt de andere pagina's: `index.html`, `koersen.html`, `uitslagen.html`, `over.html`, `uitleg.html`, `404.html` en alles in `koersen/` en `analyses/`. Pas die niet met de hand aan. Opmaak: `site.css` en `app.css`.
 - `uitslagen.js`, `nieuw.js`, `weer.js`, `rangdata.js`: gegevens. `model.js`, `passend.js`: berekening.
-- Iets aangepast? Draai `node maak-rang.mjs && node maak-analyses.mjs && node maak-site.mjs && node maak-engels.mjs && node maak-sw.mjs`, anders krijgen telefoons de update niet.
+- Iets aangepast? Draai `node maak-rang.mjs && node maak-profieldata.mjs && node maak-analyses.mjs && node maak-site.mjs && node maak-engels.mjs && node maak-sw.mjs`, anders krijgen telefoons de update niet.
 
 ## Engels
 De site is standaard Nederlands. Het taalmenu bovenin gaat naar de Engelse versie in `en/`, met dezelfde adressen. `maak-engels.mjs` maakt die uit dezelfde bouwbestanden, met de vertalingen in `engels.txt`. Pas `en/` niet met de hand aan. Verander je een Nederlandse tekst, pas dan ook `engels.txt` aan, anders stopt `maak-engels.mjs` met een lijst van wat niet klopt. Engelse namen van koersen staan bovenin `maak-engels.mjs`.
@@ -37,9 +37,12 @@ Het terrein van een koers zonder bekende route is een schatting.
 De app staat op https://www.koersvrouw.nl. Het bestand `CNAME` regelt die koppeling; laat het staan.
 
 ## Ranglijst
-`maak-rang.mjs` maakt `rangdata.js` bij elke nieuwe uitslag opnieuw. `rangbasis.json` bevat de afgesloten seizoenen t/m 2025 en het terrein van oudere koersen; laat dat bestand staan. Het nieuwe seizoen begint bij de eerste WorldTour- of ProSeries-koers.
+`maak-rang.mjs` maakt `rangdata.js` bij elke nieuwe uitslag opnieuw. `rangbasis.json` bevat het terrein van oudere koersen; laat dat bestand staan. Alle seizoenen worden elke keer met dezelfde formule uitgerekend. Het nieuwe seizoen begint bij de eerste WorldTour- of ProSeries-koers.
 
-Voor het veldrijden maakt `crossranglijst.mjs` de stand en `maak-disciplines.mjs` de pagina `veldrijden/ranglijst.html`.
+Voor het veldrijden maakt `crossranglijst.mjs` de stand en `maak-disciplines.mjs` de pagina `veldrijden/ranglijst.html`. De ploegen komen uit `disciplines/ploegen.json`. `haal-crossploegen.mjs` haalt ze op uit de UCI-ranking en de deelnemerslijsten van de Wereldbekers; staat iemand daar niet in, dan telt de ploeg op de weg.
+
+## Profielen
+`maak-profieldata.mjs` rekent voor de top 100 van de weg en van het veldrijden de score per maand uit (`profieldata.json`, niet in de repo). `maak-profielen.mjs` maakt daar `rensters/` van, als onderdeel van `maak-site.mjs`, en `profielen.js` met de links voor `ranglijst.html`. `profiel.js` tekent de lijngrafiek. Wie ooit een pagina kreeg, houdt die zolang ze in een ranglijst staat.
 
 ## Routes
 `.github/workflows/routes.yml` kijkt elke dag of Domestique of Cyclingnews een ontbrekende route heeft (`node zoek-routes.mjs`, zonder Claude). Zo ja, dan maakt GitHub een issue met het label `route`. Dat label start een taak in Claude, die de route controleert, op de site zet en het issue sluit. Per koers komt er één issue per jaar.

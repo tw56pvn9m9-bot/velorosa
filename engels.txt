@@ -60,8 +60,8 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + <h1>Looks ahead. Works it out.</h1><p>De Koersvrouw is a Dutch website about women’s cycling. See who has a chance in the next race. After the finish, read how it really went.</p>
 - <h2>Wat vind je hier?</h2>
 + <h2>What can you find here?</h2>
-- ['/koersen.html', 'Koerskalender', `Alle ${K.length + KALENDER.koersen.length} koersen van ${seizoen} op datum, op de weg, van WorldTour tot klasse 2, met favorieten en parcours.`], ['/uitslagen.html', 'Uitslagen en analyses', `De grote koersen sinds 2021. Wie won, hoe ging het, en klopte de voorspelling?`], ['/ranglijst.html', 'Ranglijst', 'Alle rensters met een score, ook per terrein: sprinten, heuvels, bergen, kasseien en tijdrijden. En de beste veldrijdsters.'], ['/app.html', 'Rekenaar', 'Zelf voorspellen. Streep iemand weg of plak zelf een startlijst, en de kansen veranderen mee.']
-+ ['/koersen.html', 'Race calendar', `All ${K.length + KALENDER.koersen.length} road races of ${seizoen} by date, from WorldTour to class 2, with favourites and courses.`], ['/uitslagen.html', 'Results and analysis', `The big races since 2021. Who won, how did it go, and was the prediction right?`], ['/ranglijst.html', 'Rankings', 'All riders with a score, also by terrain: sprinting, hills, mountains, cobbles and time trials. Plus the best cyclo-cross riders.'], ['/app.html', 'Predictor', 'Make your own prediction. Cross out a rider or paste a start list, and the chances change with it.']
+- ['/koersen.html', 'Koerskalender', `Alle ${K.length + KALENDER.koersen.length} koersen van ${seizoen} op datum, op de weg, van WorldTour tot klasse 2, met favorieten en parcours.`], ['/uitslagen.html', 'Uitslagen en analyses', `De grote koersen sinds 2021. Wie won, hoe ging het, en klopte de voorspelling?`], ['/ranglijst.html', 'Ranglijst', 'Alle rensters met een score, ook per terrein: sprinten, heuvels, bergen, kasseien en tijdrijden. En de beste veldrijdsters. De top 100 heeft een eigen profiel met grafieken.'], ['/app.html', 'Rekenaar', 'Zelf voorspellen. Streep iemand weg of plak zelf een startlijst, en de kansen veranderen mee.']
++ ['/koersen.html', 'Race calendar', `All ${K.length + KALENDER.koersen.length} road races of ${seizoen} by date, from WorldTour to class 2, with favourites and courses.`], ['/uitslagen.html', 'Results and analysis', `The big races since 2021. Who won, how did it go, and was the prediction right?`], ['/ranglijst.html', 'Rankings', 'All riders with a score, also by terrain: sprinting, hills, mountains, cobbles and time trials. Plus the best cyclo-cross riders. The top 100 each have a profile with charts.'], ['/app.html', 'Predictor', 'Make your own prediction. Cross out a rider or paste a start list, and the chances change with it.']
 - <h2 class="ruim">Niet alleen op de weg</h2><p>Ook van deze disciplines vind je de kalender, de kansen en de analyses. Dit komt eraan:</p>
 + <h2 class="ruim">Not only on the road</h2><p>We also have the calendar, the chances and the analysis for these disciplines. Coming up:</p>
 - 'Nu bezig' : 'Vandaag'
@@ -281,6 +281,8 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + CX: 'Cyclo-cross', XCO: 'Cross-country', XCC: 'Short track'
 
 ## maak-disciplines.mjs
+- >Bekijk haar profiel</a>
++ >View her profile</a>
 - import { naam, label,
 + import { naam, naamNL, label,
 - t: 'Veldrijden', w: 'cross', mv: 'crossen', o: ['CX'], oms: "Zo'n vijftig minuten door modder, door zand en over balkjes."
@@ -433,14 +435,14 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + aria-label="Season"
 - aria-label="Land"><option value="">Alle landen<
 + aria-label="Country"><option value="">All countries<
-- placeholder="Zoek een renster" aria-label="Zoek een renster"
-+ placeholder="Find a rider" aria-label="Find a rider"
-- `Stand na de laatste cross van het seizoen, op ${datum(x.eind)}.` : `Bijgewerkt tot en met ${datum(x.eind)}. Tik op een naam voor haar uitslagen.`
-+ `Standings after the last race of the season, on ${datum(x.eind)}.` : `Updated to ${datum(x.eind)}. Tap a name for her results.`
+- placeholder="Zoek een renster of ploeg" aria-label="Zoek een renster of ploeg"
++ placeholder="Search for a rider or team" aria-label="Search for a rider or team"
+- `Stand na de laatste cross van het seizoen, op ${datum(x.eind)}.` : `Bijgewerkt tot en met ${datum(x.eind)}. Tik op een naam voor haar uitslagen en haar profiel met grafieken.`
++ `Standings after the last race of the season, on ${datum(x.eind)}.` : `Updated to ${datum(x.eind)}. Tap a name for her results and her profile with charts.`
 - Niemand gevonden. Kies een ander seizoen of land.
 + Nobody found. Choose another season or country.
-- >Zo werkt de score</h2><p>Een plaats bij de eerste twintig levert punten op. Een WK of EK telt het zwaarst, dan de Wereldbeker, dan de Superprestige en de X²O Trofee, en daarna de andere crossen. Een uitslag van een jaar geleden telt nog half.</p><p>Daarna delen we door het aantal starts. Vaak meedoen zonder resultaat helpt dus niet, en wie weinig crosst kan toch hoog staan. Wie minder dan vijf crossen reed, staat er niet bij.</p><p>De pijltjes laten zien hoeveel plaatsen iemand steeg of zakte vergeleken met het seizoen ervoor.</p><p class="z">Bron: UCI DataRide, grote crossen sinds 2021. Dit is een eigen berekening, geen officiële ranglijst van de UCI.</p>
-+ >How the score works</h2><p>A place in the top twenty earns points. The World and European Championships count the most, then the World Cup, then the Superprestige and the X²O Trofee, and after that the other races. A result from a year ago counts for half.</p><p>We then divide by the number of starts. So starting often without a result does not help, and a rider who races little can still rank high. Riders with fewer than five races are not listed.</p><p>The arrows show how many places a rider went up or down compared with the season before.</p><p class="z">Source: UCI DataRide, big cyclo-cross races since 2021. This is our own calculation, not an official UCI ranking.</p>
+- >Zo werkt de score</h2><p>Een plaats bij de eerste twintig levert punten op. Een WK of EK telt het zwaarst, dan de Wereldbeker, dan de Superprestige en de X²O Trofee, en daarna de andere crossen. Een uitslag van een jaar geleden telt nog half.</p><p>Daarna delen we door het aantal starts. Vaak meedoen zonder resultaat helpt dus niet, en wie weinig crosst kan toch hoog staan. Wie minder dan vijf crossen reed, staat er niet bij.</p><p>De pijltjes laten zien hoeveel plaatsen iemand steeg of zakte vergeleken met het seizoen ervoor.</p><p class="z">Bron: UCI DataRide, grote crossen sinds 2021. Ploegen: UCI en de deelnemerslijsten van de Wereldbekers, en anders de ploeg waarvoor iemand op de weg rijdt. Dit is een eigen berekening, geen officiële ranglijst van de UCI.</p>
++ >How the score works</h2><p>A place in the top twenty earns points. The World and European Championships count the most, then the World Cup, then the Superprestige and the X²O Trofee, and after that the other races. A result from a year ago counts for half.</p><p>We then divide by the number of starts. So starting often without a result does not help, and a rider who races little can still rank high. Riders with fewer than five races are not listed.</p><p>The arrows show how many places a rider went up or down compared with the season before.</p><p class="z">Source: UCI DataRide, big cyclo-cross races since 2021. Teams: UCI and the World Cup entry lists, otherwise the team a rider races for on the road. This is our own calculation, not an official UCI ranking.</p>
 - <th>Renster</th><th>Gewonnen</th>
 + <th>Rider</th><th>Wins</th>
 - Geteld over ${x.n} grote wedstrijden.
@@ -720,6 +722,8 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + 1,940 metres of climbing, uphill finish.
 
 ## ranglijst.html
+- >Bekijk haar profiel</a>
++ >View her profile</a>
 - <html lang="nl">
 + <html lang="en">
 - <title>De Koersvrouw ranglijst</title>
@@ -790,8 +794,8 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + Rides for ${esc(R.volgend[id])} in ${+nu+1}, according to cycling media.
 - 'Telt mee: '
 + 'Included: '
-- ${f.length===1?'renster':'rensters'}. Tik op een naam voor alle scores.`:'Niemand gevonden. Misschien heeft ze op dit onderdeel te weinig koersen gereden, of past een filter niet.'
-+ ${f.length===1?'rider':'riders'}. Tap a name for all scores.`:'Nobody found. Maybe she has ridden too few races in this category, or a filter does not match.'
+- ${f.length===1?'renster':'rensters'}. Tik op een naam voor alle scores. De top 100 heeft ook een profiel met grafieken.`:'Niemand gevonden. Misschien heeft ze op dit onderdeel te weinig koersen gereden, of past een filter niet.'
++ ${f.length===1?'rider':'riders'}. Tap a name for all scores. The top 100 also have a profile with charts.`:'Nobody found. Maybe she has ridden too few races in this category, or a filter does not match.'
 - !o?'nieuw':v>0?'▲ '+v:v<0?'▼ '+-v:'gelijk'
 + !o?'new':v>0?'▲ '+v:v<0?'▼ '+-v:'same place'
 - jaar-R.geboren[r[0]]+' jaar'
@@ -1039,3 +1043,105 @@ ORD(3) = 3rd. ENG(naam) = Engelse naam van een koers, zie maak-engels.mjs.
 + 'This file is not a De Koersvrouw backup.'
 - `Uitslagen: UCI DataRide, ${DATA.uitslagen.length} uitslagen en klassementen vanaf 2020, ook van beloften, junioren en nationale kampioenschappen. Transfers voor 2027 komen uit wielermedia. Rol en type renster berekent de app zelf.`
 + `Results: UCI DataRide, ${DATA.uitslagen.length} results and classifications since 2020, including under-23, junior and national championships. Transfers for 2027 come from cycling media. The app works out roles and rider types itself.`
+
+## maak-profielen.mjs
+- { alg: 'Algemeen', cross: 'Veldrijden', vlak: 'Vlak', sprint: 'Sprinten', heuvel: 'Heuvels', klim: 'Bergen', kassei: 'Kasseien', tijdrit: 'Tijdrijden', ronde: 'Rondes' }
++ { alg: 'Overall', cross: 'Cyclo-cross', vlak: 'Flat', sprint: 'Sprints', heuvel: 'Hills', klim: 'Mountains', kassei: 'Cobbles', tijdrit: 'Time trials', ronde: 'Stage races' }
+- { alg: 'Alle koersen op de weg samen.', cross: 'Alle grote crossen.', vlak: 'Vlakke koersen en etappes.', sprint: 'Koersen die eindigden in een sprint van een grote groep.', heuvel: 'Heuvelkoersen en heuveletappes.', klim: 'Bergetappes, en deels zware heuvelkoersen.', kassei: 'Koersen met kasseien.', tijdrit: 'Individuele tijdritten.', ronde: 'Eindklassementen van rondes.' }
++ { alg: 'All road races combined.', cross: 'All major cyclo-cross races.', vlak: 'Flat races and stages.', sprint: 'Races that ended in a big bunch sprint.', heuvel: 'Hilly races and stages.', klim: 'Mountain stages, and partly the toughest hilly races.', kassei: 'Races with cobbles.', tijdrit: 'Individual time trials.', ronde: 'Overall results of stage races.' }
+- ▲ ${d} beter</span>
++ ▲ ${d} better</span>
+- ▼ ${-d} minder</span>
++ ▼ ${-d} lower</span>
+- <span class="pijl">gelijk</span>
++ <span class="pijl">same</span>
+- <span class="pijl">nieuw</span>
++ <span class="pijl">new</span>
+- n === 1 ? '1 punt' : n + ' punten'
++ n === 1 ? '1 point' : n + ' points'
+- `van ${rond(x.vorig[0])} naar ${rond(x.nu[0])}`
++ `from ${rond(x.vorig[0])} to ${rond(x.nu[0])}`
+- `${n} staat ${alg.nu[1]}e op de ranglijst van de weg, van de ${V.aantal} rensters.` + (e.j < V.nu ? ` Eind ${e.j} was dat plek ${e.v[1]}.` : '')
++ `${n} is ranked ${ORD(alg.nu[1])} on the road, out of ${V.aantal} riders.` + (e.j < V.nu ? ` At the end of ${e.j} she was ${ORD(e.v[1])}.` : '')
+- alg && alg.nu ? `In het veldrijden staat ze ${cr.nu[1]}e.` : `${n} staat ${cr.nu[1]}e op de ranglijst van het veldrijden.`
++ `${alg && alg.nu ? 'She' : n} is ${ORD(cr.nu[1])} in the cyclo-cross rankings.`
+- `Haar sterkste onderdeel is ${lk(sterk)}: daar staat ze ${sterk.nu[1]}e.`
++ `Her strongest category is ${lk(sterk)}, where she is ${ORD(sterk.nu[1])}.`
+- `Het meest vooruit ging ze bij ${lk(mee)}, ${van(mee)}.`
++ `She improved most in ${lk(mee)}, ${van(mee)}.`
+- `Het meest leverde ze in bij ${lk(af)}, ${van(af)}.`
++ `She lost most in ${lk(af)}, ${van(af)}.`
+- 'Vergeleken met een seizoen eerder veranderde er weinig.'
++ 'Little has changed compared with a season earlier.'
+- pl = v => v[1] + 'e'
++ pl = v => ORD(v[1])
+- `Nu ${rond(b)}` : 'Nu te weinig koersen'
++ `Now ${rond(b)}` : 'Too few races now'
+- `, een seizoen eerder ${rond(a)}`
++ `, a season earlier ${rond(a)}`
+- <span class="z">te weinig koersen</span>
++ <span class="z">too few races</span>
+- ', etappe ' + et
++ ', stage ' + et
+- <b>${plek}e</b>
++ <b>${ORD(plek)}</b>
+- `Nu te weinig ${x.k === 'cross' ? 'crossen' : 'koersen'} voor een score. Haar beste seizoen was ${sz(x.k, x.top.j)}, met plek ${x.top.v[1]}.`
++ `Too few races for a score right now. Her best season was ${sz(x.k, x.top.j)}, when she was ${ORD(x.top.v[1])}.`
+- 'Haar eerste seizoen met een score op dit onderdeel.'
++ 'Her first season with a score in this category.'
+- `${punten(d)} beter dan in` : d < 0 ? `${punten(-d)} minder dan in` : 'Even hoog als in'
++ `${punten(d)} better than in` : d < 0 ? `${punten(-d)} lower than in` : 'The same as in'
+- 'Dit is haar beste seizoen tot nu toe.' : `Haar beste seizoen was ${sz(x.k, x.top.j)}, met plek ${x.top.v[1]}.`
++ 'This is her best season so far.' : `Her best season was ${sz(x.k, x.top.j)}, when she was ${ORD(x.top.v[1])}.`
+- v ? v[1] + 'e' : ''
++ v ? ORD(v[1]) : ''
+- <p class="z">Telt het zwaarst mee:</p>
++ <p class="z">Results that count most:</p>
+- <span class="z">${v[1]}e</span>
++ <span class="z">${ORD(v[1])}</span>
+- 'op de weg', alg], [cr && cr.nu, 'in het veldrijden', cr]
++ 'on the road', alg], [cr && cr.nu, 'in cyclo-cross', cr]
+- <div class="k">${v[1]}e</div>
++ <div class="k">${ORD(v[1])}</div>
+- van: 'Van {a} naar {b}: {d}.', beter: '{n} beter', minder: '{n} minder', gelijk: 'gelijk gebleven', punt: '1 punt', punten: '{n} punten', sinds: 'Vanaf {m} gemeten.', een: 'Nog te weinig gegevens om een verschil te laten zien.', start: 'Begin', plek: '{p}e', as: 'Score aan het eind van elke maand. Tik op de grafiek voor de cijfers.', top: 'De beste krijgt altijd 100. Ze stond het hele seizoen bovenaan, daarom is de lijn vlak.', geen: 'geen score', beschrijf: 'Lijngrafiek. Gebruik de pijltjestoetsen om per maand te kijken.'
++ van: 'From {a} to {b}: {d}.', beter: '{n} better', minder: '{n} lower', gelijk: 'no change', punt: '1 point', punten: '{n} points', sinds: 'Measured from {m}.', een: 'Not enough data yet to show a difference.', start: 'Start', plek: 'no. {p}', as: 'Score at the end of each month. Tap the chart for the numbers.', top: 'The best rider always gets 100. She led all season, which is why the line is flat.', geen: 'no score', beschrijf: 'Line chart. Use the arrow keys to go through the months.'
+- 'in het veld '
++ 'cyclo-cross: '
+- lft + ' jaar'
++ 'age ' + lft
+- `${n}: profiel en ontwikkeling | De Koersvrouw`, `Hoe goed is ${n}, en hoe ontwikkelt ze zich? 
++ `${n}: profile and progress | De Koersvrouw`, `How good is ${n}, and how is she developing? 
+- ranglijst.html'}">Ranglijst</a>
++ ranglijst.html'}">Rankings</a>
+- In één oogopslag</h2>
++ At a glance</h2>
+- </i>Nu</span>
++ </i>Now</span>
+- </i>Een seizoen eerder</span>
++ </i>A season earlier</span>
+- De beste renster op een onderdeel heeft 100. Achter de score staat haar plek op de ranglijst.
++ The best rider in a category has 100. Next to the score is her place in the rankings.
+- <h2>Het verloop van een seizoen</h2><p>Kies een onderdeel en een seizoen. De grijze lijn is het seizoen ervoor.</p>
++ <h2>How a season unfolded</h2><p>Choose a category and a season. The grey line is the season before.</p>
+- aria-label="Onderdeel"
++ aria-label="Category"
+- aria-label="Seizoen"
++ aria-label="Season"
+- Voor deze grafiek is JavaScript nodig. Hieronder staan alle seizoenen.
++ This chart needs JavaScript. All seasons are listed below.
+- <h2>Door de jaren heen</h2><p>De score aan het eind van elk seizoen, met daaronder haar plek.</p>
++ <h2>Over the years</h2><p>The score at the end of each season, with her place below it.</p>
+- Alle cijfers in een tabel
++ All numbers in a table
+- 'Weg')}
++ 'Road')}
+- 'Veld')}
++ 'Cyclo-cross')}
+- <summary>Zo lees je deze cijfers</summary><p>De score komt uit dezelfde berekening als de ranglijst. Uitslagen van de laatste vier jaar tellen mee, en een uitslag van een jaar geleden nog half. Eén goede of slechte koers verandert de score dus niet meteen.</p><p>De beste renster op een onderdeel krijgt 100 en de rest wordt met haar vergeleken. Een score kan daardoor ook zakken omdat een ander beter werd. Kijk daarom ook naar de plek.</p><p>Een streepje betekent dat iemand op dat onderdeel te weinig koersen reed. Kasseien, tijdrijden en rondes steunen op weinig koersen en schommelen meer.</p>
++ <summary>How to read these numbers</summary><p>The score comes from the same calculation as the rankings. Results from the last four years count, and a result from a year ago counts half. So one good or bad race does not change the score right away.</p><p>The best rider in a category gets 100 and the others are compared with her. A score can therefore also drop because someone else improved. So look at the place as well.</p><p>A dash means a rider did too few races in that category. Cobbles, time trials and stage races are based on few races and vary more.</p>
+- Weg bijgewerkt tot en met ${datum(V.tot)}, veldrijden tot en met ${datum(V.totCross)}. Bron: UCI DataRide. Dit is een eigen berekening.
++ Road updated to ${datum(V.tot)}, cyclo-cross to ${datum(V.totCross)}. Source: UCI DataRide. This is our own calculation.
+- 'Vorige'
++ 'Previous'
+- 'Volgende'
++ 'Next'

@@ -23,3 +23,12 @@ export function standen(W, vandaag) {
   const S = [...tel].filter(([, n]) => n >= 4).map(([s]) => s).sort((a, b) => b - a), nu = S[0];
   return S.slice(0, -1).map(s => { const l = W.filter(w => w.s === s).map(w => w.datum).sort(), eind = l.at(-1), lopend = s === nu && vandaag < `${s}-03-01`; return { s, eind, lijst: stand(W, eind, s, lopend) }; });
 }
+
+// Ploeg in een veldritseizoen: uit disciplines/ploegen.json (haal-crossploegen.mjs), en anders de ploeg op de weg
+const KORT = [[/^777.*/, '777'], [/^team visma.*/i, 'Visma-Lease a Bike'], [/^team sd worx.*protime/i, 'SD Worx-Protime'], [/^team sd worx$/i, 'SD Worx'], [/^canyon\/\/sram.*/i, 'Canyon-SRAM'], [/^lidl ?- ?trek$/i, 'Lidl-Trek'], [/^baloise verzekeringen.*/i, 'Baloise Lions'], [/^(baloise .*lions)$/i, '$1'], [/^cxd trek.*/i, 'CXD Trek Bikes'], [/^as bike.*/i, 'AS Bike Racing'], [/^a\.s bike.*/i, 'AS Bike Racing'], [/^specialized tmrw$/i, 'Specialized TMRW'], [/^ale /i, 'Alé '], [/^iko - crelan$/i, 'IKO-Crelan']];
+// Rond 1 januari wisselen rensters op de weg van ploeg. In het lopende seizoen telt daarna dus de nieuwe
+export const ploegen = (P, DATA, vandaag) => (naam, s) => {
+  const p = P[s] && P[s][naam]; if (!p) return vandaag >= `${s}-01-01` && vandaag < `${s}-07-01` && DATA.ploeg(naam, String(s)) || DATA.ploeg(naam, String(s - 1));
+  let t = p.replace(/\s+/g, ' ').trim(); for (const [r, n] of KORT) if (r.test(t)) { t = t.replace(r, n); if (/[a-z]/.test(n.replace(/\$1/, ''))) return t.replace(/^Alé (.*)/, (_, x) => 'Alé ' + DATA.ploegnaam(x)); break; }
+  return DATA.ploegnaam(t).replace(/ (Cycling Team|CX Team|Cyclo Cross Team|CT|Team Mb)$/i, '').replace(/ ?- /g, '-').replace(/\b(DE|VAN|MA|PRO) (?=\p{Lu}\p{Ll}|$)/gu, x => x[0] + x.slice(1).toLowerCase()).replace(/ BY /g, ' by ').replace(/ P\/B /g, ' p/b ');
+};

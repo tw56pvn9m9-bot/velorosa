@@ -29,6 +29,7 @@ details{border-bottom:1px solid var(--lijn)}summary{display:grid;grid-template-c
 .jr{display:flex;gap:14px;flex-wrap:wrap}.jr .k{font-size:22px;display:block}
 @media(max-width:420px){.in{padding-left:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+a.prof{display:inline-block;background:var(--roze);color:#26101b;font-weight:600;text-decoration:none;padding:11px 16px;border-radius:6px;border:1.5px solid #26101b;margin:4px 0 14px}
 .knopje{background:none;border:0;border-bottom:1px solid var(--lijn);border-radius:0;width:100%;display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;text-align:left;font-weight:400;padding:8px 0}
 .soort{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}.soort a{padding:9px 12px;border:1.5px solid var(--zwart);border-radius:6px;font-weight:600;text-decoration:none;color:var(--zwart)}.soort a.aan{background:var(--zwart);color:#fff}
 </style><style id="pcStijl"></style><link rel="stylesheet" href="app.css"></head><body>
@@ -53,7 +54,7 @@ details{border-bottom:1px solid var(--lijn)}summary{display:grid;grid-template-c
 <p id="bron"></p>
 <p id="toets"></p>
 <p class="z">Uitslagen: UCI DataRide, vanaf 2020, bijgewerkt tot en met <span id="tot"></span>. Hoogtemeters: organisaties en wielermedia. Bronnen verschillen soms honderden meters. Kasseien en tijdrijden steunen op weinig koersen. Dit is een eigen berekening, geen officiële ranglijst.</p></footer>
-<script src="rangdata.js"></script><script src="parcours.js"></script><script src="passend.js"></script>
+<script src="rangdata.js"></script><script src="parcours.js"></script><script src="passend.js"></script><script src="profielen.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),R=RANG,D=R.delen;
 const NAAM={alg:'Algemeen',vlak:'Vlak',sprint:'Sprinten',heuvel:'Heuvels',klim:'Bergen',kassei:'Kasseien',tijdrit:'Tijdrijden',ronde:'Rondes'};
@@ -72,11 +73,12 @@ function uitleg(r,j){const id=r[0];
   const on=D.map((d,i)=>{const s=r[i+1];return`<div class="on"><span>${NAAM[d]}</span>${s<0?'<span class="z" style="grid-column:2/-1;text-align:left">Te weinig koersen</span>':`<span class="balk"><i style="width:${s}%"></i></span><b>${n1(s)}</b><span class="z">${stand(j,d).plek.get(id)}e</span>`}</div>`}).join('');
   const k=D.indexOf(deel),h=jaren.slice().reverse().map(y=>{const x=rijVan(y,id);return x&&x[k+1]>=0?`<span><span class="k">${n1(x[k+1])}</span><span class="z">${y}</span></span>`:''}).filter(Boolean);
   const b=j===nu?(R.best[id]||[]).filter(x=>deel==='alg'||x[3].includes(k-1)).slice(0,5):[];
-  return on+(h.length>1?`<h3>${NAAM[deel]} per seizoen</h3><div class="jr">${h.join('')}</div>`:'')+(b.length?`<h3>Telt het zwaarst mee</h3><ul>${b.map(x=>`<li><b>${x[2]}e</b><span>${esc(R.koersen[x[0]])}${x[5]||x[6]?`<span class="z sub">${x[5]?`${x[4]?String(x[4]).replace('.',',')+' km, ':''}${x[5].toLocaleString('nl-NL')} hoogtemeters`:'Terrein onzeker, telt alleen algemeen'}</span>`:''}</span><span class="z">${dt(x[1])}</span></li>`).join('')}</ul>`:'')+(j===nu?`<h3>Past het best bij</h3>${bestePlek(id).map(({f,p})=>`<button class="knopje" data-koers="${f.s}"><b>${p}e</b><span>${esc(f.naam)}${f.t?`<span class="z sub">${esc(f.t)}</span>`:''}</span></button>`).join('')}`:'')+(j===nu&&R.volgend[id]?`<p class="z">Rijdt in ${+nu+1} voor ${esc(R.volgend[id])}, volgens wielermedia.</p>`:'')}
+  const pr=typeof PROFIEL!=='undefined'&&PROFIEL[id]?`<a class="prof" href="/rensters/${PROFIEL[id]}.html">Bekijk haar profiel</a>`:'';
+  return pr+on+(h.length>1?`<h3>${NAAM[deel]} per seizoen</h3><div class="jr">${h.join('')}</div>`:'')+(b.length?`<h3>Telt het zwaarst mee</h3><ul>${b.map(x=>`<li><b>${x[2]}e</b><span>${esc(R.koersen[x[0]])}${x[5]||x[6]?`<span class="z sub">${x[5]?`${x[4]?String(x[4]).replace('.',',')+' km, ':''}${x[5].toLocaleString('nl-NL')} hoogtemeters`:'Terrein onzeker, telt alleen algemeen'}</span>`:''}</span><span class="z">${dt(x[1])}</span></li>`).join('')}</ul>`:'')+(j===nu?`<h3>Past het best bij</h3>${bestePlek(id).map(({f,p})=>`<button class="knopje" data-koers="${f.s}"><b>${p}e</b><span>${esc(f.naam)}${f.t?`<span class="z sub">${esc(f.t)}</span>`:''}</span></button>`).join('')}`:'')+(j===nu&&R.volgend[id]?`<p class="z">Rijdt in ${+nu+1} voor ${esc(R.volgend[id])}, volgens wielermedia.</p>`:'')}
 function toon(){
   const F=koers&&fit(koers),{l,plek,k}=F?{l:F.map(x=>x.r),plek:fitPlek(koers),k:0}:stand(jaar,deel),sc=F?new Map(F.map(x=>[x.r[0],x.s])):null,W=r=>F?sc.get(r[0]):r[k],vorig=F?null:R.standen[jaar-1]?stand(jaar-1,deel).plek:null,q=plat($('zoek').value.trim()),p=$('ploeg').value,lft=+$('leeftijd').value;
   const f=l.filter(r=>(!q||q.split(/\s+/).every(w=>plat(R.namen[r[0]]).includes(w)))&&(!p||r[D.length+1]===p)&&(!lft||(R.geboren[r[0]]&&jaar-R.geboren[r[0]]<=lft)));
-  $('wat').textContent=koers?'Telt mee: '+koers.m.map(([d,g])=>NAAM[d].toLowerCase()+' '+pct(g)).join(', ')+'.':WAT[deel];$('jaar').hidden=!!koers;route();$('info').textContent=f.length?`${f.length} ${f.length===1?'renster':'rensters'}. Tik op een naam voor alle scores.`:'Niemand gevonden. Misschien heeft ze op dit onderdeel te weinig koersen gereden, of past een filter niet.';
+  $('wat').textContent=koers?'Telt mee: '+koers.m.map(([d,g])=>NAAM[d].toLowerCase()+' '+pct(g)).join(', ')+'.':WAT[deel];$('jaar').hidden=!!koers;route();$('info').textContent=f.length?`${f.length} ${f.length===1?'renster':'rensters'}. Tik op een naam voor alle scores. De top 100 heeft ook een profiel met grafieken.`:'Niemand gevonden. Misschien heeft ze op dit onderdeel te weinig koersen gereden, of past een filter niet.';
   $('lijst').innerHTML=f.slice(0,aantal).map(r=>{const n=plek.get(r[0]),o=vorig&&vorig.get(r[0]),v=o?o-n:0,vs=!vorig?'':!o?'nieuw':v>0?'▲ '+v:v<0?'▼ '+-v:'gelijk',lf=R.geboren[r[0]]?jaar-R.geboren[r[0]]+' jaar':'';
     return`<details data-r="${r[0]}"><summary><span class="rug k">${n}</span><span><span class="naam">${esc(R.namen[r[0]])}</span><span class="z sub">${esc([r[D.length+1],lf,vs].filter(Boolean).join(', '))}</span><span class="balk"><i style="width:${W(r)}%"></i></span></span><span class="sc k">${n1(W(r))}</span></summary><div class="in"></div></details>`}).join('');
   $('meer').hidden=f.length<=aantal;
